@@ -51,7 +51,7 @@ export function NumberField({ label, value, min, max, step = 1, disabled, onComm
           const next = input.valueAsNumber;
           const issue =
             !Number.isFinite(next) || !input.validity.valid
-              ? 'Introduce un número válido dentro del intervalo.'
+              ? 'Enter a valid number within the range.'
               : next === value
                 ? null
                 : onCommit(next);

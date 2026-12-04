@@ -47,12 +47,12 @@ export function componentPreview(entry: EntryOf<'component'>, id: string) {
           },
           {
             id: 'outro',
-            text: 'de subtítulos',
+            text: 'of captions',
             startMs: 2000,
             endMs: 4000,
             words: [
               { text: 'de', startMs: 0, endMs: 600 },
-              { text: 'subtítulos', startMs: 600, endMs: 2000 },
+              { text: 'captions', startMs: 600, endMs: 2000 },
             ],
           },
         ],
@@ -90,7 +90,7 @@ export async function startLibraryPreview(
   const request = z.object({ instance: instanceSchema }).safeParse(body);
   const ref = LibraryRefSchema.safeParse({ id: params.id, version: Number(params.version) });
   if (!request.success || !ref.success || !['component', 'template'].includes(params.kind))
-    throw new ValidationError('La solicitud de vista previa no es válida.');
+    throw new ValidationError('The preview request is invalid.');
   const { instance } = request.data;
   const entry = await library.get(ownerId, ref.data);
   if (
@@ -98,7 +98,7 @@ export async function startLibraryPreview(
     entry.kind !== params.kind ||
     !supportsStudioEngine(entry, entry.engine)
   )
-    throw new ValidationError('Esta versión no tiene una vista previa compatible.');
+    throw new ValidationError('This version has no compatible preview.');
   const document =
     entry.kind === 'component'
       ? componentPreview(entry, instance)
@@ -124,7 +124,7 @@ export async function startLibraryPreview(
 
 export function releaseLibraryPreview(ownerId: string, value: string | null) {
   const parsed = instanceSchema.safeParse(value);
-  if (!parsed.success) throw new ValidationError('La instancia de vista previa no es válida.');
+  if (!parsed.success) throw new ValidationError('The preview instance is invalid.');
   const instance = parsed.data;
   return internal(
     ownerId,

@@ -31,7 +31,7 @@ export function LibraryPreview({ entry }: { entry: EntryOf<'component'> | EntryO
     entry.version +
     '/preview';
   return (
-    <section aria-label={'Vista previa de ' + entry.name} className="space-y-2">
+    <section aria-label={'Preview of ' + entry.name} className="space-y-2">
       <p className="text-sm text-muted-foreground">
         {engineName[entry.engine]} · {width} × {height}
         {duration ? ' · ' + timeLabel(duration) : ''}
@@ -43,10 +43,10 @@ export function LibraryPreview({ entry }: { entry: EntryOf<'component'> | EntryO
         onClick={() => setOpen(!open)}
         disabled={entry.kind === 'template' && !entry.structure}
       >
-        {open ? 'Cerrar vista previa' : 'Vista previa'}
+        {open ? 'Close preview' : 'Preview'}
       </button>
       {entry.kind === 'template' && !entry.structure && (
-        <p>Esta versión no tiene una composición para mostrar.</p>
+        <p>This version has no composition to display.</p>
       )}
       {open && (
         <>
@@ -87,7 +87,7 @@ export function LibraryPreview({ entry }: { entry: EntryOf<'component'> | EntryO
               disabled={!handle}
               onClick={() => handle?.seek(0)}
             >
-              Volver al inicio
+              Back to start
             </button>
           </div>
         </>

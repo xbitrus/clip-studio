@@ -19,6 +19,8 @@ import {
   type ShortsHandoff,
 } from '../lib/batch-draft';
 import { notifyProjectSaved } from '@/features/studio-projects/project-api';
+import type { AspectRatio } from '@/features/video/lib/aspect-ratios';
+import type { ClipOverlays } from '../lib/local-export';
 
 export function useShorts(ownerId?: string, sourceId?: string) {
   const [asset, setAsset] = useState<AssetDescriptor>(),
@@ -31,6 +33,7 @@ export function useShorts(ownerId?: string, sourceId?: string) {
   const [loaded, setLoaded] = useState(false);
   const [suggestions, setSuggestions] = useState<ShortsHandoff['ranges']>();
   const [storageFailed, setStorageFailed] = useState(false);
+  const [exports, setExports] = useState<AssetDescriptor[]>([]);
   useEffect(() => {
     if (ownerId) {
       const batch = readBatch(ownerId);
@@ -43,13 +46,13 @@ export function useShorts(ownerId?: string, sourceId?: string) {
       }
       const requested = handoff?.assetId ?? sourceId;
       if (requested && (handoff || requested !== batch?.asset.id)) {
-        void run('Preparando video…', async (signal) => {
+        void run('Preparing video…', async (signal) => {
           const result = await projectRequest<AssetDescriptor>(
             '/api/studio/assets/' + encodeURIComponent(requested) + '/metadata',
             { signal }
           );
           if (!result.mediaType.startsWith('video/') || !result.durationMs)
-            throw new Error('Selecciona un archivo de video con duración medida.');
+            throw new Error('Choose a video file with a known duration.');
           if (!signal.aborted) {
             setAsset(result);
             setCues(handoff?.cues ?? []);
@@ -84,7 +87,7 @@ export function useShorts(ownerId?: string, sourceId?: string) {
       await work(controller.signal);
     } catch (cause) {
       if (!controller.signal.aborted)
-        setError(cause instanceof Error ? cause.message : 'No se pudo completar la operación.');
+        setError(cause instanceof Error ? cause.message : 'Could not complete the operation.');
     } finally {
       if (flight.current === controller) {
         flight.current = null;
@@ -93,22 +96,23 @@ export function useShorts(ownerId?: string, sourceId?: string) {
     }
   }
   function load(input: File | string) {
-    return run('Preparando video…', async (signal) => {
+    return run(typeof input === 'string' ? 'Importing video… Longer videos may take several minutes.' : 'Preparing video…', async (signal) => {
       const result = await registerSource(input, signal);
       if (!result.mediaType.startsWith('video/') || !result.durationMs)
-        throw Error('Selecciona un archivo de video con duración medida.');
+        throw Error('Choose a video file with a known duration.');
       if (!signal.aborted) {
         setAsset(result);
         setSuggestions(undefined);
         setCues([]);
         setTranscribed(false);
         setProjects([]);
+        setExports([]);
       }
     });
   }
   function transcribe() {
     if (!asset?.hasAudio) return;
-    return run('Transcribiendo audio…', async (signal) => {
+    return run('Transcribing audio…', async (signal) => {
       const result = await transcribeSource(asset.id, signal);
       if (!signal.aborted) {
         setCues(result.cues);
@@ -125,7 +129,7 @@ export function useShorts(ownerId?: string, sourceId?: string) {
     templateRef?: LibraryRef
   ) {
     if (!asset) return;
-    return run('Creando proyectos…', async (signal) => {
+    return run('Creating projects…', async (signal) => {
       const created = await shortsRequest<ProjectRecord[]>(
         {
           action: 'create',
@@ -146,6 +150,40 @@ export function useShorts(ownerId?: string, sourceId?: string) {
       }
     });
   }
+  function exportLocal(
+    startMs: number,
+    endMs: number,
+    ratio: AspectRatio,
+    fit: 'cover' | 'contain',
+    overlays?: ClipOverlays,
+    focalPoint?: { x: number; y: number }
+  ) {
+    if (!asset) return;
+    return run('Exporting clip…', async (signal) => {
+      const result = await shortsRequest<AssetDescriptor>(
+        {
+          action: 'export-local',
+          input: { assetId: asset.id, startMs, endMs, ratio, fit, overlays, focalPoint },
+        },
+        signal
+      );
+      if (!signal.aborted) setExports((previous) => [...previous, result]);
+    });
+  }
+  function editCaption(id: string, text: string) {
+    setCues((current) => current.map((cue) => (cue.id === id ? { ...cue, text } : cue)));
+  }
+  function addCaption(startMs: number, endMs: number, text: string) {
+    setCues((current) =>
+      [...current, { id: crypto.randomUUID(), startMs, endMs, text }].sort(
+        (a, b) => a.startMs - b.startMs
+      )
+    );
+    setTranscribed(true);
+  }
+  function removeCaption(id: string) {
+    setCues((current) => current.filter((cue) => cue.id !== id));
+  }
   function reset() {
     if (flight.current) return;
     if (ownerId) {
@@ -158,6 +196,7 @@ export function useShorts(ownerId?: string, sourceId?: string) {
     setCues([]);
     setTranscribed(false);
     setProjects([]);
+    setExports([]);
     setError('');
   }
   return {
@@ -170,6 +209,11 @@ export function useShorts(ownerId?: string, sourceId?: string) {
     load,
     transcribe,
     create,
+    exportLocal,
+    editCaption,
+    addCaption,
+    removeCaption,
+    exports,
     reset,
     suggestions,
     storageFailed,

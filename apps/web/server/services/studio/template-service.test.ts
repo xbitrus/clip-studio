@@ -124,7 +124,7 @@ describe('editable templates', () => {
     template.manifest.props.narracion = { type: 'string', required: true };
     const input = { templateRef: { id: template.id, version: 1 }, engine: 'remotion' };
     await expect(service.instantiate('owner', { ...input, content: {} })).rejects.toThrow(
-      /obligatorios/
+      /required/i
     );
     expect(insert).not.toHaveBeenCalled();
     const auto = (
@@ -235,14 +235,14 @@ describe('editable templates', () => {
     await expect(service.instantiate('owner', input)).rejects.toThrow(/compatible/);
     library.verifiedComponent.mockResolvedValueOnce(false);
     await expect(service.instantiate('owner', { ...input, content: {} })).rejects.toThrow(
-      /verificada/
+      /verified/i
     );
     delete template.manifest.props.imagen;
     await expect(service.instantiate('owner', { ...input, content: {} })).rejects.toThrow(
-      /destino/
+      /target/i
     );
     delete template.structure;
-    await expect(service.instantiate('owner', input)).rejects.toThrow(/estructura editable/);
+    await expect(service.instantiate('owner', input)).rejects.toThrow(/editable structure/i);
     expect(insert).not.toHaveBeenCalled();
   });
   it('publishes only the saved composition, validates the owner and revision, and removes past scene provenance', async () => {

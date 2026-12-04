@@ -62,11 +62,11 @@ export default async function AuthorizeCliPage({
   const validCode = typeof userCode === 'string' && codeFormat.test(userCode);
   const status =
     result === 'approve'
-      ? 'CLI autorizado. Ya puedes cerrar esta pestaña y volver a la terminal.'
+      ? 'CLI authorized. You can close this tab and return to your terminal.'
       : result === 'deny'
-        ? 'Solicitud rechazada.'
+        ? 'Request denied.'
         : result === 'invalid' || !validCode
-          ? 'La solicitud no es válida o ya caducó. Vuelve a ejecutar el comando de inicio de sesión.'
+          ? 'The request is invalid or has expired. Run the sign-in command again.'
           : null;
   const identity = status ? null : await auth();
   const displayedAccount = identity?.user.id;
@@ -81,24 +81,23 @@ export default async function AuthorizeCliPage({
 
   return (
     <main className="mx-auto flex min-h-[60vh] w-full max-w-md flex-col justify-center gap-5 p-6">
-      <h1 className="text-2xl font-semibold">Autorizar Video Wizard CLI</h1>
+      <h1 className="text-2xl font-semibold">Authorize Video Wizard CLI</h1>
       {status ? (
         <p role="status">{status}</p>
       ) : identity ? (
         <>
           <p>
-            El CLI podrá acceder a Studio con la cuenta <strong>{identity.user.email}</strong>.
-            Comprueba que este código coincide con el de tu terminal y autoriza solo si tú iniciaste
-            la solicitud.
+            The CLI will be able to access Studio using <strong>{identity.user.email}</strong>.
+            Check that this code matches the one in your terminal, and authorize only if you started the request.
           </p>
           <p className="font-mono text-xl font-semibold">{userCode}</p>
           {result === 'account-changed' && (
-            <p role="status">Tu cuenta cambió. Comprueba la cuenta actual antes de autorizar.</p>
+            <p role="status">Your account changed. Check the current account before authorizing.</p>
           )}
           <form action={submit} className="flex flex-wrap gap-3">
             <input type="hidden" name="user_code" value={userCode} />
             <Button type="submit" name="decision" value="approve" className="min-h-12">
-              Autorizar CLI
+              Authorize CLI
             </Button>
             <Button
               type="submit"
@@ -107,13 +106,13 @@ export default async function AuthorizeCliPage({
               variant="outline"
               className="min-h-12"
             >
-              Rechazar
+              Deny
             </Button>
           </form>
         </>
       ) : (
         <Button asChild className="min-h-12">
-          <Link href={signIn}>Iniciar sesión para continuar</Link>
+          <Link href={signIn}>Sign in to continue</Link>
         </Button>
       )}
     </main>

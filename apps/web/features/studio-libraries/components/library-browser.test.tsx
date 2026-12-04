@@ -63,24 +63,24 @@ it.each(['install', 'publish'] as const)(
     render(<LibraryBrowser kind="template" />);
     const targetVersion = action === 'install' ? 1 : 2;
     if (action === 'install') {
-      const install = await screen.findByRole('button', { name: 'Instalar catálogo inicial' });
+      const install = await screen.findByRole('button', { name: 'Install starter catalog' });
       await act(async () => {});
       fireEvent.click(install);
     } else {
-      await screen.findByRole('button', { name: 'Crear proyecto desde plantilla' });
-      fireEvent.click(screen.getByRole('button', { name: 'Editar plantilla' }));
-      fireEvent.click(screen.getByRole('button', { name: 'Publicar plantilla' }));
-      await screen.findByText('Short con subtítulos · v2 publicada.');
-      fireEvent.click(await screen.findByRole('button', { name: 'Usar plantilla' }));
+      await screen.findByRole('button', { name: 'Create project from template' });
+      fireEvent.click(screen.getByRole('button', { name: 'Edit template' }));
+      fireEvent.click(screen.getByRole('button', { name: 'Publish template' }));
+      await screen.findByText('Short with captions · v2 published.');
+      fireEvent.click(await screen.findByRole('button', { name: 'Use template' }));
     }
     await screen.findByRole('heading', { name: template.name });
-    expect(await screen.findByText('Comprobando la plantilla…')).toBeTruthy();
+    expect(await screen.findByText('Checking template…')).toBeTruthy();
     await act(async () => {
       releaseVerification();
     });
-    fireEvent.click(await screen.findByRole('button', { name: 'Crear proyecto desde plantilla' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Create project from template' }));
     await waitFor(() => expect(calls).toEqual([{ id: template.id, version: targetVersion }]));
-    expect((screen.getByRole('combobox', { name: /Motor/ }) as HTMLSelectElement).value).toBe('');
+    expect((screen.getByRole('combobox', { name: /Engine/ }) as HTMLSelectElement).value).toBe('');
   }
 );
 
@@ -114,7 +114,7 @@ it.each([undefined, 'remotion'] as const)(
 it.each(['remotion', 'hyperframes'] as const)(
   'labels and sends %s when publishing and instantiating',
   async (engine) => {
-    const label = 'Motor · ' + (engine === 'remotion' ? 'Remotion' : 'HyperFrames');
+    const label = 'Engine · ' + (engine === 'remotion' ? 'Remotion' : 'HyperFrames');
     const publish = vi.fn(async () => {});
     const submitted: unknown[] = [];
     vi.stubGlobal(
@@ -129,8 +129,8 @@ it.each(['remotion', 'hyperframes'] as const)(
     );
     const form = render(<TemplateEditor engine={engine} nextVersion={1} publish={publish} />);
     expect(screen.getByText(label)).toBeTruthy();
-    fireEvent.change(screen.getByLabelText('Nombre'), { target: { value: 'Prueba' } });
-    fireEvent.click(screen.getByRole('button', { name: 'Publicar plantilla' }));
+    fireEvent.change(screen.getByLabelText('Name'), { target: { value: 'Prueba' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Publish template' }));
     expect(publish).toHaveBeenCalledWith(
       '/api/studio/libraries/template',
       expect.objectContaining({ engine })
@@ -138,7 +138,7 @@ it.each(['remotion', 'hyperframes'] as const)(
     form.unmount();
     render(<InstantiateForm entry={initialTemplates(engine)[0]!} />);
     expect(screen.getByText(label)).toBeTruthy();
-    fireEvent.click(screen.getByRole('button', { name: 'Crear proyecto desde plantilla' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Create project from template' }));
     await waitFor(() => expect(submitted).toEqual([engine]));
   }
 );
@@ -159,14 +159,14 @@ it('switches between image, video and audio previews with a download fallback', 
     )
   );
   render(<AssetBrowser />);
-  fireEvent.click(await screen.findByRole('button', { name: 'Vista previa de Logo' }));
+  fireEvent.click(await screen.findByRole('button', { name: 'Preview of Logo' }));
   expect(screen.getByRole('img', { name: 'Logo' }).getAttribute('src')).toMatch(
     /\/api\/studio\/assets\/image$/
   );
-  fireEvent.click(screen.getByRole('button', { name: 'Vista previa de Clip' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Preview of Clip' }));
   expect(screen.queryByRole('img', { name: 'Logo' })).toBeNull();
   expect(screen.getByLabelText('Clip', { selector: 'video' }).tagName).toBe('VIDEO');
-  fireEvent.click(screen.getByRole('button', { name: 'Vista previa de Música' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Preview of Música' }));
   expect(screen.queryByLabelText('Clip', { selector: 'video' })).toBeNull();
   const audio = screen.getByLabelText('Música', { selector: 'audio' });
   expect(audio.tagName).toBe('AUDIO');

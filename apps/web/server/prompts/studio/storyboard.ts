@@ -1,2 +1,2 @@
 export const storyboardInstruction =
-  'Entrega comandos declarativos mediante proposal para revisión del usuario. Espera su aprobación para aplicar.';
+  'Submit declarative commands using proposal for user review. Wait for the user’s approval before applying them.';

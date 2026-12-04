@@ -55,7 +55,7 @@ export function GET(request: Request, { params }: AssetContext) {
           headers: { ...baseHeaders, 'Content-Range': `bytes */${size}` },
         });
       return NextResponse.json(
-        { success: false, error: 'El rango de bytes no es válido.' },
+        { success: false, error: 'Invalid byte range.' },
         {
           status: 416,
           headers: { ...baseHeaders, 'Content-Range': `bytes */${size}` },

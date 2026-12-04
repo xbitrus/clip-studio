@@ -18,7 +18,7 @@ import { measuredVideo } from './studio/short-service';
 import { jobHistoryService, type Job } from './job-history-service';
 
 export const reingest =
-  'No se puede verificar el origen de este trabajo. Vuelve a importar el video.';
+  'Could not verify the source of this job. Import the video again.';
 const assets = new AssetService(db);
 const refs = { sourceAssetId: z.uuid().optional(), jobId: z.uuid().optional() };
 type MediaRef = { sourceAssetId?: string; jobId?: string };
@@ -195,7 +195,7 @@ export function publicJob(job: Job) {
     ...job,
     inputData: input.success ? input.data : null,
     resultData: null,
-    errorMessage: job.errorMessage ? 'No se pudo completar el trabajo. Vuelve a intentarlo.' : null,
+    errorMessage: job.errorMessage ? 'Could not complete the job. Try again.' : null,
   };
   if (
     job.type === 'render' &&

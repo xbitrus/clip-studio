@@ -88,7 +88,7 @@ export async function provisionCatalog(db: typeof database, ownerId: string) {
       kind: 'component',
       id: 'subtitulo-hyperframes',
       version: 1,
-      name: 'Subtítulo HyperFrames',
+      name: 'HyperFrames caption',
       assetIds: [],
       engine: 'hyperframes',
       manifest: { version: 1, props: {}, builtin },

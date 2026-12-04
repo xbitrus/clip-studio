@@ -24,28 +24,28 @@ export function ConflictPanel({
     layers = (d: ProjectDraft) => [...d.globalAudio, ...d.scenes.flatMap((s) => s.layers)];
   const cues = (d: ProjectDraft) => layers(d).flatMap((l) => (l.type === 'captions' ? l.cues : []));
   return (
-    <section aria-label="Comparar revisiones" className="studio-warning space-y-2">
-      <strong>Hay otra revisión guardada.</strong>
+    <section aria-label="Compare revisions" className="studio-warning space-y-2">
+      <strong>Another revision has been saved.</strong>
       <dl className="grid gap-x-4 sm:grid-cols-2">
         <div>
-          <dt>Borrador local</dt>
+          <dt>Local draft</dt>
           <dd>{local.title}</dd>
         </div>
         <div>
-          <dt>Revisión guardada</dt>
+          <dt>Saved revision</dt>
           <dd>{theirs.title}</dd>
         </div>
       </dl>
       <p>
-        Diferencias entre versiones · Escenas {changed(local.scenes, theirs.scenes)} · Capas{' '}
-        {changed(layers(local), layers(theirs))} · Subtítulos {changed(cues(local), cues(theirs))}
+        Differences between versions · Scenes {changed(local.scenes, theirs.scenes)} · Layers{' '}
+        {changed(layers(local), layers(theirs))} · Captions {changed(cues(local), cues(theirs))}
       </p>
       <div className="flex flex-wrap gap-2">
         <button className="studio-primary" disabled={busy} onClick={onCopy}>
-          Guardar borrador como copia
+          Save draft as a copy
         </button>
         <button className="studio-secondary" disabled={busy} onClick={onReload}>
-          Descartar mi borrador y recargar
+          Discard my draft and reload
         </button>
       </div>
     </section>

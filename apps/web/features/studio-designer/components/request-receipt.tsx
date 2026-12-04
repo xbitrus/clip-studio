@@ -1,21 +1,21 @@
 import type { CompanionRequest } from '@workspace/video-project';
 export const requestKinds = {
-  feedback: 'Cambio de texto',
-  component: 'Componente',
+  feedback: 'Text change',
+  component: 'Component',
   storyboard: 'Storyboard',
-  voice: 'Toma de voz',
-  shorts: 'Fragmentos',
+  voice: 'Voice take',
+  shorts: 'Clips',
 };
 const statuses = {
-  created: 'Pendiente de despacho',
-  sending: 'Despachando',
-  sent: 'En cola en el chat',
-  waiting: 'Esperando en el chat',
-  running: 'En proceso',
-  completed: 'Resultado recibido',
-  failed: 'Falló',
-  cancelled: 'Cancelada',
-  'delivery-unknown': 'Entrega sin confirmar',
+  created: 'Pending dispatch',
+  sending: 'Sending',
+  sent: 'Queued in chat',
+  waiting: 'Waiting in chat',
+  running: 'In progress',
+  completed: 'Result received',
+  failed: 'Failed',
+  cancelled: 'Cancelled',
+  'delivery-unknown': 'Delivery unconfirmed',
 };
 export function RequestReceipt({
   request: r,
@@ -31,26 +31,26 @@ export function RequestReceipt({
       </strong>
       <p>{r.message}</p>
       <small>
-        {r.provider} · {r.engine} · {(r.selection.timeMs / 1000).toFixed(2)} s · revisión{' '}
+        {r.provider} · {r.engine} · {(r.selection.timeMs / 1000).toFixed(2)} s · revision{' '}
         {r.baseRevision.slice(0, 8)}
       </small>
       {r.note && <p>{r.note}</p>}
       {r.proposalId && (
-        <p>Propuesta {r.proposalId.slice(0, 8)} disponible en «Revisar propuestas».</p>
+        <p>Proposal {r.proposalId.slice(0, 8)} is available under “Review proposals”.</p>
       )}
-      {r.resultRevision && <p>Revisión guardada {r.resultRevision.slice(0, 8)}</p>}
-      {r.assetId && <p>Audio importado {r.assetId.slice(0, 8)}</p>}
+      {r.resultRevision && <p>Saved revision {r.resultRevision.slice(0, 8)}</p>}
+      {r.assetId && <p>Imported audio {r.assetId.slice(0, 8)}</p>}
       {r.voice && (
         <p>
           {r.voice.provider} · {r.voice.durationMs} ms ·{' '}
           {r.voice.captionSource === 'transcription'
-            ? 'Subtítulos transcritos'
-            : 'Alineación del proveedor'}
+            ? 'Transcribed captions'
+            : 'Provider alignment'}
         </p>
       )}
       {r.ranges && onRanges && (
         <button type="button" className="edit-button" onClick={() => onRanges(r.ranges!)}>
-          Revisar {r.ranges.length} fragmentos
+          Review {r.ranges.length} clips
         </button>
       )}
     </li>

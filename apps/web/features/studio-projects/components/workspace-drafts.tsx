@@ -40,20 +40,20 @@ export function WorkspaceDrafts({ ownerId }: { ownerId: string }) {
   return (
     <section aria-labelledby="draft-title">
       <h2 id="draft-title" className="mb-3 text-xl font-semibold">
-        Borradores de este navegador
+        Drafts in this browser
       </h2>
       <ul className="space-y-2">
         {shorts && (
           <li>
             <Link className="edit-button" href="/shorts">
-              Continuar shorts · {shorts}
+              Continue shorts · {shorts}
             </Link>
           </li>
         )}
         {drafts.map(({ draft }) => (
           <li key={draft.id}>
             <Link className="edit-button" href={'/designer/' + encodeURIComponent(draft.id)}>
-              Recuperar borrador · {draft.title}
+              Recover draft · {draft.title}
             </Link>
           </li>
         ))}

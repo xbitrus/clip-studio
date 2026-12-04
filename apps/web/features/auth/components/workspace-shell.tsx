@@ -18,10 +18,12 @@ export function WorkspaceShell({
   user,
   sessionId,
   children,
+  localMode = false,
 }: {
   user: WorkspaceUser;
   sessionId: string;
   children: ReactNode;
+  localMode?: boolean;
 }) {
   const live = authClient.useSession();
   const [locked, setLocked] = useState(false);
@@ -30,9 +32,9 @@ export function WorkspaceShell({
   const [error, setError] = useState('');
   const heading = useRef<HTMLHeadingElement>(null);
   const currentSession = useRef<string | null>(sessionId);
-  const differentOwner = !!live.data && live.data.user.id !== user.id;
+  const differentOwner = !localMode && !!live.data && live.data.user.id !== user.id;
   useLayoutEffect(() => {
-    bindWorkspaceSession(user.id, sessionId);
+    bindWorkspaceSession(user.id, sessionId, localMode);
     const expire = () => {
       suspendWorkspace();
       setLocked(true);
@@ -60,8 +62,9 @@ export function WorkspaceShell({
       window.removeEventListener(sessionEvents.accountChanged, change);
       suspendWorkspace();
     };
-  }, [user.id, sessionId]);
+  }, [user.id, sessionId, localMode]);
   useLayoutEffect(() => {
+    if (localMode) return;
     if (differentOwner) {
       window.dispatchEvent(new Event(sessionEvents.accountChanged));
     } else if (live.data && live.data.session.id !== currentSession.current) {
@@ -73,7 +76,7 @@ export function WorkspaceShell({
       suspendWorkspace();
       setLocked(true);
     }
-  }, [differentOwner, live.data, live.isPending, live.error, user.id]);
+  }, [differentOwner, live.data, live.isPending, live.error, user.id, localMode]);
   useEffect(() => {
     if (destination) {
       window.dispatchEvent(new Event(sessionEvents.leaving));
@@ -94,7 +97,7 @@ export function WorkspaceShell({
         window.dispatchEvent(new Event(sessionEvents.accountChanged));
         return;
       }
-      throw new Error('Sesión no disponible.');
+      throw new Error('Session unavailable.');
     }
     currentSession.current = verified.data.session.id;
     bindWorkspaceSession(id, currentSession.current);
@@ -107,7 +110,7 @@ export function WorkspaceShell({
     if (
       !clean &&
       !window.confirm(
-        'Hay cambios sin guardar. Al volver podrás recuperar los borradores que este navegador haya conservado. ¿Quieres cerrar sesión?'
+        'You have unsaved changes. When you return, you can recover drafts saved by this browser. Sign out?'
       )
     )
       return;
@@ -123,20 +126,21 @@ export function WorkspaceShell({
     } catch {
       resumeWorkspaceJobs(user.id);
       window.dispatchEvent(new Event(sessionEvents.restored));
-      setError('No se pudo cerrar la sesión. Inténtalo de nuevo.');
+      setError('Could not sign out. Please try again.');
     } finally {
       setBusy(false);
     }
   }
-  if (destination || differentOwner) return <p role="status">Cambiando de sesión…</p>;
+  if (destination || differentOwner) return <p role="status">Switching session…</p>;
   return (
     <>
       <div hidden={locked} inert={locked || busy}>
         <div className="flex h-dvh flex-col overflow-hidden md:flex-row">
           <AppSidebar
-            userLabel={user.name || user.email || 'Mi cuenta'}
+            userLabel={user.name || user.email || 'My account'}
             onSignOut={signOut}
             busy={busy}
+            localMode={localMode}
           />
           <main className="min-w-0 flex-1 overflow-y-auto">
             {error && (
@@ -152,10 +156,10 @@ export function WorkspaceShell({
         <main className="flex min-h-dvh items-center justify-center px-4 py-8">
           <Card className="w-full max-w-md gap-4 p-8">
             <h1 ref={heading} tabIndex={-1} className="text-2xl font-semibold">
-              Tu sesión ha caducado
+              Your session has expired
             </h1>
             <p className="text-sm text-muted-foreground">
-              Vuelve a entrar con la misma cuenta para continuar donde estabas.
+              Sign in with the same account to continue where you left off.
             </p>
             <CredentialsForm initialEmail={user.email ?? ''} onSuccess={signedIn} />
           </Card>

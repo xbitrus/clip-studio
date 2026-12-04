@@ -1,0 +1,106 @@
+/* Local clipping workspace navigation; hosted workspace retains its own theme. */
+.clipper-sidebar,
+.clipper-sidebar-drawer {
+  background: #111218;
+  color: #f0f0f5;
+  border-right: 1px solid #292b35;
+}
+.clipper-sidebar {
+  width: 13.25rem;
+}
+.clipper-sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 4.75rem;
+  padding: 0 1.1rem;
+  color: #f6f6fa;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+.clipper-brand-icon {
+  display: grid;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  flex: none;
+  border-radius: 0.65rem;
+  color: #fff;
+  background: #666ce5;
+}
+.clipper-sidebar-nav {
+  display: grid;
+  align-content: start;
+  gap: 0.25rem;
+  flex: 1;
+  padding: 1rem 0.65rem;
+}
+.clipper-sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 2.7rem;
+  padding: 0.65rem 0.8rem;
+  border-radius: 0.6rem;
+  color: #a7a8b7;
+  font-size: 0.86rem;
+  font-weight: 550;
+  text-decoration: none;
+  transition:
+    color 0.15s ease,
+    background-color 0.15s ease;
+}
+.clipper-sidebar-link:hover {
+  color: #f0f0f6;
+  background: #24252f;
+}
+.clipper-sidebar-link[aria-current='page'] {
+  color: #f4f3ff;
+  background: #30304a;
+}
+.clipper-sidebar-link[aria-current='page'] svg {
+  color: #aeb2ff;
+}
+.clipper-sidebar :focus-visible,
+.clipper-sidebar-drawer :focus-visible,
+.clipper-mobile-bar :focus-visible {
+  outline: 2px solid #b5b9ff;
+  outline-offset: 3px;
+}
+.clipper-sidebar-footer {
+  border-top: 1px solid #292b35;
+  color: #a4a5b4;
+  font-size: 0.75rem;
+  padding: 1.15rem 1.4rem;
+}
+.clipper-mobile-bar {
+  color: #f0f0f5;
+  background: #111218;
+  border-bottom: 1px solid #292b35;
+}
+.clipper-mobile-bar button,
+.clipper-sidebar-drawer button {
+  color: #e6e6ef;
+  background: #24252f;
+  border-color: #393a48;
+}
+.clipper-sidebar-drawer::backdrop {
+  background: rgb(0 0 0 / 0.68);
+}
+@media (min-width: 768px) and (max-width: 1050px) {
+  div:has(> main .studio-workspace) > aside.clipper-sidebar {
+    width: 13.25rem;
+  }
+  div:has(> main .studio-workspace) > aside.clipper-sidebar a {
+    justify-content: flex-start;
+    padding-inline: 0.8rem;
+  }
+  div:has(> main .studio-workspace) > aside.clipper-sidebar .clipper-brand-icon {
+    position: static;
+    width: 2.2rem;
+    height: 2.2rem;
+    clip-path: none;
+  }
+}

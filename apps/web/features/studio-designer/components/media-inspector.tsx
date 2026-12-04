@@ -20,24 +20,24 @@ export function MediaInspector({
   }
   return (
     <fieldset className="edit-section">
-      <legend>Fuente</legend>
+      <legend>Source</legend>
       <p className="edit-note" role="status">
         {asset
           ? asset.name + (asset.durationMs !== undefined ? ' · ' + asset.durationMs + ' ms' : '')
           : asset === null
-            ? 'Recurso no disponible.'
-            : 'Cargando recurso…'}
+            ? 'Asset unavailable.'
+            : 'Loading asset…'}
       </p>
       {layer.type === 'video' && layer.playbackVariant && (
         <div className="edit-note">
-          Recorte procesado · {layer.playbackVariant.sourceStartMs}–
+          Processed clip · {layer.playbackVariant.sourceStartMs}–
           {layer.playbackVariant.sourceEndMs} ms
           <button
             type="button"
             className="edit-button"
             onClick={() => onCommand({ type: 'use-original-video', sceneId, layerId: layer.id })}
           >
-            Usar video original
+            Use original video
           </button>
         </div>
       )}
@@ -45,7 +45,7 @@ export function MediaInspector({
         {'sourceInMs' in layer && (
           <>
             <NumberField
-              label="Entrada de fuente (ms)"
+              label="Source in (ms)"
               value={layer.sourceInMs}
               disabled={asset?.durationMs === undefined}
               min={0}
@@ -56,7 +56,7 @@ export function MediaInspector({
               }}
             />
             <NumberField
-              label="Salida de fuente (ms)"
+              label="Source out (ms)"
               value={layer.sourceInMs + layer.endMs - layer.startMs}
               min={layer.sourceInMs + 1}
               max={asset?.durationMs}
@@ -69,7 +69,7 @@ export function MediaInspector({
               }}
             />
             <NumberField
-              label="Volumen (%)"
+              label="Volume (%)"
               min={0}
               step="any"
               value={layer.volume * 100}
@@ -80,17 +80,17 @@ export function MediaInspector({
         {layer.type === 'video' && (
           <>
             <SelectField
-              label="Encuadre"
+              label="Framing"
               value={layer.fit}
               onChange={(e) => patch({ fit: e.target.value === 'cover' ? 'cover' : 'contain' })}
             >
-              <option value="cover">Cubrir</option>
-              <option value="contain">Contener</option>
+              <option value="cover">Cover</option>
+              <option value="contain">Contain</option>
             </SelectField>
             {(['x', 'y'] as const).map((axis) => (
               <NumberField
                 key={axis}
-                label={axis === 'x' ? 'Foco horizontal (%)' : 'Foco vertical (%)'}
+                label={axis === 'x' ? 'Horizontal focus (%)' : 'Vertical focus (%)'}
                 min={0}
                 max={100}
                 step="any"
@@ -107,7 +107,7 @@ export function MediaInspector({
         asset?.durationMs !== undefined &&
         !!checkLayerRange(layer, {}, asset.durationMs) && (
           <p className="edit-note">
-            El tramo guardado excede la fuente.
+            The saved range exceeds the source.
             {asset.durationMs > 0 && (
               <button
                 type="button"
@@ -122,7 +122,7 @@ export function MediaInspector({
                   });
                 }}
               >
-                Encajar tramo en la fuente
+                Fit range to source
               </button>
             )}
           </p>

@@ -10,22 +10,22 @@ it.each([' x ', ' e\u0301'.repeat(130)])(
   async (password) => {
     login.mockResolvedValue({ data: { user: { id: 'u' } } });
     render(<CredentialsForm onSuccess={() => {}} />);
-    const field = screen.getByLabelText('Contraseña') as HTMLInputElement;
+    const field = screen.getByLabelText('Password') as HTMLInputElement;
     expect(field.getAttribute('maxlength')).toBeNull();
     expect(field.getAttribute('minlength')).toBeNull();
-    fireEvent.change(screen.getByLabelText('Correo electrónico'), {
+    fireEvent.change(screen.getByLabelText('Email'), {
       target: { value: 'a@test.test' },
     });
     fireEvent.change(field, { target: { value: password } });
     await act(async () => {
-      fireEvent.click(screen.getByRole('button', { name: 'Iniciar sesión' }));
+      fireEvent.click(screen.getByRole('button', { name: 'Sign in' }));
     });
     expect(login).toHaveBeenLastCalledWith({ email: 'a@test.test', password });
   }
 );
 it('uses the new credential policy only on signup', () => {
   render(<CredentialsForm signup onSuccess={() => {}} />);
-  const password = screen.getByLabelText('Contraseña') as HTMLInputElement;
+  const password = screen.getByLabelText('Password') as HTMLInputElement;
   expect([password.minLength, password.maxLength, password.autocomplete]).toEqual([
     8,
     128,

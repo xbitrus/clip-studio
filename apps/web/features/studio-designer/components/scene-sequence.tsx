@@ -26,7 +26,7 @@ export function SceneSequence({
       });
   }
   return (
-    <section className="edit-panel" aria-label="Secuencia de escenas">
+    <section className="edit-panel" aria-label="Scene sequence">
       <h2>
         <ListVideo aria-hidden="true" size={19} /> Escenas
       </h2>
@@ -38,7 +38,7 @@ export function SceneSequence({
               aria-pressed={scene.id === selectedId}
               onClick={() => onSelect(scene.id)}
             >
-              <span>{scene.editorial?.headline || 'Escena ' + (i + 1)}</span>
+              <span>{scene.editorial?.headline || 'Scene ' + (i + 1)}</span>
               <small>{timeLabel(scene.durationMs)}</small>
             </button>
           </li>
@@ -56,7 +56,7 @@ export function SceneSequence({
             })
           }
         >
-          Añadir escena
+          Add scene
         </button>
         {index >= 0 && (
           <>
@@ -66,7 +66,7 @@ export function SceneSequence({
               disabled={index === 0}
               onClick={() => move(-1)}
             >
-              Adelantar
+              Move earlier
             </button>
             <button
               type="button"
@@ -74,7 +74,7 @@ export function SceneSequence({
               disabled={index === scenes.length - 1}
               onClick={() => move(1)}
             >
-              Retrasar
+              Move later
             </button>
             <button
               type="button"
@@ -84,7 +84,7 @@ export function SceneSequence({
                 onCommand({ type: 'remove-scene', sceneId: scenes[index]!.id });
               }}
             >
-              Quitar escena
+              Remove scene
             </button>
           </>
         )}

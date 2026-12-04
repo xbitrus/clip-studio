@@ -40,18 +40,18 @@ export function AssistantPanel({
   return (
     <details className="edit-panel assistant-panel" onToggle={(e) => setOpen(e.currentTarget.open)}>
       <summary>
-        {source ? 'Pedir sugerencias de fragmentos' : 'Asistente de la conversación'}
+        {source ? 'Request clip suggestions' : 'Conversation assistant'}
       </summary>
       {open && (
         <>
           {context && (
             <p className="edit-note">
               {context.title}
-              {context.scene ? ' · Escena ' + context.scene : ''}
-              {context.layer ? ' · Capa seleccionada' : ''}
+              {context.scene ? ' · Scene ' + context.scene : ''}
+              {context.layer ? ' · Selected layer' : ''}
             </p>
           )}
-          <label htmlFor={id + 'binding'}>Conversación vinculada</label>
+          <label htmlFor={id + 'binding'}>Linked conversation</label>
           <select
             id={id + 'binding'}
             value={chosen ? chosen.bindingId : ''}
@@ -59,11 +59,10 @@ export function AssistantPanel({
           >
             {studio.target?.unavailable ? (
               <option value="" disabled>
-                Conversación {studio.target.id.slice(0, 8)} no disponible. Selecciona otra
-                conversación.
+                Conversation {studio.target.id.slice(0, 8)} is unavailable. Select another conversation.
               </option>
             ) : (
-              !studio.bindings.length && <option value="">Sin vínculo local</option>
+              !studio.bindings.length && <option value="">No local connection</option>
             )}
             {studio.bindings.map((b) => (
               <option key={b.bindingId} value={b.bindingId}>
@@ -72,9 +71,9 @@ export function AssistantPanel({
             ))}
           </select>
           <details>
-            <summary>Vincular una conversación</summary>
+            <summary>Link a conversation</summary>
             <p>
-              Descarga el permiso de cinco minutos y úsalo con el comando local de emparejamiento.
+              Download the five-minute authorization and use it with the local pairing command.
             </p>
             <button
               type="button"
@@ -82,12 +81,12 @@ export function AssistantPanel({
               disabled={studio.busy}
               onClick={() => void studio.run(studio.pair)}
             >
-              Descargar permiso
+              Download authorization
             </button>
           </details>
           {!source && (
             <>
-              <label htmlFor={id + 'kind'}>Solicitud</label>
+              <label htmlFor={id + 'kind'}>Request</label>
               <select
                 id={id + 'kind'}
                 value={kind}
@@ -101,7 +100,7 @@ export function AssistantPanel({
               </select>
             </>
           )}
-          <label htmlFor={id + 'message'}>Instrucciones para el chat</label>
+          <label htmlFor={id + 'message'}>Instructions for chat</label>
           <textarea
             id={id + 'message'}
             maxLength={6000}
@@ -111,10 +110,10 @@ export function AssistantPanel({
           />
           <small>
             {source
-              ? 'Video de ' + source.durationMs + ' ms'
+              ? 'Video of ' + source.durationMs + ' ms'
               : [
-                  selection.sceneId ? 'Escena ' + selection.sceneId : null,
-                  selection.layerId ? 'Capa ' + selection.layerId : null,
+                  selection.sceneId ? 'Scene ' + selection.sceneId : null,
+                  selection.layerId ? 'Layer ' + selection.layerId : null,
                   (selection.timeMs / 1000).toFixed(2) + ' s',
                 ]
                   .filter(Boolean)
@@ -123,8 +122,7 @@ export function AssistantPanel({
           {master && kind === 'voice' && (
             <>
               <p>
-                La narración usa la pista maestra. Activa las tomas por escena para seleccionar la
-                que quieras reemplazar.
+                Narration uses the master track. Enable scene takes to select the one to replace.
               </p>
               <button
                 className="edit-button"
@@ -133,7 +131,7 @@ export function AssistantPanel({
                 onClick={() =>
                   void studio.run(async () => {
                     const base = await savedRevision();
-                    if (!base) throw Error('No se pudo guardar la revisión.');
+                    if (!base) throw Error('Could not save the revision.');
                     await projectRequest('/api/studio/projects/' + project + '/scene-takes', {
                       method: 'POST',
                       headers: { 'Content-Type': 'application/json' },
@@ -143,7 +141,7 @@ export function AssistantPanel({
                   })
                 }
               >
-                Activar tomas de escena
+                Enable scene takes
               </button>
             </>
           )}
@@ -156,7 +154,7 @@ export function AssistantPanel({
               void studio.run(async () => {
                 const base = await savedRevision();
                 if (!base || base.document.id !== project || !chosen)
-                  throw Error('La revisión ya no está disponible.');
+                  throw Error('The revision is no longer available.');
                 await studio.send({
                   baseRevision: base.revision,
                   engine: base.document.engine,
@@ -171,11 +169,11 @@ export function AssistantPanel({
               });
             }}
           >
-            Enviar al chat vinculado
+            Send to linked chat
           </button>
           {studio.error && <p role="alert">{studio.error}</p>}
           {!!receipts.length && (
-            <ol aria-label="Recibos de solicitudes">
+            <ol aria-label="Request receipts">
               {receipts.map((r) => (
                 <RequestReceipt key={r.id} request={r} onRanges={onRanges} />
               ))}

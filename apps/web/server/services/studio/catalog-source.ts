@@ -9,7 +9,7 @@ export function packagesDirectory() {
   let root = resolve(process.cwd());
   while (!existsSync(join(root, 'pnpm-workspace.yaml'))) {
     const parent = dirname(root);
-    if (parent === root) throw new Error('No se encontró el catálogo instalado.');
+    if (parent === root) throw new Error('The installed catalog was not found.');
     root = parent;
   }
   return join(root, 'packages');

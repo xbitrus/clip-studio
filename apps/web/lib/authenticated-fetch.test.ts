@@ -16,6 +16,13 @@ beforeEach(() => {
   );
 });
 afterEach(() => vi.unstubAllGlobals());
+it('sends local requests without acquiring a login token', async () => {
+  bindWorkspaceSession('owner', 'local-session', true);
+  const response = await authenticatedFetch('/api/work', { method: 'POST' });
+  expect(response.ok).toBe(true);
+  expect(token).not.toHaveBeenCalled();
+  expect(new Headers(fetcher.mock.calls[0]?.[1]?.headers).has('authorization')).toBe(false);
+});
 it('jwtFetchPreservesAbortBodyHeadersAndSingleFlightsToken', async () => {
   const controller = new AbortController();
   const request = new Request(location.origin + '/api/work', {

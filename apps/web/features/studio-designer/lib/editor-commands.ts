@@ -13,7 +13,7 @@ type Box = Extract<Layer, { type: 'text' }>['box'];
 
 export function moveBeforeId(items: { id: string }[], id: string, direction: -1 | 1) {
   const index = items.findIndex((item) => item.id === id);
-  if (index < 0 || !items[index + direction]) throw new RangeError('No hay un elemento adyacente.');
+  if (index < 0 || !items[index + direction]) throw new RangeError('There is no adjacent item.');
   return direction < 0 ? items[index - 1]!.id : (items[index + 2]?.id ?? null);
 }
 
@@ -39,9 +39,9 @@ export function checkLayerRange(layer: Layer, patch: LayerPatch, durationMs?: nu
   const start = patch.startMs ?? layer.startMs,
     end = patch.endMs ?? layer.endMs;
   if (!Number.isSafeInteger(start) || !Number.isSafeInteger(end) || start < 0 || end <= start)
-    return 'El fin debe ser posterior al inicio y ambos deben ser milisegundos enteros.';
+    return 'End must be after start, and both must be whole milliseconds.';
   if ('sourceInMs' in layer) {
-    if (durationMs === undefined) return 'Falta la duración medida de la fuente.';
+    if (durationMs === undefined) return 'The measured source duration is missing.';
     const offset = patch.sourceInMs ?? layer.sourceInMs;
     if (
       layer.type === 'video' &&
@@ -49,9 +49,9 @@ export function checkLayerRange(layer: Layer, patch: LayerPatch, durationMs?: nu
       (offset < layer.playbackVariant.sourceStartMs ||
         offset + end - start > layer.playbackVariant.sourceEndMs)
     )
-      return 'El tramo queda fuera del recorte procesado. Usa el video original o ajusta el intervalo.';
+      return 'The range is outside the processed clip. Use the original video or adjust the range.';
     if (!Number.isSafeInteger(offset) || offset < 0 || offset + end - start > durationMs)
-      return 'El tramo debe caber en la duración medida de la fuente.';
+      return 'The range must fit within the measured source duration.';
   }
   return null;
 }
@@ -71,7 +71,7 @@ export function titleLayer(scene: Scene, canvas: Canvas): Layer {
   return {
     ...baseLayer(scene),
     type: 'text',
-    text: 'Título',
+    text: 'Title',
     box: {
       x: Math.round(canvas.width * 0.08),
       y: Math.round(canvas.height * 0.4),
@@ -100,7 +100,7 @@ export function mediaLayer(scene: Scene, canvas: Canvas, asset: AssetDescriptor)
   const base = { ...baseLayer(scene), assetId: asset.id };
   const box = { x: 0, y: 0, width: canvas.width, height: canvas.height };
   if (asset.mediaType.startsWith('image/')) return { ...base, type: 'image', box };
-  if (!asset.durationMs) throw new Error('El recurso carece de duración medida.');
+  if (!asset.durationMs) throw new Error('The asset has no measured duration.');
   const source = {
     ...base,
     endMs: Math.min(scene.durationMs, asset.durationMs),
@@ -110,5 +110,5 @@ export function mediaLayer(scene: Scene, canvas: Canvas, asset: AssetDescriptor)
   if (asset.mediaType.startsWith('audio/')) return { ...source, type: 'audio' };
   if (asset.mediaType.startsWith('video/'))
     return { ...source, type: 'video', box, fit: 'cover', focalPoint: { x: 0.5, y: 0.5 } };
-  throw new Error('Selecciona un archivo de imagen, audio o video.');
+  throw new Error('Select an image, audio, or video file.');
 }

@@ -298,7 +298,7 @@ export function SubtitleGeneratorContainer({ ownerId }: { ownerId: string }) {
 
                 {sourceDurationMs !== null && (
                   <div className="space-y-2">
-                    <h3 className="text-lg font-semibold">Vista previa</h3>
+                    <h3 className="text-lg font-semibold">Preview</h3>
                     <div
                       className={`${getAspectClass(aspectRatio)} mx-auto w-full max-w-sm overflow-hidden rounded-lg bg-black`}
                     >
@@ -317,15 +317,15 @@ export function SubtitleGeneratorContainer({ ownerId }: { ownerId: string }) {
 
                 <div className="flex flex-wrap gap-3">
                   <Button variant="secondary" onClick={() => downloadSrt(subtitlesSeconds)}>
-                    Descargar SRT
+                    Download SRT
                   </Button>
                   <Button variant="secondary" onClick={() => downloadVtt(subtitlesSeconds)}>
-                    Descargar VTT
+                    Download VTT
                   </Button>
                   {transcriptionJobId && (
                     <Button variant="secondary" asChild>
                       <NextLink href={'/editor/' + encodeURIComponent(transcriptionJobId)}>
-                        Abrir subtítulos originales en el editor
+                        Open original captions in the editor
                       </NextLink>
                     </Button>
                   )}

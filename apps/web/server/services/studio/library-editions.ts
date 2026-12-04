@@ -49,7 +49,7 @@ export async function publishEdition(library: LibraryService, owner: string, dat
       !source.manifest.builtin ||
       !(await library.verifiedComponent(owner, source))
     )
-      throw new ValidationError('Selecciona un preset de subtítulos verificado.');
+      throw new ValidationError('Select a verified caption preset.');
     return library.publish(
       owner,
       { ...source, id, version, name },
@@ -58,11 +58,11 @@ export async function publishEdition(library: LibraryService, owner: string, dat
   }
   const parsed = styleInput.safeParse(data);
   if (!parsed.success)
-    throw new ValidationError('La edición debe usar una familia y valores declarativos válidos.');
+    throw new ValidationError('The edition must use a valid family and declarative values.');
   const { tokens: appearance, ...rest } = parsed.data;
   const { foreground, background } = appearance.colors;
   if ((contrastRatio(foreground, background) ?? 0) < 3)
-    throw new ValidationError('El texto y el fondo necesitan contraste de al menos 3:1.');
+    throw new ValidationError('Text and background need at least 3:1 contrast.');
   const candidate = LibraryEntrySchema.safeParse({
     ...rest,
     tokens: appearance,
@@ -71,7 +71,7 @@ export async function publishEdition(library: LibraryService, owner: string, dat
     exposedRoles: rest.exposedRoles ?? ['colors.accent', 'typography.display.fontFamily'],
   });
   if (!candidate.success || candidate.data.kind !== 'style')
-    throw new ValidationError('La vinculación de fuentes no es válida.');
+    throw new ValidationError('The font binding is invalid.');
   const entry: EntryOf<'style'> = candidate.data;
   const display = appearance.typography.display;
   if (
@@ -83,7 +83,7 @@ export async function publishEdition(library: LibraryService, owner: string, dat
         f.weight.max >= display.weight
     )
   )
-    throw new ValidationError('Vincula una fuente que cubra el peso de texto indicado.');
+    throw new ValidationError('Link a font that supports the specified text weight.');
   await library.verifyEditionFonts(owner, entry);
   return library.publish(owner, entry);
 }

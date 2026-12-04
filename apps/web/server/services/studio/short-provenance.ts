@@ -62,7 +62,7 @@ export async function cropDiagnostics(
         code: 'crop-provenance',
         sceneId,
         layerId: layer.id,
-        message: 'El trabajo no acredita este recorte. Usa el video original.',
+        message: 'This job does not verify this crop. Use the original video.',
       });
   return diagnostics;
 }

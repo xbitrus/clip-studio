@@ -41,13 +41,13 @@ export function ShortAssistant({
   }, [open]);
   return (
     <details className="edit-panel" onToggle={(e) => setOpen(e.currentTarget.open)}>
-      <summary>Asistente para Shorts</summary>
+      <summary>Shorts assistant</summary>
       {open && (
         <>
           <label>
-            Proyecto con la conversación vinculada
+            Project with linked conversation
             <select value={id} onChange={(e) => setId(e.target.value)}>
-              <option value="">Elige un proyecto</option>
+              <option value="">Choose a project</option>
               {list.map((p) => (
                 <option value={p.id} key={p.id}>
                   {p.title}

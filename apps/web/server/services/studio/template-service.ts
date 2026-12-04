@@ -43,9 +43,9 @@ function invalid(message: string): never {
 }
 function structureDocument(template: EntryOf<'template'>): ProjectDraft {
   const s = template.structure;
-  if (!s) invalid('Esta versión de la plantilla no contiene una estructura editable.');
+  if (!s) invalid('This template version has no editable structure.');
   if (s.scenes.some((scene) => scene.templateRef))
-    invalid('La estructura debe contener escenas independientes.');
+    invalid('The structure must contain separate scenes.');
   const doc = ProjectDraftSchema.safeParse({
     schemaVersion: 1,
     id: randomUUID(),
@@ -59,7 +59,7 @@ function structureDocument(template: EntryOf<'template'>): ProjectDraft {
     brandSnapshot: null,
     durationMs: projectDurationMs(s),
   });
-  if (!doc.success) invalid('La estructura de escenas o sus identificadores no son válidos.');
+  if (!doc.success) invalid('The scene structure or identifiers are invalid.');
   return doc.data;
 }
 function assignSlot(
@@ -71,7 +71,7 @@ function assignSlot(
 ) {
   const scene = document.scenes.find((s) => s.id === target.sceneId);
   if (target.field === 'headline' || target.field === 'narration') {
-    if (!scene || type !== 'string') invalid('El campo editorial requiere una escena y texto.');
+    if (!scene || type !== 'string') invalid('The editorial field requires a scene and text.');
     if (typeof value === 'string') {
       scene.editorial ??= {};
       scene.editorial[target.field] = value;
@@ -86,9 +86,9 @@ function assignSlot(
   const layer = (target.sceneId === null ? document.globalAudio : scene?.layers)?.find(
     (l) => l.id === target.layerId
   );
-  if (!layer) invalid('La capa del campo de contenido no existe.');
+  if (!layer) invalid('The content field layer does not exist.');
   if (target.field === 'prop') {
-    if (layer.type !== 'component') invalid('Se necesita una capa de componente.');
+    if (layer.type !== 'component') invalid('A component layer is required.');
     const pin = layer.componentRef;
     const entry = libraries.find((e) => e.id === pin.id && e.version === pin.version);
     if (
@@ -96,12 +96,12 @@ function assignSlot(
       !Object.hasOwn(manifestFields(entry.manifest), target.key) ||
       manifestFields(entry.manifest)[target.key]?.type !== type
     )
-      invalid('La propiedad no coincide con el manifiesto del componente.');
+      invalid('The property does not match the component manifest.');
     if (value !== undefined)
       layer.props = Object.fromEntries([...Object.entries(layer.props), [target.key, value]]);
     return;
   }
-  if (type !== 'string') invalid('Este destino requiere un valor de texto.');
+  if (type !== 'string') invalid('This target requires a text value.');
   if (target.field === 'asset' && 'assetId' in layer) {
     if (typeof value === 'string' && value !== layer.assetId) {
       if (layer.type === 'audio') delete layer.take;
@@ -112,12 +112,12 @@ function assignSlot(
     if (typeof value === 'string') layer.text = value;
   } else if (target.field === 'caption' && layer.type === 'captions') {
     const cue = layer.cues.find((c) => c.id === target.cueId);
-    if (!cue) invalid('El subtítulo del campo no existe.');
+    if (!cue) invalid('The field caption does not exist.');
     if (typeof value === 'string' && cue.text !== value) {
       cue.text = value;
       delete cue.words;
     }
-  } else invalid('El destino del campo no corresponde a la capa.');
+  } else invalid('The field target does not match the layer.');
 }
 function renewIds(doc: ProjectDraft) {
   const ids = new Map<string, string>();
@@ -133,7 +133,7 @@ function renewIds(doc: ProjectDraft) {
       if (l.type === 'captions') {
         if (l.sourceAudioLayerId)
           l.sourceAudioLayerId =
-            ids.get(l.sourceAudioLayerId) ?? invalid('Falta la pista de audio vinculada.');
+            ids.get(l.sourceAudioLayerId) ?? invalid('The linked audio track is missing.');
         for (const cue of l.cues) cue.id = randomUUID();
       }
   }
@@ -151,19 +151,19 @@ export class TemplateService {
   ) {
     const doc = structureDocument(template);
     if (!supportsStudioEngine(template, doc.engine) || (input && doc.engine !== input.engine))
-      invalid('La plantilla no tiene implementación para este motor.');
+      invalid('The template has no implementation for this engine.');
     if (input?.styleRef !== undefined) doc.styleRef = input.styleRef;
     if (input?.brandRef) {
       const brand = await this.library.get(owner, input.brandRef);
-      if (brand.kind !== 'brand') invalid('La referencia de marca no es válida.');
+      if (brand.kind !== 'brand') invalid('The brand reference is invalid.');
       doc.brandSnapshot = { ref: input.brandRef, values: brand.values };
     }
     const libs = await Promise.all(projectPins(doc).map((ref) => this.library.get(owner, ref)));
     if (libs.some((entry) => !supportsStudioEngine(entry, doc.engine)))
-      invalid('Una dependencia no dispone de implementación para este motor.');
+      invalid('A dependency has no implementation for this engine.');
     for (const entry of libs)
       if (entry.kind === 'component' && !(await this.library.verifiedComponent(owner, entry)))
-        invalid('El código del componente no corresponde a una implementación verificada.');
+        invalid('The component code does not match a verified implementation.');
     const slots = template.structure!.slots,
       props = template.manifest.props,
       content = input?.content ?? {};
@@ -171,15 +171,15 @@ export class TemplateService {
       Object.keys(slots).length !== Object.keys(props).length ||
       Object.keys(slots).some((k) => !Object.hasOwn(props, k))
     )
-      invalid('Cada campo del manifiesto necesita un destino.');
+      invalid('Each manifest field needs a target.');
     if (input && !validComponentProps(content, template.manifest))
       invalid(
-        'El contenido incluye campos desconocidos, obligatorios sin completar o de tipo incorrecto.'
+        'The content contains unknown fields, missing required fields, or incorrect types.'
       );
     const used = new Set<string>();
     for (const [key, target] of Object.entries(slots)) {
       const identity = JSON.stringify(target);
-      if (used.has(identity)) invalid('Hay varios campos para el mismo destino.');
+      if (used.has(identity)) invalid('Multiple fields share the same target.');
       used.add(identity);
       assignSlot(
         doc,
@@ -223,7 +223,7 @@ export class TemplateService {
           layer.templateRef &&
           dependencies.libraries[libraryKey(layer.templateRef)]?.kind !== 'component'
         )
-          invalid('Los subtítulos requieren un preset de componente verificado.');
+          invalid('Captions require a verified component preset.');
         if (layer.overrides)
           diagnostics.push(...projectAppearance(doc, dependencies, layer).diagnostics);
       }
@@ -255,10 +255,10 @@ export class TemplateService {
   }
   async prepare(owner: string, data: unknown) {
     const parsed = instanceInput.safeParse(data);
-    if (!parsed.success) invalid('La solicitud de instancia no es válida.');
+    if (!parsed.success) invalid('The instance request is invalid.');
     const input = parsed.data,
       template = await this.library.get(owner, input.templateRef);
-    if (template.kind !== 'template') invalid('Se requiere una plantilla.');
+    if (template.kind !== 'template') invalid('A template is required.');
     const doc = await this.materialize(owner, template, input);
     renewIds(doc);
     for (const scene of doc.scenes) scene.templateRef = input.templateRef;
@@ -269,7 +269,7 @@ export class TemplateService {
   }
   async fromProject(owner: string, id: string, data: unknown) {
     const parsed = publishInput.safeParse(data);
-    if (!parsed.success) invalid('Indica un nombre y una revisión válida.');
+    if (!parsed.success) invalid('Enter a name and a valid revision.');
     const record = await this.projects.get(owner, id);
     if (record.revision !== parsed.data.baseRevision) throw new ConflictError(record);
     const d = record.document;

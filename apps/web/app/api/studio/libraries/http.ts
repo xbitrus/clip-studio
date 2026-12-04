@@ -31,7 +31,7 @@ export async function libraryResponse<T>(
   } catch (error) {
     if (error instanceof UnauthorizedError) {
       return NextResponse.json(
-        { success: false, error: 'Inicia sesión para acceder a las bibliotecas.' },
+        { success: false, error: 'Sign in to access libraries.' },
         { status: 401 }
       );
     }
@@ -46,7 +46,7 @@ export async function libraryResponse<T>(
     }
     console.error('Studio library request failed:', error);
     return NextResponse.json(
-      { success: false, error: 'No se pudo completar la operación de la biblioteca.' },
+      { success: false, error: 'Could not complete the library operation.' },
       { status: 500 }
     );
   }

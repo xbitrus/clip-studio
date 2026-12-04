@@ -57,7 +57,7 @@ export function StudioProjectPreview({
         const data = await response.json();
         if (!response.ok)
           throw new Error(
-            data.diagnostics?.[0]?.message || data.error || 'No se pudo abrir la vista previa.'
+            data.diagnostics?.[0]?.message || data.error || 'Could not open the preview.'
           );
         if (
           data.instance !== instance ||
@@ -65,11 +65,11 @@ export function StudioProjectPreview({
           data.origin === location.origin ||
           !/^https?:$/.test(new URL(data.origin).protocol)
         )
-          throw new Error('El origen de vista previa no es válido.');
+          throw new Error('The preview origin is invalid.');
         if (!controller.signal.aborted) setSession(data);
       } catch (cause) {
         if (!controller.signal.aborted)
-          setError(cause instanceof Error ? cause.message : 'No se pudo abrir la vista previa.');
+          setError(cause instanceof Error ? cause.message : 'Could not open the preview.');
       }
     })();
     let retired: Promise<void> | undefined;
@@ -141,8 +141,8 @@ export function StudioProjectPreview({
       if (msg.type === 'studio.error')
         setError(
           msg.code === 'native-font'
-            ? 'El navegador no pudo cargar la fuente. Vincula un archivo de fuente válido.'
-            : 'La sesión de vista previa no está disponible.'
+            ? 'The browser could not load the font. Link a valid font file.'
+            : 'The preview session is unavailable.'
         );
       if (msg.type === 'studio.time' && Number.isSafeInteger(msg.timeMs) && msg.timeMs >= 0) {
         time = msg.timeMs;
@@ -177,7 +177,7 @@ export function StudioProjectPreview({
       <iframe
         ref={frame}
         src={source}
-        title="Vista previa del proyecto"
+        title="Project preview"
         sandbox="allow-scripts allow-same-origin"
         allow="autoplay"
         referrerPolicy="no-referrer"
@@ -185,6 +185,6 @@ export function StudioProjectPreview({
       />
     </>
   ) : (
-    <p role="status">Preparando la vista previa…</p>
+    <p role="status">Preparing preview…</p>
   );
 }

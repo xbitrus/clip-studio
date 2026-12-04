@@ -19,12 +19,12 @@ import { ValidationError } from '@/server/lib/utils';
 
 export function candidateDocument(base: ProjectRecord, input: ProposalInput, ref?: LibraryRef) {
   if (base.importContext?.mode === 'original')
-    throw new ValidationError('Este original es de solo lectura.');
+    throw new ValidationError('This original is read-only.');
   let used = false;
   function layerPin(layer: Layer) {
     if (layer.type === 'component' && layer.componentRef.id === '$candidate') {
       if (!ref || layer.componentRef.version !== 1)
-        throw new ValidationError('Referencia de candidato no válida.');
+        throw new ValidationError('Invalid candidate reference.');
       layer.componentRef = ref;
       used = true;
     }
@@ -32,7 +32,7 @@ export function candidateDocument(base: ProjectRecord, input: ProposalInput, ref
   let document = base.document;
   for (const command of structuredClone(input.commands) as ProjectCommand[]) {
     if (command.type === 'replace-take')
-      throw new ValidationError('Las tomas requieren un recibo de generación verificado.');
+      throw new ValidationError('Takes require a verified generation receipt.');
     const added =
       command.type === 'add-scene'
         ? command.scene.layers
@@ -40,7 +40,7 @@ export function candidateDocument(base: ProjectRecord, input: ProposalInput, ref
           ? [command.layer]
           : [];
     if (added.some((layer) => layer.type === 'audio' && layer.take))
-      throw new ValidationError('La propuesta no puede crear metadatos de toma.');
+      throw new ValidationError('The proposal cannot create take metadata.');
     if (command.type === 'update-layer' && command.patch.assetId) {
       const old = (
         command.sceneId === null
@@ -48,12 +48,12 @@ export function candidateDocument(base: ProjectRecord, input: ProposalInput, ref
           : document.scenes.find((s) => s.id === command.sceneId)?.layers
       )?.find((l) => l.id === command.layerId);
       if (old?.type === 'audio' && old.take)
-        throw new ValidationError('La toma debe repararse desde la narración.');
+        throw new ValidationError('Repair the take from the narration editor.');
     }
     added.forEach(layerPin);
     if (command.type === 'update-layer' && command.patch.componentRef?.id === '$candidate') {
       if (!ref || command.patch.componentRef.version !== 1)
-        throw new ValidationError('Referencia de candidato no válida.');
+        throw new ValidationError('Invalid candidate reference.');
       command.patch.componentRef = ref;
       used = true;
     }
@@ -66,7 +66,7 @@ export function candidateDocument(base: ProjectRecord, input: ProposalInput, ref
             : document.scenes.find((s) => s.id === command.sceneId)?.layers
         )?.find((l) => l.id === command.layerId);
         if (current?.type === 'audio' && (current.take || current.assetId === master))
-          throw new ValidationError('Las tomas importadas se editan desde narración.');
+          throw new ValidationError('Edit imported takes from the narration editor.');
       }
     }
     document = applyCommand(document, command);
@@ -84,7 +84,7 @@ export function candidateDocument(base: ProjectRecord, input: ProposalInput, ref
         )
       ))
   )
-    throw new ValidationError('Inserta una capa visible con la referencia $candidate.');
+    throw new ValidationError('Insert a visible layer with the $candidate reference.');
   return document;
 }
 export async function compileAtRenderer(
@@ -184,7 +184,7 @@ export async function checkAtRenderer(
       (r) =>
         r.diagnostics.some((d) => d.severity === 'error') ||
         (r.moduleHashes !== undefined && !!r.samples?.length),
-      'La comprobación de montaje requiere capturas y módulos revisados.'
+      'Assembly verification requires reviewed captures and modules.'
     )
     .parse(result);
 }

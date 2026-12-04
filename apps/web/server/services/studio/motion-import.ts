@@ -160,12 +160,12 @@ export async function prepareMotion(
       );
     } catch {
       throw new ValidationError(
-        'No se pudo obtener una captura estable de los archivos registrados.'
+        'Could not obtain a stable snapshot of the registered files.'
       );
     }
     const input = model.safeParse(JSON.parse(await readFile(join(stage, 'model.json'), 'utf8')));
     if (!input.success)
-      throw new ValidationError('El modelo de la fuente contiene datos no válidos.');
+      throw new ValidationError('The source model contains invalid data.');
     const capture = input.data,
       ep = capture.episode;
     const document: ProjectDraft = {
@@ -223,22 +223,22 @@ export async function prepareMotion(
     }
     if (!ep) {
       context.originalAssetId = media.get('original.mp4')?.id;
-      if (!context.originalAssetId) pending('video', 'Falta el archivo de video original.');
+      if (!context.originalAssetId) pending('video', 'The original video file is missing.');
       return { document, context };
     }
     if (ep.series !== undefined || ep.dateLabel !== undefined || ep.date !== undefined)
       context.editorial = { series: ep.series, dateLabel: ep.dateLabel, date: ep.date };
     document.styleRef = await resolveStyle(owner, capture, library, assets);
     if (!document.styleRef && (capture.meta.styleId || capture.frame))
-      pending('style', 'Selecciona una edición compatible del estilo de origen.');
+      pending('style', 'Select a compatible edition of the source style.');
     if (capture.captions === null)
-      pending('captions', 'Falta el archivo de subtítulos del episodio.');
+      pending('captions', 'The episode caption file is missing.');
     if (capture.revisionStatus === 'missing-captions')
       context.diagnostics.push({
         code: 'source-revision-incomplete',
         severity: 'warning',
         message:
-          'Se recuperaron las escenas. Faltan los subtítulos necesarios para verificar la revisión completa del origen.',
+          'Scenes were recovered. Captions needed to verify the complete source revision are missing.',
       });
     const changed = (scene: z.infer<typeof sourceScene>) =>
       dirty(scene) ||
@@ -273,7 +273,7 @@ export async function prepareMotion(
       const end = ms(secondsElapsed),
         durationMs = end - start;
       if (!durationMs || secondsElapsed > 7200)
-        throw new ValidationError('La duración del episodio no es válida.');
+        throw new ValidationError('The episode duration is invalid.');
       const scene: Scene = {
         id: randomUUID(),
         durationMs,
@@ -320,7 +320,7 @@ export async function prepareMotion(
         if (!asset?.hasAudio || !asset.durationMs)
           pending(
             'audio',
-            'Falta la toma de la escena ' + document.scenes.length + '.',
+            'Missing take for scene ' + document.scenes.length + '.',
             offset,
             scene.id,
             { inactiveTake: useMaster, spokenText: capture.meta.audioBindings[audio] }
@@ -377,16 +377,16 @@ export async function prepareMotion(
       context.diagnostics.push({
         severity: 'warning',
         code: 'unverified-words',
-        message: 'Se conservó el texto. La fuente no acredita el reloj de cada palabra.',
+        message: 'Text was preserved. The source does not verify each word’s timing.',
       });
     if (capture.captions?.some((c) => ms(c.end) > document.durationMs))
-      throw new ValidationError('Hay subtítulos fuera de la duración del episodio.');
+      throw new ValidationError('Some captions fall outside the episode duration.');
     if (ep.scenes.some((s) => s.kind || s.design || s.hero || s.diagram))
       context.diagnostics.push({
         severity: 'warning',
         code: 'editorial-layout',
         message:
-          'El contenido editorial se conserva en cada escena. Revisa la composición de sus fases y diagramas.',
+          'Editorial content is preserved in each scene. Review the composition of its stages and diagrams.',
       });
     return { document, context };
   } finally {

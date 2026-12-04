@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { auth } from '@/auth';
 import { WorkspaceShell } from '@/features/auth/components/workspace-shell';
 import { safeReturnPath } from '@/lib/safe-return-path';
+import { isLocalMode } from './local-mode';
 
 type Query = Record<string, string | string[] | undefined>;
 type User = NonNullable<Awaited<ReturnType<typeof auth>>>['user'];
@@ -28,7 +29,12 @@ export function workspacePage(
       redirect('/signin?callbackUrl=' + encodeURIComponent(target));
     }
     return (
-      <WorkspaceShell key={identity.user.id} user={identity.user} sessionId={identity.session.id}>
+      <WorkspaceShell
+        key={identity.user.id}
+        user={identity.user}
+        sessionId={identity.session.id}
+        localMode={isLocalMode()}
+      >
         {await render(identity.user, props)}
       </WorkspaceShell>
     );

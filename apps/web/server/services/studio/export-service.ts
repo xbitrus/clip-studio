@@ -40,7 +40,7 @@ export function storedExport(job: Job): ExportInput {
     input.snapshot.ownerId !== job.userId ||
     input.snapshot.document.id !== input.projectId
   )
-    throw Error('La instantánea de exportación no es válida.');
+    throw Error('The export snapshot is invalid.');
   return input;
 }
 export interface ExportJob {
@@ -105,7 +105,7 @@ function query(tx: Pick<Tx, 'select'>) {
     .from(jobs)
     .innerJoin(queueTasks, eq(queueTasks.jobId, jobs.id));
 }
-const missing = () => new ProjectNotFoundError('Exportación no encontrada.');
+const missing = () => new ProjectNotFoundError('Export not found.');
 async function fenced(tx: Tx, claim: ClaimedTask) {
   const { task, job } = claim;
   if (job.type !== 'studio_export' || !task.attemptId) throw new LostExportAttempt();
@@ -137,7 +137,7 @@ export class ExportService {
   async enqueue(owner: string, id: string, body: unknown): Promise<ExportJob> {
     const parsed = request.safeParse(body);
     if (!parsed.success)
-      throw new ValidationError('La revisión o la clave de exportación no es válida.');
+      throw new ValidationError('The revision or export key is invalid.');
     if (!z.uuid().safeParse(id).success) throw new ProjectNotFoundError();
     id = id.toLowerCase();
     const { baseRevision, idempotencyKey } = parsed.data;
@@ -160,7 +160,7 @@ export class ExportService {
       if (existing) {
         const job = project(existing);
         if (job.revision !== baseRevision)
-          throw new ExportKeyCollision('La clave ya corresponde a otra revisión.');
+          throw new ExportKeyCollision('The key already belongs to another revision.');
         return job;
       }
       const row = await readBaseRevision(tx, owner, id, baseRevision);
@@ -243,7 +243,7 @@ export class ExportService {
   async heartbeat(claim: ClaimedTask, progress?: number) {
     return db.transaction(async (tx) => {
       const row = await fenced(tx, claim);
-      if (row.status === 'cancelling') throw new LostExportAttempt('Cancelación solicitada.');
+      if (row.status === 'cancelling') throw new LostExportAttempt('Cancellation requested.');
       await tx
         .update(queueTasks)
         .set({ leaseUntil: leaseDeadline })
@@ -321,7 +321,7 @@ export class ExportService {
               status === 'failed'
                 ? cause instanceof InvalidExport || cause instanceof ExportAttemptFailure
                   ? cause.message
-                  : 'No se pudo completar la exportación.'
+                  : 'Could not complete the export.'
                 : null,
           })
           .where(eq(jobs.id, row.jobId));

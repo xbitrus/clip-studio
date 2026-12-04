@@ -18,6 +18,6 @@ export async function registeredSources(): Promise<MotionSource[]> {
   try {
     return z.array(motionSourceSchema).parse(JSON.parse(await readFile(config, 'utf8')));
   } catch {
-    throw new ValidationError('No se pudo leer el registro de fuentes del estudio.');
+    throw new ValidationError('Could not read the studio source registry.');
   }
 }

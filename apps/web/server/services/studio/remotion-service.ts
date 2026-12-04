@@ -77,7 +77,7 @@ export async function startStudioView(
   signal?: AbortSignal
 ) {
   const parsed = (kind === 'preview' ? previewRequest : request).safeParse(body);
-  if (!parsed.success) throw new ValidationError('La solicitud de revisión no es válida.');
+  if (!parsed.success) throw new ValidationError('The revision request is invalid.');
   signal?.throwIfAborted();
   const record = await projects.get(ownerId, id);
   if (record.revision !== parsed.data.baseRevision) throw new ConflictError(record);

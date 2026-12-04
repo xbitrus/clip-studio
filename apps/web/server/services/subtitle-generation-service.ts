@@ -116,10 +116,10 @@ export class SubtitleGenerationService {
         redirect: 'error',
         cache: 'no-store',
       });
-      if (!status.ok) throw new Error('No se pudo consultar la exportación.');
+      if (!status.ok) throw new Error('Could not check the export.');
       const receipt = await status.json();
       if (receipt.status === 'failed' || receipt.status === 'cancelled')
-        throw new Error('La exportación falló.');
+        throw new Error('The export failed.');
       if (receipt.status === 'completed') {
         // The renderer controls its receipt URL. Only fetch this exact job's fixed artifact.
         const file = await fetch(resource + '.mp4', {
@@ -127,7 +127,7 @@ export class SubtitleGenerationService {
           redirect: 'error',
           cache: 'no-store',
         });
-        if (!file.ok || !file.body) throw new Error('No se pudo recuperar la exportación.');
+        if (!file.ok || !file.body) throw new Error('Could not retrieve the export.');
         const output = await assets.ingest(owner, {
           filename: webJobId + '.mp4',
           mediaType: 'video/mp4',
@@ -153,7 +153,7 @@ export class SubtitleGenerationService {
         }
       }
     }
-    throw new Error('Se agotó el tiempo de exportación.');
+    throw new Error('The export timed out.');
   }
 }
 export const subtitleGenerationService = new SubtitleGenerationService();

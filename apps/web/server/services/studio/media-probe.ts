@@ -262,6 +262,6 @@ export async function mediaProbe(path: string, mediaType?: MediaType): Promise<M
   } catch (error) {
     if (isFileError(error, 'ENOENT'))
       throw new Error('ffprobe is required for Studio media uploads.');
-    throw new ValidationError('El archivo no es válido o no coincide con el tipo indicado.');
+    throw new ValidationError('The file is invalid or does not match the specified type.');
   }
 }

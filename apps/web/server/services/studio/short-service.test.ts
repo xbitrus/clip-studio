@@ -323,7 +323,7 @@ it('uses a compatible prepared layout and adapts its caption preset to each sour
       templateRef: ref,
       canvas: { width: 640, height: 360, fps: 25 },
     })
-  ).rejects.toThrow(/lienzo/);
+  ).rejects.toThrow(/canvas/);
   expect(insert).not.toHaveBeenCalled();
 });
 

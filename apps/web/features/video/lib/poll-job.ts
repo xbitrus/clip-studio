@@ -60,13 +60,13 @@ export async function pollJobUntilDone(
   // It may already be aborted when a late 202 body supplies the job ID.
   const signal = AbortSignal.any([operation.signal, controller.signal]);
   const deadline = setTimeout(
-    () => controller.abort(new Error('Se agotó el tiempo de espera del trabajo.')),
+    () => controller.abort(new Error('The job timed out.')),
     timeoutMs
   );
   function checkOwner() {
     const current = workspaceIdentity();
     if (!operation.ownerId || operation.ownerId !== current.ownerId) {
-      throw new DOMException('El trabajo pertenece a otra cuenta.', 'AbortError');
+      throw new DOMException('The job belongs to another account.', 'AbortError');
     }
     signal.throwIfAborted();
     return current.active;
@@ -80,7 +80,7 @@ export async function pollJobUntilDone(
       }
       const res = await authenticatedFetch(url, { signal });
       if (res.status === 401) continue; // Transport suspends this session before returning 401.
-      if (!res.ok) throw new Error('No se pudo consultar el trabajo (' + res.status + ').');
+      if (!res.ok) throw new Error('Could not check the job (' + res.status + ').');
       const body = (await res.json()) as
         | { success: true; data: PolledJob }
         | { success: false; error: string };

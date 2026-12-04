@@ -1,6 +1,7 @@
 import { workspacePage } from '@/server/auth/page-policy';
 import { ShortsWorkspace } from '@/features/studio-shorts/components/shorts-workspace';
-export const metadata = { title: 'Shorts · Video Wizard' };
+import { isLocalMode } from '@/server/auth/local-mode';
+export const metadata = { title: 'Clip studio · Video Wizard' };
 export default workspacePage('/shorts', async (user, { searchParams }) => {
   const { source } = await searchParams;
   const sourceId = typeof source === 'string' ? source : undefined;
@@ -10,6 +11,7 @@ export default workspacePage('/shorts', async (user, { searchParams }) => {
       ownerId={user.id}
       sourceId={sourceId}
       analysisAvailable={!!process.env.OPENAI_API_KEY}
+      localMode={isLocalMode()}
     />
   );
 });

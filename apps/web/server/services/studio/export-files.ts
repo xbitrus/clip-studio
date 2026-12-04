@@ -36,7 +36,7 @@ export async function preparePublication(
   const root = runtime();
   const source = join(root, 'staging', ...ids(job, attempt));
   if ((await realpath(source)) !== join(await realpath(root), 'staging', job, attempt))
-    throw Error('Directorio de intento no válido.');
+    throw Error('Invalid attempt directory.');
   const dest = publishedDirectory(owner, snapshot.document.id, snapshot.revision, job, attempt);
   const ready = join(root, 'incoming', ...ids(job, attempt));
   await mkdir(dirname(ready), { recursive: true, mode: 0o700 });
@@ -55,7 +55,7 @@ export async function preparePublication(
             header.readUInt32BE(16) !== result.width ||
             header.readUInt32BE(20) !== result.height
           )
-            throw Error('La captura tiene dimensiones no válidas.');
+            throw Error('The capture dimensions are invalid.');
         }
         const hash = createHash('sha256');
         await pipeline(
@@ -70,7 +70,7 @@ export async function preparePublication(
           { signal }
         );
         if (hash.digest('hex') !== a.sha256)
-          throw Error('El hash del archivo generado no coincide.');
+          throw Error('The generated file hash does not match.');
       } finally {
         await file.close();
       }

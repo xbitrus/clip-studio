@@ -237,7 +237,7 @@ export function ClipCard({
             disabled={openingDesigner}
             onClick={onOpenDesigner}
           >
-            Abrir en diseñador
+            Open in designer
           </Button>
         )}
 

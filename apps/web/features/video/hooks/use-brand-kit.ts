@@ -46,11 +46,11 @@ export function useBrandKit(ownerId: string) {
   );
   const uploadLogo = async (file: File) => {
     const { signal, ownerId: activeOwner } = workspaceIdentity();
-    if (activeOwner !== ownerId) throw new Error('La cuenta cambió.');
+    if (activeOwner !== ownerId) throw new Error('The account changed.');
     const asset = await uploadEditorAsset(file, signal);
     signal.throwIfAborted();
     if (!['image/png', 'image/jpeg', 'image/webp'].includes(asset.mediaType))
-      throw new Error('Selecciona una imagen PNG, JPEG o WebP.');
+      throw new Error('Select a PNG, JPEG, or WebP image.');
     updateBrandKit({ logoAssetId: asset.id });
   };
   const previewBrandKit = brandKit

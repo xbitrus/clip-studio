@@ -36,17 +36,17 @@ export function ImportSource({
       router.push('/designer/' + encodeURIComponent(project.document.id));
     } catch (e) {
       if (!request.signal.aborted)
-        setError(e instanceof Error ? e.message : 'No se pudo importar.');
+        setError(e instanceof Error ? e.message : 'Could not import.');
     } finally {
       if (!request.signal.aborted) setBusy(false);
     }
   }
   if (!sources.length) return null;
   return (
-    <section aria-label="Importar al diseñador" className="studio-catalog p-3">
+    <section aria-label="Import into designer" className="studio-catalog p-3">
       {kind === 'motion-studio' && (
         <label>
-          Fuente de Motion Studio{' '}
+          Motion Studio source{' '}
           <select value={id} onChange={(e) => setId(e.target.value)}>
             {sources.map((s) => (
               <option key={s}>{s}</option>
@@ -56,10 +56,10 @@ export function ImportSource({
       )}
       <button className="studio-secondary" onClick={() => void submit()} disabled={busy}>
         {busy
-          ? 'Importando…'
+          ? 'Importing…'
           : kind === 'legacy-job'
-            ? 'Abrir este trabajo en el diseñador'
-            : 'Importar al diseñador'}
+            ? 'Open this job in the designer'
+            : 'Import into designer'}
       </button>
       {error && <p role="alert">{error}</p>}
     </section>

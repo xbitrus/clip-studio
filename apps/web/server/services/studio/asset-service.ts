@@ -140,10 +140,10 @@ async function readMetadata(path: string, mediaType: string, size: number) {
       JSON.parse(text);
     } catch (error) {
       if (!(error instanceof SyntaxError || error instanceof TypeError)) throw error;
-      throw new ValidationError('El archivo no contiene JSON válido.');
+      throw new ValidationError('The file does not contain valid JSON.');
     }
   } else if (!(await isFontFile(path, mediaType, size))) {
-    throw new ValidationError('El archivo de fuente no es válido.');
+    throw new ValidationError('The source file is invalid.');
   }
   return { hasAudio: false };
 }
@@ -180,7 +180,7 @@ export class AssetService {
       filename === '..' ||
       /[\\/\p{Cc}]/u.test(filename)
     ) {
-      throw new ValidationError('El nombre del archivo no es válido.');
+      throw new ValidationError('The file name is invalid.');
     }
     mediaType = mediaType.split(';', 1)[0]!.trim().toLowerCase();
     if (mediaType === 'audio/x-wav') mediaType = 'audio/wav';
@@ -203,7 +203,7 @@ export class AssetService {
             const bytes = Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk);
             sizeBytes += bytes.length;
             if (isJson && sizeBytes > MAX_JSON_BYTES) {
-              throw new ValidationError('El archivo JSON supera el límite de 16 MiB.');
+              throw new ValidationError('The JSON file exceeds the 16 MiB limit.');
             }
             digest.update(bytes);
             yield bytes;
@@ -211,7 +211,7 @@ export class AssetService {
         },
         createWriteStream(path, { flags: 'wx', mode: 0o600 })
       );
-      if (sizeBytes === 0) throw new ValidationError('El archivo está vacío.');
+      if (sizeBytes === 0) throw new ValidationError('The file is empty.');
       const hash = digest.digest('hex');
       const metadata = await readMetadata(path, mediaType, sizeBytes);
       const destination = await assetPath(dataDir, ownerId, hash, true);
@@ -272,9 +272,9 @@ export class AssetService {
 
   async list(ownerId: string, cursor?: string, media?: string) {
     if (cursor !== undefined && !uuid.safeParse(cursor).success)
-      throw new ValidationError('Cursor de recursos inválido.');
+      throw new ValidationError('Invalid asset cursor.');
     if (media !== undefined && !['audio', 'video', 'image', 'font'].includes(media))
-      throw new ValidationError('Tipo de recurso inválido.');
+      throw new ValidationError('Invalid asset type.');
     const rows = await this.db
       .select()
       .from(studioAssets)
@@ -358,7 +358,7 @@ export class AssetService {
         if (!(error instanceof AssetNotFoundError)) throw error;
         diagnostics.push(
           error instanceof AssetCorruptError
-            ? { severity: 'error', code: 'asset-corrupt', message: `El recurso ${id} está dañado.` }
+            ? { severity: 'error', code: 'asset-corrupt', message: `Asset ${id} is corrupted.` }
             : { severity: 'error', code: 'asset-missing', message: `Falta el recurso ${id}.` }
         );
       }

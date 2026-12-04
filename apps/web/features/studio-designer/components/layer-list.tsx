@@ -15,12 +15,12 @@ import {
 import { uploadEditorAsset } from '../hooks/use-editor-dependencies';
 
 const names = {
-  text: 'Texto',
+  text: 'Text',
   audio: 'Audio',
   video: 'Video',
-  image: 'Imagen',
-  component: 'Componente',
-  captions: 'Subtítulos',
+  image: 'Image',
+  component: 'Component',
+  captions: 'Captions',
 };
 interface Props {
   scene: Scene;
@@ -63,7 +63,7 @@ export function LayerList({ scene, canvas, assets, selectedId, onSelect, onComma
     const controller = new AbortController();
     upload.current = controller;
     setBusy(true);
-    setStatus('Subiendo recurso…');
+    setStatus('Uploading asset…');
     try {
       const asset = await uploadEditorAsset(file, controller.signal);
       if (controller.signal.aborted) return;
@@ -73,18 +73,18 @@ export function LayerList({ scene, canvas, assets, selectedId, onSelect, onComma
         sceneId: current.scene.id,
         layer: mediaLayer(current.scene, current.canvas, asset),
       });
-      setStatus('Recurso añadido.');
+      setStatus('Asset added.');
     } catch (cause) {
       if (!controller.signal.aborted)
-        setStatus(cause instanceof Error ? cause.message : 'No se pudo añadir el recurso.');
+        setStatus(cause instanceof Error ? cause.message : 'Could not add the asset.');
     } finally {
       if (!controller.signal.aborted) setBusy(false);
     }
   }
   return (
-    <section className="edit-panel" aria-label="Capas de la escena">
+    <section className="edit-panel" aria-label="Scene layers">
       <h2>
-        <Layers aria-hidden="true" size={19} /> Capas
+        <Layers aria-hidden="true" size={19} /> Layers
       </h2>
       <ol className="edit-list">
         {ordered
@@ -99,7 +99,7 @@ export function LayerList({ scene, canvas, assets, selectedId, onSelect, onComma
               >
                 <span>
                   {layer.type === 'text'
-                    ? layer.text || 'Texto vacío'
+                    ? layer.text || 'Empty text'
                     : layer.type === 'component'
                       ? layer.componentRef.id
                       : 'assetId' in layer
@@ -107,7 +107,7 @@ export function LayerList({ scene, canvas, assets, selectedId, onSelect, onComma
                           names[layer.type]
                         : names[layer.type]}
                 </span>
-                <small>{layer.visible ? 'Z ' + layer.zIndex : 'Oculta'}</small>
+                <small>{layer.visible ? 'Z ' + layer.zIndex : 'Hidden'}</small>
               </button>
             </li>
           ))}
@@ -119,14 +119,14 @@ export function LayerList({ scene, canvas, assets, selectedId, onSelect, onComma
           ref={addButton}
           onClick={() => add(titleLayer(scene, canvas))}
         >
-          Añadir título
+          Add title
         </button>
         <button
           type="button"
           className="edit-button"
           onClick={() => add(captionLayer(scene, canvas))}
         >
-          Añadir capa de subtítulos
+          Add caption layer
         </button>
         {index >= 0 && (
           <>
@@ -136,7 +136,7 @@ export function LayerList({ scene, canvas, assets, selectedId, onSelect, onComma
               disabled={index === ordered.length - 1}
               onClick={() => move(1)}
             >
-              Subir capa
+              Move layer up
             </button>
             <button
               type="button"
@@ -144,7 +144,7 @@ export function LayerList({ scene, canvas, assets, selectedId, onSelect, onComma
               disabled={index === 0}
               onClick={() => move(-1)}
             >
-              Bajar capa
+              Move layer down
             </button>
             <button
               type="button"
@@ -154,15 +154,15 @@ export function LayerList({ scene, canvas, assets, selectedId, onSelect, onComma
                 onCommand({ type: 'remove-layer', sceneId: scene.id, layerId: ordered[index]!.id });
               }}
             >
-              Quitar capa
+              Remove layer
             </button>
           </>
         )}
       </div>
       <details className="edit-section">
-        <summary>Añadir multimedia</summary>
+        <summary>Add media</summary>
         <label className="edit-button edit-upload">
-          Subir archivo
+          Upload file
           <input
             type="file"
             accept="image/*,video/*,audio/*"
@@ -177,11 +177,11 @@ export function LayerList({ scene, canvas, assets, selectedId, onSelect, onComma
         {assets.length > 0 && (
           <div className="space-y-2">
             <SelectField
-              label="Usar recurso del proyecto"
+              label="Use project asset"
               value={selectedAsset?.id ?? ''}
               onChange={(event) => setAssetId(event.target.value)}
             >
-              <option value="">Seleccionar recurso…</option>
+              <option value="">Select asset…</option>
               {assets
                 .filter((asset) => /^(audio|video|image)\//.test(asset.mediaType))
                 .map((asset) => (
@@ -200,15 +200,15 @@ export function LayerList({ scene, canvas, assets, selectedId, onSelect, onComma
                     try {
                       add(mediaLayer(scene, canvas, selectedAsset));
                       setAssetId('');
-                      setStatus('Recurso añadido.');
+                      setStatus('Asset added.');
                     } catch (cause) {
                       setStatus(
-                        cause instanceof Error ? cause.message : 'No se pudo añadir la capa.'
+                        cause instanceof Error ? cause.message : 'Could not add the layer.'
                       );
                     }
                   }}
                 >
-                  Añadir recurso
+                  Add asset
                 </button>
               </>
             )}

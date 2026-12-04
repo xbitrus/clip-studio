@@ -39,7 +39,7 @@ function CueForm({
       normalizedCaptionText(cue.text);
   return (
     <form
-      aria-label={adding ? 'Nuevo subtítulo' : 'Editar subtítulo'}
+      aria-label={adding ? 'New caption' : 'Edit caption'}
       onSubmit={(e) => {
         e.preventDefault();
         const data = new FormData(e.currentTarget);
@@ -60,7 +60,7 @@ function CueForm({
     >
       <div className="edit-grid">
         <div className="edit-field">
-          <label htmlFor={id + '-start'}>Desde (ms)</label>
+          <label htmlFor={id + '-start'}>From (ms)</label>
           <input
             name="start"
             id={id + '-start'}
@@ -72,7 +72,7 @@ function CueForm({
           />
         </div>
         <div className="edit-field">
-          <label htmlFor={id + '-end'}>Hasta (ms)</label>
+          <label htmlFor={id + '-end'}>To (ms)</label>
           <input
             name="end"
             id={id + '-end'}
@@ -85,7 +85,7 @@ function CueForm({
         </div>
       </div>
       <div className="edit-field">
-        <label htmlFor={id + '-text'}>Texto del subtítulo</label>
+        <label htmlFor={id + '-text'}>Caption text</label>
         <textarea
           ref={textarea}
           name="text"
@@ -98,12 +98,12 @@ function CueForm({
       </div>
       {!adding && (
         <p className="edit-note">
-          {aligned ? 'Palabras alineadas' : 'Alineación de palabras pendiente'}
+          {aligned ? 'Words aligned' : 'Word alignment pending'}
         </p>
       )}
       <div className="edit-actions">
         <button className="edit-button" type="submit">
-          {adding ? 'Guardar subtítulo' : 'Aplicar cambios'}
+          {adding ? 'Save caption' : 'Apply changes'}
         </button>
         {!adding && (
           <>
@@ -119,7 +119,7 @@ function CueForm({
                   Number(data.get('start')) !== cue.startMs ||
                   Number(data.get('end')) !== cue.endMs
                 ) {
-                  setError('Aplica los cambios antes de dividir este subtítulo.');
+                  setError('Apply changes before splitting this caption.');
                   return;
                 }
                 edit({
@@ -131,7 +131,7 @@ function CueForm({
                 });
               }}
             >
-              Dividir en el cabezal
+              Split at playhead
             </button>
             <button
               type="button"
@@ -139,21 +139,21 @@ function CueForm({
               disabled={!canMerge}
               onClick={() => edit({ type: 'merge', id: cue.id })}
             >
-              Unir al siguiente
+              Merge with next
             </button>
             <button
               type="button"
               className="edit-button"
               onClick={() => edit({ type: 'delete', id: cue.id })}
             >
-              Eliminar subtítulo
+              Delete caption
             </button>
           </>
         )}
       </div>
       {!adding && (
         <p className="edit-note">
-          Para dividir, sitúa el cabezal en el corte y el cursor entre los dos fragmentos de texto.
+          To split, place the playhead at the cut and the cursor between the two pieces of text.
         </p>
       )}
       {error && <p role="alert">{error}</p>}
@@ -167,7 +167,7 @@ function captionFilename(headline: string | undefined, format: 'srt' | 'vtt') {
     .replace(/^[. ]+|[. ]+$/g, '')
     .replace(/^(?:CON|PRN|AUX|NUL|COM[1-9¹²³]|LPT[1-9¹²³])(?= *\.|$)/i, '_$&');
   const extension = '.' + format;
-  const name = basename || 'subtitulos';
+  const name = basename || 'captions';
   const buffer = new Uint8Array(255 - extension.length);
   const { read } = new TextEncoder().encodeInto(name, buffer);
   return name.slice(0, read).replace(/[. ]+$/g, '') + extension;
@@ -221,7 +221,7 @@ export function CaptionEditor({
       })
       .catch(() => {
         if (!controller.signal.aborted)
-          setPresetError('No se pudieron cargar los presets de subtítulos.');
+          setPresetError('Could not load caption presets.');
       });
     return () => controller.abort();
   }, [engine, recovery]);
@@ -236,7 +236,7 @@ export function CaptionEditor({
       setMessage('');
       return true;
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : 'No se pudo editar este subtítulo.');
+      setMessage(error instanceof Error ? error.message : 'Could not edit this caption.');
       return false;
     }
   }
@@ -249,12 +249,12 @@ export function CaptionEditor({
       setNewCue(null);
       setMessage(
         imported.length === 1
-          ? 'Se importó 1 subtítulo.'
-          : `Se importaron ${imported.length} subtítulos.`
+          ? 'Imported 1 caption.'
+          : `Imported ${imported.length} captions.`
       );
     } catch (e) {
       if (token === importToken.current)
-        setMessage(e instanceof Error ? e.message : 'No se pudo leer el archivo.');
+        setMessage(e instanceof Error ? e.message : 'Could not read the file.');
     }
   }
   function download(format: 'srt' | 'vtt') {
@@ -270,16 +270,16 @@ export function CaptionEditor({
       setTimeout(() => URL.revokeObjectURL(url), 1000);
       setMessage('');
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : 'No se pudo exportar.');
+      setMessage(error instanceof Error ? error.message : 'Could not export.');
     }
   }
   const id = useId(),
     pin = layer.templateRef ? JSON.stringify(layer.templateRef) : '';
   return (
-    <section className="edit-panel" aria-label="Editor de subtítulos">
-      <h2>Subtítulos</h2>
+    <section className="edit-panel" aria-label="Caption editor">
+      <h2>Captions</h2>
       <SelectField
-        label="Vincular a la capa de audio"
+        label="Link to audio layer"
         value={layer.sourceAudioLayerId ?? ''}
         onChange={(e) =>
           onCommand({
@@ -290,7 +290,7 @@ export function CaptionEditor({
           })
         }
       >
-        <option value="">Sin vincular</option>
+        <option value="">Not linked</option>
         {scene.layers
           .filter((l) => l.type === 'audio')
           .map((l) => (
@@ -304,7 +304,7 @@ export function CaptionEditor({
           )}
       </SelectField>
       <SelectField
-        label="Preset de subtítulos"
+        label="Caption preset"
         value={pin}
         onChange={(e) => {
           const ref = presets.find((p) => JSON.stringify(p.ref) === e.target.value)?.ref;
@@ -316,7 +316,7 @@ export function CaptionEditor({
           });
         }}
       >
-        <option value="">Texto del proyecto</option>
+        <option value="">Project text</option>
         {pin && !presets.some((p) => JSON.stringify(p.ref) === pin) && (
           <option value={pin}>
             {layer.templateRef?.id} · v{layer.templateRef?.version}
@@ -329,7 +329,7 @@ export function CaptionEditor({
         ))}
       </SelectField>
       {presetError && <p className="edit-note">{presetError}</p>}
-      <p className="edit-note">Tiempos en milisegundos desde el inicio de esta capa.</p>
+      <p className="edit-note">Times are in milliseconds from the start of this layer.</p>
       <ol className="edit-list cue-list">
         {cues.map((c) => (
           <li key={c.id}>
@@ -365,10 +365,10 @@ export function CaptionEditor({
             });
           }}
         >
-          Añadir subtítulo
+          Add caption
         </button>
         <label className="edit-button edit-upload" htmlFor={id}>
-          Importar SRT/VTT
+          Import SRT/VTT
           <input
             id={id}
             type="file"
@@ -388,7 +388,7 @@ export function CaptionEditor({
             disabled={!cues.length}
             onClick={() => download(f)}
           >
-            Exportar {f.toUpperCase()}
+            Export {f.toUpperCase()}
           </button>
         ))}
       </div>

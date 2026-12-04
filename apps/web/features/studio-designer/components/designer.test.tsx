@@ -59,15 +59,15 @@ it('keeps the conflicted active designer when reopening another draft is cancell
     </>
   );
   await act(async () => {});
-  fireEvent.change(screen.getByLabelText('Título del proyecto'), { target: { value: 'Local B' } });
-  fireEvent.click(screen.getByRole('button', { name: 'Guardar' }));
-  await screen.findByText('Conflicto de revisiones');
+  fireEvent.change(screen.getByLabelText('Project title'), { target: { value: 'Local B' } });
+  fireEvent.click(screen.getByRole('button', { name: 'Save' }));
+  await screen.findByText('Revision conflict');
   const confirm = vi.spyOn(window, 'confirm').mockReturnValue(false);
-  fireEvent.click(screen.getByRole('link', { name: 'Reabrir borrador' }));
+  fireEvent.click(screen.getByRole('link', { name: 'Reopen draft' }));
   await act(async () => {});
   expect(confirm).toHaveBeenCalledOnce();
   expect(router.push).not.toHaveBeenCalled();
-  expect((screen.getByLabelText('Título del proyecto') as HTMLInputElement).value).toBe('Local B');
+  expect((screen.getByLabelText('Project title') as HTMLInputElement).value).toBe('Local B');
   expect(fetchProject.mock.calls.filter(([, options]) => options?.method === 'PUT')).toHaveLength(
     1
   );

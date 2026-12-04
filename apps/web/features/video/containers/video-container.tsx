@@ -220,7 +220,7 @@ export function VideoContainer({
         ) {
           setGeneratedClips((prev) =>
             prev.map((card) =>
-              card.isLoading ? { ...card, isLoading: false, error: 'Generación cancelada.' } : card
+              card.isLoading ? { ...card, isLoading: false, error: 'Generation cancelled.' } : card
             )
           );
           break;
@@ -346,7 +346,7 @@ export function VideoContainer({
       operation.signal.throwIfAborted();
       const videoUrl = (finished.resultData as { videoUrl?: string } | null)?.videoUrl;
       if (finished.status !== 'completed' || !videoUrl)
-        throw new Error(finished.errorMessage || 'No se pudo exportar el video.');
+        throw new Error(finished.errorMessage || 'Could not export the video.');
 
       // Update the clip with rendered video URL
       setGeneratedClips((prev) =>
@@ -431,10 +431,10 @@ export function VideoContainer({
               }));
             if (writeHandoff(ownerId, { assetId: sourceAssetId, cues: transcription.cues, ranges }))
               router.push('/shorts');
-            else toast.error('No se pudo transferir el video a Shorts.');
+            else toast.error('Could not send the video to Shorts.');
           }}
         >
-          Revisar fragmentos en Shorts
+          Review clips in Shorts
         </button>
       ) : null}
 
@@ -447,7 +447,7 @@ export function VideoContainer({
             <h3 className="text-xl font-bold mb-2 text-foreground">🎉 Analysis Complete!</h3>
             <p className="text-muted-foreground mb-4">
               {reviewOnly
-                ? `Encontramos ${analysis.clips.length} sugerencias. Revísalas en Shorts para elegir qué fragmentos crear.`
+                ? `We found ${analysis.clips.length} suggestions. Review them in Shorts and choose which clips to create.`
                 : `Found ${analysis.clips.length} viral moments. Generating top 5 clips…`}
             </p>
           </div>
@@ -525,7 +525,7 @@ export function VideoContainer({
                           router.push('/designer/' + project.document.id);
                         } catch (cause) {
                           toast.error(
-                            cause instanceof Error ? cause.message : 'No se pudo abrir el clip.'
+                            cause instanceof Error ? cause.message : 'Could not open the clip.'
                           );
                         } finally {
                           setOpeningJob(undefined);

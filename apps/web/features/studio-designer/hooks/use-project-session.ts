@@ -118,12 +118,12 @@ function createSession(id: string, initial?: ProjectRecord) {
   let suspended = false;
   let writer = crypto.randomUUID();
   const recoveryFailure =
-    'No se pudo guardar el borrador en este navegador. Mantén la pestaña abierta.';
+    'Could not save the draft in this browser. Keep this tab open.';
   function initializeRecovery(base: ProjectRecord) {
     try {
       store = new DraftRecovery(window.localStorage, base.ownerId, id, writer);
       const candidates = store.list(() =>
-        update({ recoveryError: 'Hay un borrador local dañado que no se pudo leer.' })
+        update({ recoveryError: 'A damaged local draft could not be read.' })
       );
       update({
         candidates: candidates.filter(
@@ -152,7 +152,7 @@ function createSession(id: string, initial?: ProjectRecord) {
       store.remove(entry);
       if (local?.stamp === entry.stamp) local = undefined;
     } catch {
-      update({ recoveryError: 'No se pudo retirar esta versión del almacenamiento local.' });
+      update({ recoveryError: 'Could not remove this version from local storage.' });
     }
   }
   function validOperation(token: number) {
@@ -223,7 +223,7 @@ function createSession(id: string, initial?: ProjectRecord) {
       edited(next);
       return next;
     } catch {
-      update({ error: 'No se pudo aplicar el cambio al documento.' });
+      update({ error: 'Could not apply the change to the document.' });
     }
   }
   function move(from: ProjectDraft[], to: ProjectDraft[]) {
@@ -270,7 +270,7 @@ function createSession(id: string, initial?: ProjectRecord) {
       if (!request.signal.aborted && !state.saved)
         update({
           status: 'error',
-          error: cause instanceof Error ? cause.message : 'No se pudo abrir el proyecto.',
+          error: cause instanceof Error ? cause.message : 'Could not open the project.',
         });
     } finally {
       if (read === request) read = null;
@@ -310,11 +310,11 @@ function createSession(id: string, initial?: ProjectRecord) {
         saved.ownerId !== base.ownerId ||
         saved.document.id !== id
       )
-        throw new Error('El documento cambió durante el guardado.');
+        throw new Error('The document changed while saving.');
       if (!active) {
         if (submittedLocal) removeLocal(submittedLocal);
         notifyProjectSaved(saved.ownerId);
-        if (state.draft !== submitted) throw new Error('Quedan cambios locales por guardar.');
+        if (state.draft !== submitted) throw new Error('There are local changes left to save.');
         return;
       }
       const dirty = state.draft !== submitted;
@@ -334,7 +334,7 @@ function createSession(id: string, initial?: ProjectRecord) {
       update({
         status: conflict ? 'conflict' : 'error',
         conflict,
-        error: cause instanceof Error ? cause.message : 'No se pudo guardar el proyecto.',
+        error: cause instanceof Error ? cause.message : 'Could not save the project.',
       });
       throw cause;
     } finally {
@@ -344,11 +344,11 @@ function createSession(id: string, initial?: ProjectRecord) {
   }
   function writeNow(): Promise<void> {
     if (suspended || !active || state.resolving)
-      return Promise.reject(new Error('La operación está en pausa.'));
+      return Promise.reject(new Error('The operation is paused.'));
     if (state.conflict)
-      return Promise.reject(new Error('Hay que resolver el conflicto de revisiones.'));
+      return Promise.reject(new Error('Resolve the revision conflict first.'));
     if (!state.saved || !state.draft)
-      return Promise.reject(new Error('El proyecto aún no está disponible.'));
+      return Promise.reject(new Error('The project is not yet available.'));
     if (state.draft === state.saved.document) return Promise.resolve();
     read?.abort();
     update({ status: 'saving', error: '' });
@@ -386,14 +386,14 @@ function createSession(id: string, initial?: ProjectRecord) {
       .find((s) => s.id === input.sceneId)
       ?.layers.find((l) => l.id === input.audioLayerId);
     if (!validOperation(token) || !base || layer?.type !== 'audio')
-      throw new Error('La capa de audio ya no está disponible.');
+      throw new Error('The audio layer is no longer available.');
     const saved = await projectRequest<ProjectRecord>(url + '/audio', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ ...input, baseRevision: base.revision }),
     });
     if (!validOperation(token) || saved.ownerId !== base.ownerId || saved.document.id !== id)
-      throw new Error('El documento cambió durante la sustitución.');
+      throw new Error('The document changed while replacing the take.');
     past.push(base.document);
     future.length = 0;
     update({
@@ -407,11 +407,11 @@ function createSession(id: string, initial?: ProjectRecord) {
   }
   function replaceAudio(input: AudioReplacement): Promise<void> {
     if (state.resolving || suspended)
-      return Promise.reject(new Error('La operación está en pausa.'));
+      return Promise.reject(new Error('The operation is paused.'));
     if (state.replacingAudio)
-      return Promise.reject(new Error('Ya hay una sustitución de audio en curso.'));
+      return Promise.reject(new Error('An audio replacement is already in progress.'));
     if (state.conflict)
-      return Promise.reject(new Error('Resuelve el conflicto antes de reemplazar la toma.'));
+      return Promise.reject(new Error('Resolve the conflict before replacing the take.'));
     read?.abort();
     update({ replacingAudio: true });
     const token = epoch;
@@ -422,7 +422,7 @@ function createSession(id: string, initial?: ProjectRecord) {
         update({
           status: conflict ? 'conflict' : state.draft === state.saved?.document ? 'saved' : 'error',
           conflict,
-          error: cause instanceof Error ? cause.message : 'No se pudo sustituir la toma.',
+          error: cause instanceof Error ? cause.message : 'Could not replace the take.',
         });
         throw cause;
       })
@@ -439,7 +439,7 @@ function createSession(id: string, initial?: ProjectRecord) {
     const base = state.saved,
       draft = state.draft;
     if (!base || !draft || state.resolving || suspended)
-      throw new Error('La operación está en pausa.');
+      throw new Error('The operation is paused.');
     if (
       action === 'apply-proposal' &&
       (hasUnsavedChanges() ||
@@ -447,7 +447,7 @@ function createSession(id: string, initial?: ProjectRecord) {
         state.replacingAudio ||
         extra.baseRevision !== base.revision)
     )
-      throw Error('Guarda el borrador y revisa la propuesta sobre la revisión actual.');
+      throw Error('Save the draft and review the proposal against the current revision.');
     const endpoint =
       action === 'apply-proposal'
         ? '/proposals/' + encodeURIComponent(String(extra.proposalId)) + '/apply'
@@ -460,7 +460,7 @@ function createSession(id: string, initial?: ProjectRecord) {
     update({ resolving: true, replacingAudio: false, error: '' });
     try {
       await Promise.allSettled([flight, audioFlight].filter(Boolean));
-      if (!validOperation(token)) throw new Error('Cambió la sesión del proyecto.');
+      if (!validOperation(token)) throw new Error('The project session changed.');
       const result =
         action === 'reload'
           ? await projectRequest<ProjectRecord>(url)
@@ -480,7 +480,7 @@ function createSession(id: string, initial?: ProjectRecord) {
         result.ownerId !== base.ownerId ||
         (action !== 'copy-draft' && result.document.id !== id)
       )
-        throw new Error('Cambió la sesión del proyecto.');
+        throw new Error('The project session changed.');
       if (action === 'copy-draft') install(head);
       else install(result);
       removeLocal(pending);
@@ -497,7 +497,7 @@ function createSession(id: string, initial?: ProjectRecord) {
                 ? 'saved'
                 : 'dirty',
           ...(conflict && { conflict }),
-          error: error instanceof Error ? error.message : 'No se pudo completar la operación.',
+          error: error instanceof Error ? error.message : 'Could not complete the operation.',
         });
       }
       throw error;
@@ -528,7 +528,7 @@ function createSession(id: string, initial?: ProjectRecord) {
         candidates: state.candidates.filter((e) => e.stamp !== entry.stamp),
       });
     } catch {
-      update({ recoveryError: 'Esta versión del borrador ya no está disponible.' });
+      update({ recoveryError: 'This draft version is no longer available.' });
     }
   }
   function hasUnsavedChanges() {

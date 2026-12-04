@@ -15,7 +15,7 @@ const hashSchema = z.string().regex(/^[a-f0-9]{64}$/);
 
 export class LibraryBundleError extends Error {
   constructor() {
-    super('El código de la versión no está disponible o está dañado.');
+    super('The version code is unavailable or damaged.');
     this.name = 'LibraryBundleError';
   }
 }

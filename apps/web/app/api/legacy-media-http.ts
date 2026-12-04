@@ -32,7 +32,7 @@ export async function mediaRequest(
           message:
             error instanceof ValidationError
               ? error.message
-              : 'Solicitud no válida. Usa un recurso o trabajo propio.',
+              : 'Invalid request. Use an asset or job belonging to your account.',
         },
         { status: 400 }
       );

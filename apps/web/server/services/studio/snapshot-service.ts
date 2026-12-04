@@ -54,7 +54,7 @@ export function snapshotBuilder(
         snapshot.diagnostics.push({
           severity: 'error',
           code: 'bundle-missing',
-          message: 'Falta el código de la versión ' + ref.id,
+          message: 'Missing version code for ' + ref.id,
         });
       }
     }

@@ -45,12 +45,12 @@ async function authorizedEngineResponse(
         { status: error.status }
       );
     if (error instanceof UnauthorizedError)
-      return Response.json({ error: 'Inicia sesión para acceder.' }, { status: 401 });
+      return Response.json({ error: 'Sign in to continue.' }, { status: 401 });
     if (error instanceof ValidationError || error instanceof ProjectNotFoundError)
       return Response.json(
         { error: error.message },
         { status: error instanceof ValidationError ? 400 : 404 }
       );
-    return Response.json({ error: 'No se pudo acceder al motor Remotion.' }, { status: 503 });
+    return Response.json({ error: 'Could not reach the Remotion renderer.' }, { status: 503 });
   }
 }

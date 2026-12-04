@@ -61,6 +61,8 @@ colors and typography inside the video preview and exported media.
 
 ## Quick start
 
+For the local clip workspace, run `VIDEO_WIZARD_PYTHON=python3.14 sh scripts/setup-local-downloader.sh` after preparing the private local database and environment. This installs the pinned downloader under `.studio/` without modifying system Python. Deno and FFmpeg must also be available on your PATH. Start the configured local instance with `sh scripts/start-local-clipper.sh`. The local-only editor and its processing services are not a Vercel deployment.
+
 Configure PostgreSQL and two independent private secrets, run the migration and seed the workspace explicitly. Open <http://app.video-wizard.localhost:3000/signin>. New accounts can also register at `/signup`. Local Whisper and manual clips work without provider keys.
 
 - [Install, migrate and sign in](./docs/authentication.md)

@@ -5,7 +5,7 @@ import { db } from '@/server/db';
 import { ProjectNotFoundError, ProjectService } from '@/server/services/studio/project-service';
 import { Designer } from '@/features/studio-designer/components/designer';
 
-export const metadata: Metadata = { title: 'Diseñador · Video Wizard' };
+export const metadata: Metadata = { title: 'Designer · Video Wizard' };
 
 export default workspacePage('/designer/[id]', async (user, { params, searchParams }) => {
   const { id } = await params;
@@ -17,17 +17,17 @@ export default workspacePage('/designer/[id]', async (user, { params, searchPara
     return (
       <main className="studio-workspace">
         <h1>{initial.document.title}</h1>
-        <h2>Archivo original · Solo lectura</h2>
-        <p>Esta fuente carece de un modelo de escenas editable.</p>
+        <h2>Original file · Read-only</h2>
+        <p>This source does not have an editable scene model.</p>
         {initial.importContext.originalAssetId ? (
           <video
             controls
             className="max-h-[70vh] max-w-full"
-            aria-label="Reproducir archivo original"
+            aria-label="Play original file"
             src={'/api/studio/assets/' + encodeURIComponent(initial.importContext.originalAssetId)}
           />
         ) : (
-          <p>Falta el video original registrado.</p>
+          <p>The registered original video is missing.</p>
         )}
       </main>
     );

@@ -63,12 +63,12 @@ export function ComponentProperties({
           setError('');
         } catch {
           setError(
-            'Las propiedades guardadas y los valores introducidos deben coincidir con el manifiesto.'
+            'Saved properties and entered values must match the manifest.'
           );
         }
       }}
     >
-      <h3>Propiedades del componente</h3>
+      <h3>Component properties</h3>
       {fields.map(([name, field]) => (
         <div key={name}>
           {!field.required && (
@@ -78,7 +78,7 @@ export function ComponentProperties({
                 checked={included[name]}
                 onChange={(e) => setIncluded({ ...included, [name]: e.target.checked })}
               />{' '}
-              Incluir {name}
+              Include {name}
             </label>
           )}
           <label>
@@ -93,10 +93,10 @@ export function ComponentProperties({
             <small className="edit-note">
               {
                 {
-                  number: 'Número',
-                  boolean: 'true o false',
-                  array: 'Lista JSON',
-                  object: 'Objeto JSON',
+                  number: 'Number',
+                  boolean: 'true or false',
+                  array: 'JSON array',
+                  object: 'JSON object',
                   null: 'null',
                 }[field.type]
               }
@@ -106,7 +106,7 @@ export function ComponentProperties({
       ))}
       {error && <p role="alert">{error}</p>}
       <button type="submit" className="edit-button">
-        Aplicar propiedades
+        Apply properties
       </button>
     </form>
   );

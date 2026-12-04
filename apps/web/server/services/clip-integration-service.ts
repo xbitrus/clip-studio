@@ -32,7 +32,7 @@ export class ClipIntegrationService {
       body: form,
       redirect: 'error',
     });
-    if (!response.ok) throw Error('El procesador no pudo completar la operación.');
+    if (!response.ok) throw Error('The processor could not complete the operation.');
     return response.json();
   }
 
@@ -67,13 +67,13 @@ export class ClipIntegrationService {
       headers: await auth(context, 'crop.read'),
       redirect: 'error',
     });
-    if (!response.ok || !response.body) throw Error('No se pudo leer el recorte procesado.');
+    if (!response.ok || !response.body) throw Error('Could not read the processed clip.');
     return response.body;
   }
 
   async downloadYouTube(context: ProcessingOperation, url: string) {
     const id = extractVideoId(url);
-    if (!id) throw new ValidationError('Introduce un enlace de video de YouTube válido.');
+    if (!id) throw new ValidationError('Enter a valid YouTube video link.');
     try {
       const response = await fetch(this.baseUrl + '/download-youtube', {
         method: 'POST',
@@ -102,7 +102,7 @@ export class ClipIntegrationService {
     } catch (cause) {
       logger.error('YouTube source download failed', cause);
       throw new ValidationError(
-        'No se pudo descargar el video de YouTube. Reintenta o carga el archivo original.'
+        'Could not download the YouTube video. Try again or upload the original file.'
       );
     }
   }

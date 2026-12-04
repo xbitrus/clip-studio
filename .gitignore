@@ -53,6 +53,11 @@ next-env.d.ts
 
 /.studio/backups/
 /.studio/companion/
+/.studio/local-db/
+/.studio/local-db.log
+/.studio/local-socket/
+/.studio/yt-dlp/
+/.studio/bin/
 
 # Private Studio acceptance evidence
 /artifacts/studio-qa/

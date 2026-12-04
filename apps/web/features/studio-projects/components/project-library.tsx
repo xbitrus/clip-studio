@@ -33,7 +33,7 @@ export function ProjectRow({ item }: { item: ProjectSummary }) {
           </small>
         </span>
         <time dateTime={item.updatedAt}>
-          {new Intl.DateTimeFormat('es', {
+          {new Intl.DateTimeFormat('en', {
             day: 'numeric',
             month: 'short',
             year: 'numeric',
@@ -61,20 +61,20 @@ function CreateProjectForm({
   }
   return (
     <form id="new-project" className="studio-create" onSubmit={submit}>
-      <h2>Nuevo proyecto</h2>
-      <label htmlFor="project-title">Título</label>
+      <h2>New project</h2>
+      <label htmlFor="project-title">Title</label>
       <input
         id="project-title"
         name="title"
         required
         pattern=".*\S.*"
-        placeholder="Nombre del proyecto"
+        placeholder="Project name"
         value={title}
         onChange={(event) => setTitle(event.target.value)}
       />
       <details>
-        <summary>Motor de composición · {engineName[engine]}</summary>
-        <fieldset aria-label="Motor de composición">
+        <summary>Composition engine · {engineName[engine]}</summary>
+        <fieldset aria-label="Composition engine">
           {(['remotion', 'hyperframes'] as const).map((value) => (
             <label key={value} className="engine-choice">
               <input
@@ -92,7 +92,7 @@ function CreateProjectForm({
       </details>
       <button className="studio-primary" type="submit" disabled={busy}>
         <Plus size={16} />
-        Crear proyecto
+        Create project
       </button>
     </form>
   );
@@ -102,22 +102,22 @@ export function ProjectLibrary({ initial, ownerId }: { initial: ProjectPage; own
   const { page, busy, loadingPage, error, create, more } = useProjects(initial, ownerId);
   const [search, setSearch] = useState('');
   const items = page.items.filter(({ title }) =>
-    title.toLocaleLowerCase('es').includes(search.trim().toLocaleLowerCase('es'))
+    title.toLocaleLowerCase('en').includes(search.trim().toLocaleLowerCase('en'))
   );
   return (
-    <section lang="es" className="studio-workspace">
+    <section lang="en" className="studio-workspace">
       <header className="studio-heading">
-        <h1>Proyectos</h1>
+        <h1>Projects</h1>
       </header>
       <div className="studio-library">
         <section className="studio-catalog" aria-labelledby="saved-title">
           <header className="studio-section-heading">
             <FolderOpen size={20} />
-            <h2 id="saved-title">Mis proyectos</h2>
+            <h2 id="saved-title">My projects</h2>
           </header>
           {page.items.length > 0 && (
             <label className="my-3 grid gap-1 text-sm">
-              Buscar en los proyectos cargados
+              Search loaded projects
               <input
                 value={search}
                 type="search"
@@ -135,8 +135,8 @@ export function ProjectLibrary({ initial, ownerId }: { initial: ProjectPage; own
           ) : (
             <p className="studio-empty-library">
               {page.items.length
-                ? 'No hay proyectos que coincidan.'
-                : 'Aún no tienes proyectos guardados.'}
+                ? 'No matching projects.'
+                : 'You have no saved projects yet.'}
             </p>
           )}
           {page.nextCursor && (
@@ -146,14 +146,14 @@ export function ProjectLibrary({ initial, ownerId }: { initial: ProjectPage; own
               disabled={!!busy || loadingPage}
               onClick={more}
             >
-              Cargar más proyectos
+              Load more projects
             </button>
           )}
         </section>
         <CreateProjectForm onCreate={create} busy={!!busy} />
       </div>
       <p role="status">
-        {busy === 'create' ? 'Creando proyecto…' : busy === 'list' ? 'Cargando proyectos…' : ''}
+        {busy === 'create' ? 'Creating project…' : busy === 'list' ? 'Loading projects…' : ''}
       </p>
       {error && (
         <p role="alert" className="studio-warning">

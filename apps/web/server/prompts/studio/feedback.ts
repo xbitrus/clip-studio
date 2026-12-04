@@ -5,18 +5,18 @@ import { voiceInstruction } from './voice';
 export function instructionFor(request: CompanionRequest) {
   const task = {
     feedback:
-      'Confirma la edición con el usuario y cambia solo el texto seleccionado mediante feedback.',
+      'Confirm the edit with the user and change only the selected text using feedback.',
     component: componentInstruction,
     storyboard: storyboardInstruction,
     voice: voiceInstruction,
     shorts:
-      'Lee la fuente medida y su transcripción mediante source. Propón intervalos enteros del video de origen mediante ranges. El usuario revisa e importa la selección en Shorts.',
+      'Read the measured source and its transcript using source. Propose integer ranges of the source video using ranges. The user reviews and imports the selection in Shorts.',
   }[request.kind];
   return (
-    'Usa node scripts/local-studio.mjs companion action ' +
+    'Use node scripts/local-studio.mjs companion action ' +
     request.id +
-    ' read para leer la revisión actual. Mantén la base fijada y opera por este cliente local autorizado. ' +
+    ' read to read the current revision. Keep the base revision fixed and operate through this authorized local client. ' +
     task +
-    ' Registra el resultado mediante status. La aceptación en cola no aprueba aplicar cambios.'
+    ' Record the result using status. Acceptance into the queue does not authorize applying changes.'
   );
 }

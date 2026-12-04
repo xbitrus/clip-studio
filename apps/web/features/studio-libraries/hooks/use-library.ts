@@ -11,11 +11,11 @@ import {
 } from '@workspace/video-project';
 import { projectRequest } from '@/features/studio-projects/project-api';
 export const sectionNames = {
-  style: 'Estilos',
-  brand: 'Marcas',
-  component: 'Componentes',
-  template: 'Plantillas',
-  asset: 'Recursos',
+  style: 'Styles',
+  brand: 'Brands',
+  component: 'Components',
+  template: 'Templates',
+  asset: 'Assets',
 };
 export const pin = (entry: LibraryRef): LibraryRef => ({ id: entry.id, version: entry.version });
 export const keyOf = (entry: LibraryRef) => JSON.stringify([entry.id, entry.version]);
@@ -53,7 +53,7 @@ export function useLibrary(
             url,
             generation,
             entries: [],
-            error: cause instanceof Error ? cause.message : 'No se pudo leer la biblioteca.',
+            error: cause instanceof Error ? cause.message : 'Could not read the library.',
           });
       });
     return () => controller.abort();
@@ -97,7 +97,7 @@ export function useAssetPage(media?: string) {
         }
       } catch (cause) {
         if (!signal?.aborted)
-          setError(cause instanceof Error ? cause.message : 'No se pudieron cargar los recursos.');
+          setError(cause instanceof Error ? cause.message : 'Could not load assets.');
       } finally {
         if (flight.current === controller) {
           flight.current = null;

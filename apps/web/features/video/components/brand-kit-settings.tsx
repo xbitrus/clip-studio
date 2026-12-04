@@ -56,7 +56,7 @@ export function BrandKitSettings({
     try {
       await onUploadLogo(file);
     } catch {
-      setLogoError('No se pudo importar el logo.');
+      setLogoError('Could not import the logo.');
     } finally {
       setUploading(false);
     }
@@ -112,7 +112,7 @@ export function BrandKitSettings({
             <h4 className="text-sm font-medium text-muted-foreground">Logo</h4>
             <div className="space-y-2">
               <Label htmlFor="brand-logo" className="text-xs">
-                Subir logo
+                Upload logo
               </Label>
               <Input
                 id="brand-logo"
@@ -131,7 +131,7 @@ export function BrandKitSettings({
                   disabled={disabled || uploading}
                   onClick={() => updateField('logoAssetId', undefined)}
                 >
-                  Quitar logo
+                  Remove logo
                 </Button>
               )}
               {logoError && <p role="alert">{logoError}</p>}

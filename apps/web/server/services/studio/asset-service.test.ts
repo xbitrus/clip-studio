@@ -106,7 +106,7 @@ describe('mediaProbe', () => {
       { encoding: 'utf8', timeout: 30000 }
     );
     expect(codecs).toContain('vp9');
-    await expect(mediaProbe(malformed, 'video/webm')).rejects.toThrow(/tipo indicado/i);
+    await expect(mediaProbe(malformed, 'video/webm')).rejects.toThrow(/specified type/i);
   });
 
   it('does not infer timing from the frame rate reported for a PNG', async () => {
@@ -146,5 +146,5 @@ it('measures a legacy AVI with video and sound and rejects a mislabeled AVI', as
     hasAudio: true,
     durationMs: 1000,
   });
-  await expect(mediaProbe(path, 'video/mp4')).rejects.toThrow(/tipo indicado/);
+  await expect(mediaProbe(path, 'video/mp4')).rejects.toThrow(/specified type/);
 });

@@ -68,7 +68,7 @@ export interface RevisionPage {
 
 export class ConflictError extends Error {
   constructor(public readonly current: ProjectRecord) {
-    super('Hay una revisión más reciente del proyecto.');
+    super('A newer revision of this project exists.');
     this.name = 'ConflictError';
   }
 }
@@ -229,7 +229,7 @@ export class ProjectService {
     const { title, engine, canvas } = parseInput(
       createInput,
       input,
-      'Los datos del proyecto no son válidos.'
+      'The project data is invalid.'
     );
     const document: ProjectDraft = {
       schemaVersion: 1,
@@ -254,7 +254,7 @@ export class ProjectService {
 
   async createFromDocuments(ownerId: string, inputs: ProjectDraft[]): Promise<ProjectRecord[]> {
     const documents = inputs.map((input) =>
-      parseInput(ProjectDraftSchema, input, 'El documento del proyecto no es válido.')
+      parseInput(ProjectDraftSchema, input, 'The project document is invalid.')
     );
     return this.db.transaction(async (tx) => {
       const records: ProjectRecord[] = [];
@@ -274,7 +274,7 @@ export class ProjectService {
     const updatedAt = sql`date_trunc('milliseconds', ${createdAt})`;
     let before;
     if (cursor !== undefined) {
-      const message = 'El cursor de proyectos no es válido.';
+      const message = 'Invalid project cursor.';
       const parsed = parseInput(uuidSchema, cursor, message);
       // Resolve the page boundary from the immutable revision even after the project is edited.
       const [anchor] = await this.db
@@ -313,7 +313,7 @@ export class ProjectService {
     const { baseRevision, document } = parseInput(
       saveInput,
       input,
-      'El documento o la revisión base no son válidos.'
+      'The document or base revision is invalid.'
     );
     return this.db.transaction(async (tx) => {
       const base = await readBaseRevision(tx, ownerId, id, baseRevision);
@@ -359,9 +359,9 @@ export class ProjectService {
 
     let before;
     if (cursor !== undefined) {
-      const revision = parseInput(uuidSchema, cursor, 'El cursor del historial no es válido.');
+      const revision = parseInput(uuidSchema, cursor, 'Invalid history cursor.');
       const snapshot = await revisionForProject(this.db, id, revision);
-      if (!snapshot) throw new ValidationError('El cursor del historial no es válido.');
+      if (!snapshot) throw new ValidationError('Invalid history cursor.');
       before = lt(studioProjectRevisions.sequence, snapshot.sequence);
     }
     const rows = await this.db
@@ -389,12 +389,12 @@ export class ProjectService {
     const { baseRevision, targetRevision } = parseInput(
       restoreInput,
       input,
-      'La revisión solicitada no es válida.'
+      'The requested revision is invalid.'
     );
     return this.db.transaction(async (tx) => {
       const base = await readBaseRevision(tx, ownerId, id, baseRevision);
       const target = await revisionForProject(tx, id, targetRevision);
-      if (!target) throw new ProjectNotFoundError('Revisión no encontrada.');
+      if (!target) throw new ProjectNotFoundError('Revision not found.');
       if (base.importContext?.mode === 'original')
         throw new ValidationError('Este original es de solo lectura.');
       return advanceRevision(tx, ownerId, base, target.document, 'restore', target.importContext);
@@ -402,7 +402,7 @@ export class ProjectService {
   }
 
   async importDocument(ownerId: string, input: ProjectDraft, metadata: ImportContext) {
-    const document = parseInput(ProjectDraftSchema, input, 'Documento de importación no válido.');
+    const document = parseInput(ProjectDraftSchema, input, 'Invalid import document.');
     const context = ImportContextSchema.parse(metadata);
     const { kind, sourceId, hash } = context;
     return this.db.transaction(async (tx) => {
@@ -431,13 +431,13 @@ export class ProjectService {
   }
 
   async copyDraft(ownerId: string, id: string, input: unknown) {
-    const { baseRevision, document } = parseInput(saveInput, input, 'Borrador no válido.');
+    const { baseRevision, document } = parseInput(saveInput, input, 'Invalid draft.');
     return this.db.transaction(async (tx) => {
       await currentRevision(tx, ownerId, id);
       const base = await revisionForProject(
         tx,
         id,
-        parseInput(uuidSchema, baseRevision, 'Revisión no válida.')
+        parseInput(uuidSchema, baseRevision, 'Invalid revision.')
       );
       if (!base) throw new ProjectNotFoundError();
       if (
@@ -483,7 +483,7 @@ export class ProjectService {
         tx,
         owner,
         id,
-        parseInput(uuidSchema, revision, 'Revisión no válida.')
+        parseInput(uuidSchema, revision, 'Invalid revision.')
       );
       const context = structuredClone(base.importContext),
         narration = context?.narration;
@@ -492,7 +492,7 @@ export class ProjectService {
         narration?.playback !== 'master' ||
         !narration.masterAssetId
       )
-        throw new ValidationError('La revisión no contiene una narración maestra activa.');
+        throw new ValidationError('The revision does not contain an active master narration.');
       const doc = structuredClone(base.document);
       const masters = doc.globalAudio.filter((l) => l.assetId === narration.masterAssetId);
       if (masters.length !== 1)
@@ -541,7 +541,7 @@ export class ProjectService {
       }
       doc.globalAudio = doc.globalAudio.filter((l) => l.id !== master.id);
       if (projectDurationMs(doc) !== doc.durationMs)
-        throw new ValidationError('La activación alteraría la duración manual.');
+        throw new ValidationError('Activating this would change the manual duration.');
       narration.playback = 'scenes';
       return advanceRevision(tx, owner, base, ProjectDraftSchema.parse(doc), 'save', context);
     });
@@ -560,7 +560,7 @@ export class ProjectService {
         ]),
       }),
       input,
-      'Reparación no válida.'
+      'Invalid repair.'
     );
     return this.db.transaction(async (tx) => {
       const base = await readBaseRevision(tx, ownerId, id, request.baseRevision);
@@ -569,7 +569,7 @@ export class ProjectService {
         (s) => s.id === request.slotId && s.resolution === 'pending'
       );
       if (!context || context.mode !== 'editable' || !slot)
-        throw new ValidationError('El recurso pendiente ya no está disponible.');
+        throw new ValidationError('The pending asset is no longer available.');
       const { repair } = request,
         doc = structuredClone(base.document);
       if (repair.action === 'recheck') {
@@ -580,7 +580,7 @@ export class ProjectService {
         )
           throw new ValidationError('Vuelve a subir el mismo archivo de video en Recursos.');
       } else if (repair.action === 'omit' && slot.kind === 'video' && slot.assetId) {
-        throw new ValidationError('Repón el video para conservar el fragmento acreditado.');
+        throw new ValidationError('Replace the video to retain the credited clip.');
       } else if (repair.action === 'select-style') {
         const entry = await new LibraryService(this.db).get(ownerId, repair.ref);
         if (slot.kind !== 'style' || entry.kind !== 'style' || !entry.engines?.includes(doc.engine))
@@ -595,7 +595,7 @@ export class ProjectService {
           !asset.durationMs ||
           (await assets.verify(ownerId, [asset.id])).length
         )
-          throw new ValidationError('Selecciona una toma disponible con audio y duración medida.');
+          throw new ValidationError('Select an available take with audio and a measured duration.');
         const audio = {
           id: randomUUID(),
           type: 'audio' as const,
@@ -661,7 +661,7 @@ export class ProjectService {
     const { baseRevision, engine } = parseInput(
       duplicateInput,
       input,
-      'Los datos de la copia no son válidos.'
+      'The copy data is invalid.'
     );
     return this.db.transaction(async (tx) => {
       const base = await readBaseRevision(tx, ownerId, id, baseRevision);

@@ -5,7 +5,7 @@ import { jobs } from '@/server/db/schema';
 import { ServiceError } from '@/server/lib/utils';
 
 export const UNKNOWN_RENDER_ADMISSION =
-  'No se pudo confirmar la admisión de esta exportación. Comprueba el trabajo con el operador antes de iniciar otra.';
+  'Could not confirm that this export was accepted. Check the job with the operator before starting another.';
 export class UnknownRenderAdmissionError extends Error {
   constructor() {
     super(UNKNOWN_RENDER_ADMISSION);
@@ -34,7 +34,7 @@ export const renderAdmission = {
       .returning({ id: jobs.id });
     if (reserved) return null;
     const [row] = await db.select({ receipt: jobs.resultData }).from(jobs).where(job);
-    if (!row) throw new ServiceError('El trabajo de exportación no está activo.');
+    if (!row) throw new ServiceError('The export job is not active.');
     const receipt = accepted.safeParse(row.receipt);
     if (!receipt.success) throw new UnknownRenderAdmissionError();
     return receipt.data.rendererJobId;
@@ -45,6 +45,6 @@ export const renderAdmission = {
       .set({ resultData: accepted.parse({ phase: 'accepted', rendererJobId }) })
       .where(and(processingRender(owner, webJobId), eq(jobs.resultData, submitting)))
       .returning({ id: jobs.id });
-    if (!saved) throw new ServiceError('No se pudo guardar el recibo de exportación.');
+    if (!saved) throw new ServiceError('Could not save the export receipt.');
   },
 };

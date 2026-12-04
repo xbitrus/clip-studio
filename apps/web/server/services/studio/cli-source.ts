@@ -29,7 +29,7 @@ async function* downloadBytes(stream: ReadableStream<Uint8Array>) {
       const { value, done } = await reader.read();
       if (done) break;
       bytes += value.byteLength;
-      if (bytes > maximumDownload) throw new ValidationError('El video remoto supera los 2 GiB.');
+      if (bytes > maximumDownload) throw new ValidationError('The remote video exceeds 2 GiB.');
       yield value;
     }
   } finally {
@@ -47,15 +47,15 @@ export class CliSourceService {
   async local(owner: string, path: string, signal: AbortSignal) {
     const configuredRoot = process.env.STUDIO_CLI_IMPORT_DIR;
     if (!configuredRoot || !isAbsolute(configuredRoot)) {
-      throw new ValidationError('Configura STUDIO_CLI_IMPORT_DIR para importar rutas locales.');
+      throw new ValidationError('Set STUDIO_CLI_IMPORT_DIR to import local paths.');
     }
     const mediaType = videoTypes.get(extname(path).toLowerCase());
     if (!isAbsolute(path) || path.includes('\0') || !mediaType) {
-      throw new ValidationError('Usa una ruta absoluta a un video compatible.');
+      throw new ValidationError('Use an absolute path to a supported video.');
     }
 
     const invalidPath = () =>
-      new ValidationError('El video debe estar en el directorio de importación de tu cuenta.');
+      new ValidationError('The video must be in your account’s import directory.');
     const root = await realpath(configuredRoot).catch(() => {
       throw invalidPath();
     });
@@ -112,7 +112,7 @@ export class CliSourceService {
       url.password ||
       !allowed.includes(url.origin)
     ) {
-      throw new ValidationError('Usa una URL de YouTube o un origen HTTPS autorizado para el CLI.');
+      throw new ValidationError('Use a YouTube URL or an HTTPS origin authorized for the CLI.');
     }
     const filename = basename(url.pathname);
     const extensionType = videoTypes.get(extname(filename).toLowerCase());
@@ -123,7 +123,7 @@ export class CliSourceService {
         signal: AbortSignal.any([signal, AbortSignal.timeout(15 * 60 * 1000)]),
       });
     } catch {
-      throw new ValidationError('No se pudo descargar el video desde la URL autorizada.');
+      throw new ValidationError('Could not download the video from the authorized URL.');
     }
     const declaredType = response.headers
       .get('content-type')
@@ -139,7 +139,7 @@ export class CliSourceService {
       Number(response.headers.get('content-length')) > maximumDownload
     ) {
       await response.body?.cancel();
-      throw new ValidationError('La URL debe devolver un video compatible de hasta 2 GiB.');
+      throw new ValidationError('The URL must return a supported video of up to 2 GiB.');
     }
     try {
       const asset = await this.assets.ingest(owner, {

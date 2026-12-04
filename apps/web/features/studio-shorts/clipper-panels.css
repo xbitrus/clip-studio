@@ -1,0 +1,166 @@
+/* Secondary tools share the editor's surfaces and stay subordinate to the video. */
+.clipper-panel {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  min-width: 0;
+  color: var(--clip-text, var(--foreground));
+}
+.clipper-panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.studio-workspace .clipper-panel-heading h2 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+}
+.clipper-panel-chip {
+  flex: none;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: var(--clip-raised, var(--muted));
+  color: var(--clip-muted, var(--muted-foreground));
+  font-size: 0.68rem;
+  font-weight: 650;
+  line-height: 1.2;
+}
+.clipper-panel > p,
+.clipper-panel > div > p,
+.clipper-settings > p {
+  margin: 0;
+  color: var(--clip-muted, var(--muted-foreground));
+  font-size: 0.8rem;
+  line-height: 1.55;
+}
+.clipper-panel label,
+.clipper-settings label {
+  display: grid;
+  gap: 6px;
+  color: var(--clip-text, var(--foreground));
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+.clipper-panel :is(input, select, textarea),
+.clipper-settings :is(input, select, textarea) {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--clip-border, var(--border));
+  border-radius: 8px;
+  padding: 9px 10px;
+  background: var(--clip-input, var(--background));
+  color: var(--clip-text, var(--foreground));
+  font-size: 0.82rem;
+}
+.clipper-panel textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+.clipper-panel-form {
+  display: grid;
+  gap: 12px;
+}
+.clipper-panel :is(button, input, select, textarea):focus-visible,
+.clipper-settings :is(summary, button, input):focus-visible {
+  outline: 2px solid var(--clip-accent, var(--primary));
+  outline-offset: 2px;
+}
+.clipper-panel .edit-button,
+.clipper-settings .edit-button {
+  justify-self: start;
+  min-height: 36px;
+  border-radius: 8px;
+  font-size: 0.76rem;
+  font-weight: 650;
+}
+.clipper-suggestions > button:first-of-type,
+.clipper-chat form > button,
+.clipper-schedule form > button:first-of-type,
+.clipper-settings-form > button:first-of-type {
+  background: var(--clip-accent, var(--primary));
+  color: var(--clip-accent-foreground, var(--primary-foreground));
+  border-color: transparent;
+}
+.clipper-panel button:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+.clipper-suggestion-list,
+.clipper-schedule-list,
+.clipper-conversation {
+  display: grid;
+  gap: 8px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.clipper-suggestion,
+.clipper-schedule-entry,
+.clipper-message {
+  min-width: 0;
+  border: 1px solid var(--clip-border, var(--border));
+  border-radius: 10px;
+  padding: 12px;
+  background: var(--clip-raised, var(--muted));
+  font-size: 0.8rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.clipper-suggestion p,
+.clipper-schedule-entry p {
+  margin: 6px 0;
+  color: var(--clip-muted, var(--muted-foreground));
+}
+.clipper-suggestion strong,
+.clipper-schedule-entry strong {
+  color: var(--clip-text, var(--foreground));
+}
+.clipper-suggestion button {
+  margin-top: 7px;
+}
+.clipper-conversation:empty {
+  display: none;
+}
+.clipper-conversation:not(:empty) {
+  max-height: 280px;
+  overflow-y: auto;
+}
+.clipper-message-user {
+  background: var(--clip-input, var(--background));
+}
+.clipper-settings {
+  position: relative;
+  color: var(--clip-text, var(--foreground));
+}
+.clipper-settings summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  font-size: 0.76rem;
+  font-weight: 650;
+}
+.clipper-settings[open] {
+  display: grid;
+  gap: 12px;
+  max-width: 430px;
+  padding: 14px;
+  border: 1px solid var(--clip-border, var(--border));
+  border-radius: 10px;
+  background: var(--clip-surface, var(--card));
+}
+.clipper-settings-form {
+  display: grid;
+  gap: 10px;
+}
+@media (max-width: 600px) {
+  .clipper-panel {
+    gap: 12px;
+  }
+  .clipper-panel-heading {
+    align-items: flex-start;
+  }
+}

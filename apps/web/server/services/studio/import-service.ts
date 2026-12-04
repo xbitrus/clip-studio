@@ -20,7 +20,7 @@ export class ImportService {
   ) {}
   async import(owner: string, data: unknown) {
     const input = inputSchema.safeParse(data);
-    if (!input.success) throw new ValidationError('Selecciona una fuente registrada.');
+    if (!input.success) throw new ValidationError('Select a registered source.');
     const { kind, sourceId } = input.data;
     const assets = new AssetService(this.database, this.options.dataDir),
       projects = new ProjectService(this.database, this.options.dataDir);
@@ -91,9 +91,9 @@ export class ImportService {
           startMs: 0,
           resolution: 'pending',
           label:
-            'Vuelve a subir el archivo original «' +
+            'Upload the original file “' +
             asset.name +
-            '» en Recursos para recuperar el video.',
+            '” to Assets to recover the video.',
         })),
         diagnostics: [],
       };
@@ -118,7 +118,7 @@ export class ImportService {
             context.diagnostics.push({
               severity: 'warning',
               code: 'legacy-caption-style',
-              message: 'Revisa la plantilla de subtítulos de la edición anterior.',
+              message: 'Review the caption template from the previous edit.',
             });
         }
         if (render.brandKit)
@@ -126,7 +126,7 @@ export class ImportService {
             severity: 'warning',
             code: 'legacy-brand',
             message:
-              'Selecciona la marca del proyecto para recrear el tratamiento del editor anterior.',
+              'Select the project brand to recreate the previous editor treatment.',
           });
       }
       prepared = { document, context };

@@ -11,7 +11,7 @@ export function PublicAuth({ signup = false, returnTo }: { signup?: boolean; ret
     <main className="flex min-h-dvh items-center justify-center px-4 py-8">
       <Card className="w-full max-w-md gap-5 p-8">
         <h1 className="text-2xl font-semibold tracking-tight">
-          {signup ? 'Crear cuenta' : 'Iniciar sesión'}
+          {signup ? 'Create account' : 'Sign in'}
         </h1>
         <CredentialsForm
           signup={signup}
@@ -21,16 +21,16 @@ export function PublicAuth({ signup = false, returnTo }: { signup?: boolean; ret
           }}
         />
         <p className="text-center text-sm text-muted-foreground">
-          {signup ? '¿Ya tienes una cuenta?' : '¿Aún no tienes cuenta?'}{' '}
+          {signup ? 'Already have an account?' : 'Don’t have an account?'}{' '}
           <Link className="text-foreground underline" href={target}>
-            {signup ? 'Iniciar sesión' : 'Crear cuenta'}
+            {signup ? 'Sign in' : 'Create account'}
           </Link>
         </p>
         <Link
           href="/docs"
           className="self-center text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground"
         >
-          Documentación
+          Documentation
         </Link>
       </Card>
     </main>

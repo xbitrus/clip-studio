@@ -32,14 +32,14 @@ const listQuery = z.strictObject({ kind: LibraryKindSchema, engine: EngineIdSche
 
 export class LibraryConflictError extends Error {
   constructor() {
-    super('Ya existe esta versión con otro contenido.');
+    super('This version already exists with different content.');
     this.name = 'LibraryConflictError';
   }
 }
 
 export class LibraryNotFoundError extends Error {
   constructor() {
-    super('Versión de biblioteca no encontrada.');
+    super('Library version not found.');
     this.name = 'LibraryNotFoundError';
   }
 }
@@ -92,7 +92,7 @@ export class LibraryService {
         }
       } catch (error) {
         if (!(error instanceof AssetNotFoundError)) throw error;
-        throw new ValidationError(`El recurso ${id} no está disponible.`);
+        throw new ValidationError(`Asset ${id} is unavailable.`);
       }
     }
   }
@@ -104,20 +104,20 @@ export class LibraryService {
       try {
         checkFontWeight(await fontWeightRange(path, asset.hash), font.weight);
       } catch (error) {
-        throw new ValidationError(error instanceof Error ? error.message : 'Fuente no válida.');
+        throw new ValidationError(error instanceof Error ? error.message : 'Invalid source.');
       }
     }
   }
   async publish(ownerId: string, entry: LibraryEntry, bundle?: Uint8Array): Promise<LibraryEntry> {
     const parsed = LibraryEntrySchema.safeParse(entry);
     if (!parsed.success) {
-      throw new ValidationError('La entrada de biblioteca no es válida.');
+      throw new ValidationError('The library entry is invalid.');
     }
     entry = parsed.data;
     if (entry.kind === 'component' && 'schemaVersion' in entry.manifest)
       throw new ValidationError('Aprueba el componente desde su propuesta.');
     if (bundle && (entry.kind !== 'component' || !bundle.byteLength)) {
-      throw new ValidationError('El archivo de código no es válido para esta entrada.');
+      throw new ValidationError('The code file is invalid for this entry.');
     }
 
     // Snapshot caller-owned bytes before hashing or waiting on another publisher.
@@ -158,7 +158,7 @@ export class LibraryService {
         }
 
         if (entry.kind === 'component' && entry.manifest.builtin && !bytes) {
-          throw new ValidationError('El preset de subtítulos requiere su código original.');
+          throw new ValidationError('The caption preset requires its original code.');
         }
         if (bytes && bundleHash) await this.bundles.store(ownerId, bundleHash, bytes);
         return inserted.entry;
@@ -172,7 +172,7 @@ export class LibraryService {
     query: { kind: LibraryKind; engine?: EngineId }
   ): Promise<LibraryEntry[]> {
     const parsed = listQuery.safeParse(query);
-    if (!parsed.success) throw new ValidationError('El filtro de biblioteca no es válido.');
+    if (!parsed.success) throw new ValidationError('The library filter is invalid.');
     const { kind, engine } = parsed.data;
     const rows = await this.db
       .select({ entry: studioLibraries.entry })

@@ -12,9 +12,9 @@ export function AssetPreview({ asset }: { asset: AssetDescriptor }) {
   if (failed) {
     return (
       <p role="alert">
-        El navegador no pudo mostrar este archivo.{' '}
+        The browser could not display this file.{' '}
         <a href={src} download={asset.name}>
-          Descargar archivo
+          Download file
         </a>
       </p>
     );

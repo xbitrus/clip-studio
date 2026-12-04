@@ -50,7 +50,7 @@ export class DraftRecovery {
       try {
         const entry = schema.parse(JSON.parse(this.storage.getItem(key) ?? 'null'));
         if (!this.valid(entry) || (key !== this.key(entry) && key !== this.legacyKey(entry)))
-          throw new Error('Identidades incompatibles.');
+          throw new Error('Incompatible identities.');
         entries.push(entry);
       } catch {
         onCorrupt?.();
@@ -67,7 +67,7 @@ export class DraftRecovery {
       base,
       draft,
     });
-    if (!this.valid(entry)) throw new Error('El borrador corresponde a otro proyecto.');
+    if (!this.valid(entry)) throw new Error('This draft belongs to another project.');
     this.storage.setItem(this.key(entry), JSON.stringify(entry));
     return entry;
   }

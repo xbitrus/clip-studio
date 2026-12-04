@@ -23,7 +23,7 @@ export async function readJson(request: Request): Promise<unknown> {
     return await request.json();
   } catch (error) {
     if (error instanceof SyntaxError)
-      throw new ValidationError('El cuerpo de la solicitud no es JSON válido.');
+      throw new ValidationError('The request body is not valid JSON.');
     throw error;
   }
 }
@@ -43,7 +43,7 @@ export async function studioResponse<T>(action: () => Promise<T>, status = 200) 
   } catch (error) {
     if (error instanceof UnauthorizedError || error instanceof CapabilityError) {
       return NextResponse.json(
-        { success: false, error: 'Inicia sesión para acceder a los proyectos.' },
+        { success: false, error: 'Sign in to access projects.' },
         { status: 401 }
       );
     }
@@ -72,7 +72,7 @@ export async function studioResponse<T>(action: () => Promise<T>, status = 200) 
     }
     console.error('Studio project request failed:', error);
     return NextResponse.json(
-      { success: false, error: 'No se pudo completar la operación del proyecto.' },
+      { success: false, error: 'Could not complete the project operation.' },
       { status: 500 }
     );
   }

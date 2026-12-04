@@ -20,7 +20,7 @@ const original: ProjectRecord = {
 const saved = {
   ...original,
   revision: 'v2',
-  document: { ...original.document, title: 'Título confirmado' },
+  document: { ...original.document, title: 'Title confirmado' },
 };
 function pageFor(record: ProjectRecord): ProjectPage {
   return {

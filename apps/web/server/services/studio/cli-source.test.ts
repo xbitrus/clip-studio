@@ -57,10 +57,10 @@ it('opens a large source on the Studio filesystem and fences it to the account d
         .digest('hex')
     );
     expect(asset).not.toHaveProperty('locator');
-    await expect(service.local(randomUUID(), local, signal)).rejects.toThrow(/directorio/);
-    await expect(service.local(owner, link, signal)).rejects.toThrow(/directorio/);
+    await expect(service.local(randomUUID(), local, signal)).rejects.toThrow(/directory/i);
+    await expect(service.local(owner, link, signal)).rejects.toThrow(/directory/i);
     await expect(service.local(owner, join(parentLink, 'outside.mp4'), signal)).rejects.toThrow(
-      /directorio/
+      /directory/i
     );
     expect(ingest).toHaveBeenCalledTimes(3);
   } finally {
@@ -77,10 +77,10 @@ it('only fetches explicitly authorized HTTPS origins and rejects redirects', asy
   const signal = new AbortController().signal;
   const url = 'https://media.example.test/video.mp4';
   await expect(service.url(owner, 'https://other.example.test/video.mp4', signal)).rejects.toThrow(
-    /autorizado/
+    /authorized/i
   );
   await expect(service.url(owner, 'http://media.example.test/video.mp4', signal)).rejects.toThrow(
-    /autorizado/
+    /authorized/i
   );
   expect(fetcher).not.toHaveBeenCalled();
   expect((await service.url(owner, url, signal)).hash).toBe(
@@ -93,7 +93,7 @@ it('only fetches explicitly authorized HTTPS origins and rejects redirects', asy
     expect.objectContaining({ redirect: 'error' })
   );
   fetcher.mockRejectedValueOnce(new TypeError('redirect forbidden'));
-  await expect(service.url(owner, url, signal)).rejects.toThrow(/descargar/);
+  await expect(service.url(owner, url, signal)).rejects.toThrow(/download/i);
   expect(ingest).toHaveBeenCalledTimes(1);
   const youtube = 'https://youtu.be/jNQXAC9IVRw';
   await service.url(owner, youtube, signal);

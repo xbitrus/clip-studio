@@ -6,9 +6,9 @@ export function NarrationEditor({ scene, onCommand }: { scene: Scene; onCommand:
   const id = useId();
   return (
     <details className="edit-section">
-      <summary>Guion de la escena</summary>
+      <summary>Scene script</summary>
       <div className="edit-field">
-        <label htmlFor={id + '-headline'}>Titular</label>
+        <label htmlFor={id + '-headline'}>Headline</label>
         <textarea
           id={id + '-headline'}
           rows={2}
@@ -19,7 +19,7 @@ export function NarrationEditor({ scene, onCommand }: { scene: Scene; onCommand:
         />
       </div>
       <div className="edit-field">
-        <label htmlFor={id + '-text'}>Narración</label>
+        <label htmlFor={id + '-text'}>Narration</label>
         <textarea
           id={id + '-text'}
           rows={4}
@@ -31,14 +31,14 @@ export function NarrationEditor({ scene, onCommand }: { scene: Scene; onCommand:
       </div>
       {scene.layers.some((l) => l.type === 'audio' && l.take?.stale) && (
         <p role="status" className="edit-note">
-          Toma pendiente de actualizar.
+          Take update pending.
         </p>
       )}
       <button type="button" className="edit-button" disabled aria-describedby={id + '-voice'}>
-        Solicitar voz
+        Request voice
       </button>
       <p className="edit-note" id={id + '-voice'}>
-        La solicitud estará disponible con la conexión al asistente.
+        The request will be available when the assistant is connected.
       </p>
     </details>
   );

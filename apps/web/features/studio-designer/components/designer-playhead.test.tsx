@@ -62,9 +62,9 @@ it('keeps the requested scene time across obsolete frame events, including undo 
   const original = transport();
   act(() => player.onReady(original.handle));
   const position = screen.getByRole('slider', {
-    name: 'Posición de reproducción',
+    name: 'Playback position',
   }) as HTMLInputElement;
-  fireEvent.click(screen.getByRole('button', { name: 'Añadir escena' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Add scene' }));
   expect(original.handle.seek).not.toHaveBeenCalledWith(5000);
   act(() => original.queuedTime(4960));
   expect(position.value).toBe('5000');
@@ -76,7 +76,7 @@ it('keeps the requested scene time across obsolete frame events, including undo 
   expect(position.value).toBe('5000');
   act(() => longer.queuedTime(9000));
   expect(position.value).toBe('9000');
-  fireEvent.click(screen.getByRole('button', { name: 'Deshacer' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Undo' }));
   act(() => longer.queuedTime(9020));
   expect(position.value).toBe('4999');
   await waitFor(() => expect(player.document.scenes).toHaveLength(1));
@@ -119,15 +119,15 @@ it('restores zero on the same paused Player when removing a scene is immediately
     });
     act(() => player.onReady(paused.handle));
     const position = screen.getByRole('slider', {
-      name: 'Posición de reproducción',
+      name: 'Playback position',
     }) as HTMLInputElement;
-    fireEvent.click(screen.getByRole('button', { name: /Escena 2/ }));
+    fireEvent.click(screen.getByRole('button', { name: /Scene 2/ }));
     fireEvent.change(position, { target: { value: '7000' } });
     expect(playerTime).toBe(7000);
-    fireEvent.click(screen.getByRole('button', { name: 'Quitar escena' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Remove scene' }));
     expect(position.value).toBe('0');
     expect(playerTime).toBe(7000);
-    fireEvent.click(screen.getByRole('button', { name: 'Deshacer' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Undo' }));
     expect(player.document).toBe(document);
     expect(position.disabled).toBe(false);
     expect(position.value).toBe('0');
@@ -162,8 +162,8 @@ it('retains a caption boundary seek requested while the next Player is rebuildin
     await act(async () => {});
     const old = transport();
     act(() => player.onReady(old.handle));
-    fireEvent.click(screen.getByRole('button', { name: /Subtítulos Z/ }));
-    fireEvent.change(screen.getByLabelText('Título del proyecto'), {
+    fireEvent.click(screen.getByRole('button', { name: /Captions Z/ }));
+    fireEvent.change(screen.getByLabelText('Project title'), {
       target: { value: 'Revisión local' },
     });
     fireEvent.click(screen.getByRole('button', { name: /Segundo subtítulo/ }));
@@ -174,7 +174,7 @@ it('retains a caption boundary seek requested while the next Player is rebuildin
     act(() => player.onReady(next.handle));
     expect(next.handle.seek).toHaveBeenCalledWith(2660, 'at-or-after');
     act(() => next.queuedTime(2680, 2660));
-    expect((screen.getByLabelText('Posición de reproducción') as HTMLInputElement).value).toBe(
+    expect((screen.getByLabelText('Playback position') as HTMLInputElement).value).toBe(
       '2680'
     );
   } finally {
@@ -206,15 +206,15 @@ it('restores the acknowledged 32 ms cue after a rebuild and releases it after re
     await act(async () => {});
     const old = transport();
     act(() => player.onReady(old.handle));
-    fireEvent.click(screen.getByRole('button', { name: /Subtítulos Z/ }));
+    fireEvent.click(screen.getByRole('button', { name: /Captions Z/ }));
     fireEvent.click(screen.getByRole('button', { name: /Inicio breve/ }));
     expect(old.handle.seek).toHaveBeenLastCalledWith(32, 'at-or-after');
     act(() => old.queuedTime(33, 32));
     act(() => old.queuedTime(33));
-    const slider = screen.getByLabelText('Posición de reproducción') as HTMLInputElement;
+    const slider = screen.getByLabelText('Playback position') as HTMLInputElement;
     expect(slider.value).toBe('33');
     async function rebuild(title: string) {
-      fireEvent.change(screen.getByLabelText('Título del proyecto'), { target: { value: title } });
+      fireEvent.change(screen.getByLabelText('Project title'), { target: { value: title } });
       await act(async () => vi.advanceTimersByTimeAsync(505));
       const next = transport();
       act(() => player.onReady(next.handle));

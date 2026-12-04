@@ -44,11 +44,11 @@ export function LayerInspector({
   const box = 'box' in layer ? layer.box : null;
   const measured = !('sourceInMs' in layer) || asset?.durationMs !== undefined;
   return (
-    <section className="edit-panel" aria-label="Inspector de capa">
-      <h2>Inspector de capa</h2>
+    <section className="edit-panel" aria-label="Layer inspector">
+      <h2>Layer inspector</h2>
       {layer.type === 'text' && (
         <div className="edit-field">
-          <label htmlFor={textId}>Texto</label>
+          <label htmlFor={textId}>Text</label>
           <textarea
             id={textId}
             value={layer.text}
@@ -57,17 +57,17 @@ export function LayerInspector({
         </div>
       )}
       <fieldset className="edit-section">
-        <legend>Intervalo</legend>
+        <legend>Range</legend>
         <div className="edit-grid">
           <NumberField
-            label="Inicio (ms)"
+            label="Start (ms)"
             value={layer.startMs}
             min={0}
             disabled={!measured}
             onCommit={(startMs) => range({ startMs })}
           />
           <NumberField
-            label="Fin (ms)"
+            label="End (ms)"
             value={layer.endMs}
             min={1}
             disabled={!measured}
@@ -82,7 +82,7 @@ export function LayerInspector({
           />
         </div>
         <SelectField
-          label="Anclaje del fin"
+          label="End anchor"
           value={layer.endAnchor}
           onChange={(e) => {
             if (e.target.value === 'fixed') patch({ endAnchor: 'fixed' });
@@ -90,7 +90,7 @@ export function LayerInspector({
               range({ endAnchor: 'scene-end', endMs: sceneDuration });
           }}
         >
-          <option value="fixed">Tiempo fijo</option>
+          <option value="fixed">Fixed time</option>
           <option
             value="scene-end"
             disabled={
@@ -98,32 +98,32 @@ export function LayerInspector({
               !!checkLayerRange(layer, { endMs: sceneDuration }, asset?.durationMs)
             }
           >
-            Fin de la escena
+            End of scene
           </option>
         </SelectField>
         {sceneDuration !== undefined && layer.endMs > sceneDuration && (
-          <p className="edit-note">La capa termina fuera de la escena.</p>
+          <p className="edit-note">The layer ends outside the scene.</p>
         )}
       </fieldset>
       <fieldset className="edit-section">
-        <legend>Composición</legend>
+        <legend>Composition</legend>
         <div className="edit-grid">
           {box &&
             (['x', 'y', 'width', 'height'] as const).map((key) => (
               <NumberField
                 key={key}
-                label={{ x: 'X (px)', y: 'Y (px)', width: 'Ancho (px)', height: 'Alto (px)' }[key]}
+                label={{ x: 'X (px)', y: 'Y (px)', width: 'Width (px)', height: 'Height (px)' }[key]}
                 step="any"
                 value={box[key]}
                 onCommit={(value) => {
                   if ((key === 'width' || key === 'height') && value <= 0)
-                    return 'El tamaño debe ser mayor que cero.';
+                    return 'The size must be greater than zero.';
                   patch({ box: { ...box, [key]: value } });
                 }}
               />
             ))}
           <NumberField
-            label="Orden Z"
+            label="Z order"
             value={layer.zIndex}
             onCommit={(zIndex) => patch({ zIndex })}
           />
@@ -138,13 +138,13 @@ export function LayerInspector({
         </div>
         {box && boxOverflows(box, canvas) && (
           <div className="edit-note">
-            La capa sobresale del lienzo.{' '}
+            The layer extends beyond the canvas.{' '}
             <button
               type="button"
               className="edit-button"
               onClick={() => patch({ box: fitBox(box, canvas) })}
             >
-              Encajar en el lienzo
+              Fit to canvas
             </button>
           </div>
         )}
@@ -162,7 +162,7 @@ export function LayerInspector({
           />
         ) : (
           <p className="edit-note" role="status">
-            {manifest === null ? 'Manifiesto no disponible.' : 'Cargando manifiesto…'}
+            {manifest === null ? 'Manifest unavailable.' : 'Loading manifest…'}
           </p>
         ))}
     </section>

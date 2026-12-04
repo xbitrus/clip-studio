@@ -39,10 +39,10 @@ export function CredentialsForm({
       if (result.error || !result.data?.user) {
         setError(
           result.error?.status === 429
-            ? 'Has hecho varios intentos. Espera un momento antes de volver a entrar.'
+            ? 'Too many attempts. Wait a moment before trying again.'
             : signup
-              ? 'No se pudo crear la cuenta. Revisa el correo y la contraseña.'
-              : 'No se pudo iniciar sesión. Revisa el correo y la contraseña.'
+              ? 'Could not create your account. Check your email and password.'
+              : 'Could not sign in. Check your email and password.'
         );
         return;
       }
@@ -54,7 +54,7 @@ export function CredentialsForm({
       });
       await onSuccess(result.data.user.id);
     } catch {
-      setError('No se pudo conectar con el estudio. Inténtalo de nuevo.');
+      setError('Could not connect to the studio. Please try again.');
     } finally {
       setBusy(false);
     }
@@ -63,12 +63,12 @@ export function CredentialsForm({
     <form method="post" onSubmit={submit} className="space-y-5">
       {signup && (
         <div className="space-y-2">
-          <Label htmlFor="name">Nombre (opcional)</Label>
+          <Label htmlFor="name">Name (optional)</Label>
           <Input className="min-h-12" id="name" name="name" autoComplete="name" />
         </div>
       )}
       <div className="space-y-2">
-        <Label htmlFor="email">Correo electrónico</Label>
+        <Label htmlFor="email">Email</Label>
         <Input
           className="min-h-12"
           id="email"
@@ -82,7 +82,7 @@ export function CredentialsForm({
         />
       </div>
       <div className="space-y-2">
-        <Label htmlFor="password">Contraseña</Label>
+        <Label htmlFor="password">Password</Label>
         <Input
           className="min-h-12"
           id="password"
@@ -96,7 +96,7 @@ export function CredentialsForm({
         />
         {signup && (
           <p className="text-sm text-muted-foreground" id="password-hint">
-            Entre {MIN_PASSWORD_LENGTH} y {MAX_PASSWORD_LENGTH} caracteres.
+            Between {MIN_PASSWORD_LENGTH} and {MAX_PASSWORD_LENGTH} characters.
           </p>
         )}
         <button
@@ -105,7 +105,7 @@ export function CredentialsForm({
           aria-pressed={visible}
           onClick={() => setVisible(!visible)}
         >
-          Mostrar contraseña
+          Show password
         </button>
       </div>
       {error && (
@@ -114,7 +114,7 @@ export function CredentialsForm({
         </p>
       )}
       <Button type="submit" className="min-h-12 w-full" disabled={busy}>
-        {busy ? 'Un momento…' : signup ? 'Crear cuenta' : 'Iniciar sesión'}
+        {busy ? 'Just a moment…' : signup ? 'Create account' : 'Sign in'}
       </Button>
     </form>
   );

@@ -33,7 +33,7 @@ function timestamp(value: string, format: Format) {
       ? /^(\d{2,}):([0-5]\d):([0-5]\d),(\d{3})$/
       : /^(?:(\d{2,}):)?([0-5]\d):([0-5]\d)\.(\d{3})$/
   ).exec(value);
-  if (!match) throw new RangeError('Marca de tiempo inválida: ' + value);
+  if (!match) throw new RangeError('Invalid timestamp: ' + value);
   return (
     ((Number(match[1] ?? 0) * 60 + Number(match[2])) * 60 + Number(match[3])) * 1000 +
     Number(match[4])
@@ -48,9 +48,9 @@ export function parseCaptionFile(text: string, format: Format): CaptionCue[] {
   if (format === 'vtt') {
     const header = blocks.shift() ?? '';
     if (header.includes('-->'))
-      throw new RangeError('Separa la cabecera WEBVTT y los subtítulos con una línea en blanco.');
+      throw new RangeError('Separate the WEBVTT header and captions with a blank line.');
     if (!/^WEBVTT(?:[ \t].*)?(?:\n|$)/.test(header))
-      throw new RangeError('Falta la cabecera WEBVTT.');
+      throw new RangeError('The WEBVTT header is missing.');
   }
   const cues: CaptionCue[] = [];
   for (const block of blocks) {
@@ -59,9 +59,9 @@ export function parseCaptionFile(text: string, format: Format): CaptionCue[] {
     if (!lines[0]?.includes('-->')) lines.shift();
     const times = /^(\S+)[ \t]+-->[ \t]+(\S+)(?:[ \t]+.*)?$/.exec(lines.shift() ?? '');
     if (!times)
-      throw new RangeError('Intervalo inválido en el subtítulo ' + (cues.length + 1) + '.');
+      throw new RangeError('Invalid range in caption ' + (cues.length + 1) + '.');
     if (lines.some((line) => /^\S+\s+-->\s+\S+/.test(line)))
-      throw new RangeError('Separa cada subtítulo con una línea en blanco.');
+      throw new RangeError('Separate captions with a blank line.');
     const cueText = lines.join('\n');
     const importedText = format === 'vtt' ? decodeWebVttText(cueText) : cueText;
     const cue: CaptionCue = {
@@ -79,7 +79,7 @@ export function parseCaptionFile(text: string, format: Format): CaptionCue[] {
     checkCue(cue);
     cues.push(format === 'srt' ? withLiteralWebVttText(cue) : cue);
   }
-  if (!cues.length) throw new RangeError('El archivo debe contener al menos un subtítulo.');
+  if (!cues.length) throw new RangeError('The file must contain at least one caption.');
   return cues;
 }
 function formatTime(ms: number, format: Format) {
@@ -94,7 +94,7 @@ export function serializeCaptionFile(cues: CaptionCue[], format: Format): string
   const blocks = cues.map((cue, i) => {
     checkCue(cue);
     if (/\n[ \t]*\n/.test(cue.text))
-      throw new RangeError('Quita las líneas en blanco dentro del subtítulo para exportarlo.');
+      throw new RangeError('Remove blank lines within the caption before exporting.');
     return [
       String(i + 1),
       formatTime(cue.startMs, format) + ' --> ' + formatTime(cue.endMs, format),
@@ -106,6 +106,6 @@ export function serializeCaptionFile(cues: CaptionCue[], format: Format): string
 export async function readCaptionFile(file: File) {
   const extension = file.name.split('.').pop()?.toLowerCase();
   if (extension !== 'srt' && extension !== 'vtt')
-    throw new RangeError('Selecciona un archivo SRT o VTT.');
+    throw new RangeError('Select an SRT or VTT file.');
   return parseCaptionFile(await file.text(), extension);
 }

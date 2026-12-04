@@ -7,13 +7,13 @@ export function masterLengthDiagnostic(durationMs: number, sequenceMs: number): 
       severity: 'warning',
       code: 'master-tail',
       message:
-        'El archivo maestro contiene audio posterior al final de la secuencia. Se conservó el archivo completo.',
+        'The master file contains audio after the sequence ends. The complete file was preserved.',
     };
   if (durationMs < sequenceMs)
     return {
       severity: 'warning',
       code: 'master-length',
-      message: 'La pista maestra termina antes del final del episodio.',
+      message: 'The master track ends before the episode ends.',
     };
   return null;
 }
@@ -57,7 +57,7 @@ export function repairMaster(
       severity: 'warning',
       code: 'master-inactive',
       message:
-        'Se conservó la pista maestra como recurso. La edición actual mantiene la narración por escenas.',
+        'The master track was preserved as an asset. The current edit keeps narration by scene.',
     });
     return;
   }

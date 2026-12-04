@@ -9,7 +9,7 @@ const Player = dynamic(
   () => import('./remotion-project-preview').then((module) => module.RemotionProjectPreview),
   {
     ssr: false,
-    loading: () => <p role="status">Cargando el reproductor…</p>,
+    loading: () => <p role="status">Loading player…</p>,
   }
 );
 
@@ -80,12 +80,12 @@ export function PreviewPanel({
 }: PreviewProps) {
   const empty = document.durationMs === 0;
   return (
-    <div className="studio-stage" aria-label="Vista previa">
+    <div className="studio-stage" aria-label="Preview">
       {empty ? (
         <div className="stage-note">
           <MonitorPlay aria-hidden="true" size={34} />
-          <h3>Proyecto vacío</h3>
-          <p>La vista previa aparecerá cuando el proyecto tenga contenido.</p>
+          <h3>Empty project</h3>
+          <p>The preview will appear when the project has content.</p>
         </div>
       ) : (
         <DraftPlayer

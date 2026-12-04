@@ -9,6 +9,9 @@ import { OwnedClipInputSchema } from '@/server/types/clip-render';
 import type { z } from 'zod';
 import type { AssetService } from './asset-service';
 import { measuredVideo } from './short-service';
+import { isLocalMode } from '@/server/auth/local-mode';
+import { importLocalYouTube } from './local-youtube';
+import { transcribeLocalSource } from './local-transcription';
 
 export class ShortSourceService {
   constructor(
@@ -18,7 +21,12 @@ export class ShortSourceService {
       'downloadYouTube' | 'transcribeSource' | 'cropSource' | 'openProcessedCrop'
     >
   ) {}
-  async download(owner: string, url: string) {
+  async download(owner: string, url: string, signal?: AbortSignal) {
+    if (isLocalMode()) {
+      return AssetDescriptorSchema.strip().parse(
+        await importLocalYouTube(this.assets, owner, url, signal)
+      );
+    }
     const { filename, mediaType, stream } = await this.python.downloadYouTube(
       { ownerId: owner, jobId: randomUUID() },
       url
@@ -38,7 +46,7 @@ export class ShortSourceService {
   async validateClip(owner: string, input: z.infer<typeof OwnedClipInputSchema>) {
     const asset = await this.assets.get(owner, input.sourceAssetId);
     if (input.endMs > measuredVideo(asset))
-      throw new ValidationError('El tramo excede la duración medida del video.');
+      throw new ValidationError('The range exceeds the measured video duration.');
     return asset;
   }
   async renderClip(
@@ -63,7 +71,7 @@ export class ShortSourceService {
       result.start_time !== input.startMs / 1000 ||
       result.end_time !== input.endMs / 1000
     )
-      throw Error('El procesador no confirmó el recorte solicitado.');
+      throw Error('The processor did not confirm the requested crop.');
     const stream = await this.python.openProcessedCrop(context, filename);
     const derived = await this.assets.ingest(owner, {
       filename,
@@ -92,11 +100,19 @@ export class ShortSourceService {
     owner: string,
     assetId: string,
     language?: string,
-    jobId: string = randomUUID()
+    jobId: string = randomUUID(),
+    signal?: AbortSignal
   ) {
     const asset = await this.assets.get(owner, assetId),
       duration = measuredVideo(asset);
     if (!asset.hasAudio) return { cues: [], language: null };
+    if (isLocalMode())
+      return transcribeLocalSource(
+        await this.assets.resolveFile(owner, assetId),
+        duration,
+        language,
+        signal
+      );
     try {
       const result = await this.python.transcribeSource(
         { ownerId: owner, jobId, assetId },
@@ -106,7 +122,7 @@ export class ShortSourceService {
       return { cues: sourceCues(result.segments, duration), language: result.language ?? null };
     } catch {
       throw new ValidationError(
-        'No se pudo transcribir el audio. Reintenta o crea los fragmentos sin subtítulos.'
+        'Could not transcribe the audio. Try again or create clips without captions.'
       );
     }
   }

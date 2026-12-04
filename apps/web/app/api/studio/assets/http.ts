@@ -16,7 +16,7 @@ export async function assetResponse(
   } catch (error) {
     if (error instanceof UnauthorizedError) {
       return NextResponse.json(
-        { success: false, error: 'Inicia sesión para acceder a los recursos.' },
+        { success: false, error: 'Sign in to access assets.' },
         { status: 401 }
       );
     }
@@ -28,7 +28,7 @@ export async function assetResponse(
     }
     console.error('Studio asset request failed:', error);
     return NextResponse.json(
-      { success: false, error: 'No se pudo completar la operación del recurso.' },
+      { success: false, error: 'Could not complete the asset operation.' },
       { status: 500 }
     );
   }

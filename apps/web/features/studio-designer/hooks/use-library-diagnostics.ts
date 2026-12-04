@@ -46,7 +46,7 @@ export function useLibraryDiagnostics(doc: ProjectDraft, verified: LibraryEntry[
           signal: controller.signal,
         });
         if (response.status === 404) return null;
-        if (!response.ok) throw new Error('No se pudieron comprobar las referencias fijadas.');
+        if (!response.ok) throw new Error('Could not check pinned references.');
         return LibraryEntrySchema.parse((await response.json()).data);
       })
     )
@@ -59,7 +59,7 @@ export function useLibraryDiagnostics(doc: ProjectDraft, verified: LibraryEntry[
           setResult({
             key,
             entries: [],
-            error: 'No se pudieron comprobar las referencias fijadas.',
+            error: 'Could not check pinned references.',
           });
       });
     return () => controller.abort();
@@ -76,11 +76,11 @@ export function useLibraryDiagnostics(doc: ProjectDraft, verified: LibraryEntry[
         severity: 'error',
         code: 'style-engine',
         message:
-          'El estilo ' +
+          'Style ' +
           entry.name +
           ' · v' +
           entry.version +
-          ' no tiene implementación para este motor.',
+          ' has no implementation for this engine.',
       });
     if (
       entry.kind === 'component' &&
@@ -92,11 +92,11 @@ export function useLibraryDiagnostics(doc: ProjectDraft, verified: LibraryEntry[
         severity: 'error',
         code: 'unsupported-component',
         message:
-          'El componente ' +
+          'Component ' +
           entry.name +
           ' · v' +
           entry.version +
-          ' requiere una implementación verificada.',
+          ' requires a verified implementation.',
       };
       for (const scene of doc.scenes)
         for (const layer of scene.layers) {
@@ -121,7 +121,7 @@ export function useLibraryDiagnostics(doc: ProjectDraft, verified: LibraryEntry[
         issues.push({
           severity: 'error',
           code: 'unsupported-caption-preset',
-          message: 'La capa de subtítulos necesita un componente de subtítulos.',
+          message: 'The caption layer requires a caption component.',
           sceneId: scene.id,
           layerId: layer.id,
         });

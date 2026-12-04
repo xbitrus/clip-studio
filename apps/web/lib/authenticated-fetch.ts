@@ -7,6 +7,7 @@ import { sessionEvents } from '@/features/auth/lib/session-events';
 let owner: string | null = null;
 let session: string | null = null;
 let suspended = true;
+let localMode = false;
 let generation = 0;
 let jobLifetime: AbortController | null = null;
 let cached: { token: string; expires: number } | null = null;
@@ -45,11 +46,13 @@ export function clearAccessToken(): void {
   pending = null;
 }
 
-export function bindWorkspaceSession(ownerId: string, sessionId: string | null) {
-  if (owner !== ownerId || session !== sessionId || suspended) clearAccessToken();
+export function bindWorkspaceSession(ownerId: string, sessionId: string | null, local = false) {
+  if (owner !== ownerId || session !== sessionId || suspended || localMode !== local)
+    clearAccessToken();
   if (owner !== ownerId) endJobs();
   owner = ownerId;
   session = sessionId;
+  localMode = local;
   suspended = false;
   resumeWorkspaceJobs(ownerId);
 }
@@ -115,6 +118,20 @@ export async function authenticatedFetch(
   const signal = init?.signal ?? request?.signal;
   signal?.throwIfAborted();
   const version = generation;
+  if (localMode) {
+    if (suspended) return unauthorized();
+    const headers = new Headers(request?.headers);
+    new Headers(init?.headers).forEach((value, key) => headers.set(key, value));
+    headers.delete('Authorization');
+    const response = await fetch(request ?? destination.href, {
+      ...init,
+      headers,
+      credentials: 'same-origin',
+      redirect: 'error',
+    });
+    signal?.throwIfAborted();
+    return version === generation ? response : unauthorized();
+  }
   const acquisition = accessToken();
   let onAbort: (() => void) | undefined;
   let token: string | null;

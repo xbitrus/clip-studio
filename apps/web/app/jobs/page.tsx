@@ -16,25 +16,25 @@ import {
 export const dynamic = 'force-dynamic';
 
 export const metadata = {
-  title: 'Actividad · Video Wizard',
+  title: 'Activity · Video Wizard',
 };
 
 const TYPE_LABELS: Record<JobType, string> = {
-  transcription: 'Transcripción',
+  transcription: 'Transcription',
   render: 'Video',
   clip_creation: 'Clip',
-  analysis: 'Análisis',
-  studio_export: 'Exportación de Studio',
+  analysis: 'Analysis',
+  studio_export: 'Studio export',
 };
 
 const STATUS_LABELS: Record<JobStatus, string> = {
-  pending: 'Pendiente',
-  queued: 'En cola',
-  processing: 'En curso',
-  completed: 'Completado',
-  failed: 'Fallido',
-  cancelled: 'Cancelado',
-  cancelling: 'Cancelando',
+  pending: 'Pending',
+  queued: 'Queued',
+  processing: 'In progress',
+  completed: 'Completed',
+  failed: 'Failed',
+  cancelled: 'Cancelled',
+  cancelling: 'Cancelling',
 };
 const STATUS_VARIANTS: Record<JobStatus, 'default' | 'secondary' | 'destructive' | 'outline'> = {
   pending: 'outline',
@@ -68,18 +68,18 @@ export default workspacePage('/jobs', async (user, { searchParams }) => {
           <History className="text-primary h-5 w-5" />
         </div>
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight">Actividad</h1>
+          <h1 className="text-2xl font-semibold tracking-tight">Activity</h1>
           <p className="text-muted-foreground text-sm">
-            Consulta el progreso y descarga tus videos terminados.
+            Check progress and download your finished videos.
           </p>
         </div>
       </header>
 
       <form action="/jobs" className="mb-4 flex flex-wrap items-end gap-3">
         <label className="grid gap-1 text-sm">
-          Tipo
+          Type
           <select name="type" defaultValue={isJobType(type) ? type : ''} className="edit-button">
-            <option value="">Todos</option>
+            <option value="">All</option>
             {Object.entries(TYPE_LABELS).map(([value, label]) => (
               <option key={value} value={value}>
                 {label}
@@ -88,13 +88,13 @@ export default workspacePage('/jobs', async (user, { searchParams }) => {
           </select>
         </label>
         <label className="grid gap-1 text-sm">
-          Estado
+          Status
           <select
             name="status"
             defaultValue={isJobStatus(status) ? status : ''}
             className="edit-button"
           >
-            <option value="">Todos</option>
+            <option value="">All</option>
             {Object.entries(STATUS_LABELS).map(([value, label]) => (
               <option key={value} value={value}>
                 {label}
@@ -103,17 +103,17 @@ export default workspacePage('/jobs', async (user, { searchParams }) => {
           </select>
         </label>
         <button className="edit-button" type="submit">
-          Filtrar
+          Filter
         </button>
         {(type || status) && (
           <Link className="edit-button" href="/jobs">
-            Limpiar filtros
+            Clear filters
           </Link>
         )}
       </form>
       {items.length === 0 ? (
         <Card className="p-12 text-center">
-          <p className="text-muted-foreground text-sm">No hay trabajos que mostrar.</p>
+          <p className="text-muted-foreground text-sm">No jobs to show.</p>
         </Card>
       ) : (
         <Card className="overflow-hidden p-0">
@@ -121,12 +121,12 @@ export default workspacePage('/jobs', async (user, { searchParams }) => {
             <table className="w-full text-sm">
               <thead className="bg-muted/50 text-muted-foreground">
                 <tr className="border-b">
-                  <th className="px-4 py-3 text-left font-medium">Tipo</th>
-                  <th className="px-4 py-3 text-left font-medium">Estado</th>
-                  <th className="px-4 py-3 text-left font-medium">Fecha</th>
-                  <th className="px-4 py-3 text-left font-medium">Duración</th>
-                  <th className="px-4 py-3 text-left font-medium">Progreso</th>
-                  <th className="px-4 py-3 text-left font-medium">Detalles</th>
+                  <th className="px-4 py-3 text-left font-medium">Type</th>
+                  <th className="px-4 py-3 text-left font-medium">Status</th>
+                  <th className="px-4 py-3 text-left font-medium">Date</th>
+                  <th className="px-4 py-3 text-left font-medium">Duration</th>
+                  <th className="px-4 py-3 text-left font-medium">Progress</th>
+                  <th className="px-4 py-3 text-left font-medium">Details</th>
                 </tr>
               </thead>
               <tbody>
@@ -183,12 +183,12 @@ function JobRow({
               className="edit-button"
               href={'/designer/' + encodeURIComponent(studio.projectId)}
             >
-              {job.status === 'failed' ? 'Revisar proyecto' : 'Abrir proyecto'}
+              {job.status === 'failed' ? 'Review project' : 'Open project'}
             </Link>
           )}
           {output && (
             <a href={output} download className="edit-button">
-              Descargar video
+              Download video
             </a>
           )}
         </div>
@@ -242,7 +242,7 @@ function summarizeInput(input: unknown): string {
   if (!input || typeof input !== 'object') return '—';
   const obj = input as Record<string, unknown>;
   const parts: string[] = [];
-  if (typeof obj.revision === 'string') parts.push('Revisión ' + obj.revision.slice(0, 8));
+  if (typeof obj.revision === 'string') parts.push('Revision ' + obj.revision.slice(0, 8));
   if (typeof obj.template === 'string') parts.push(`template: ${obj.template}`);
   if (typeof obj.aspectRatio === 'string') parts.push(`ratio: ${obj.aspectRatio}`);
   if (typeof obj.language === 'string') parts.push(`lang: ${obj.language}`);

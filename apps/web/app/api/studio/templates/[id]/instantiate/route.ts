@@ -10,7 +10,7 @@ export function POST(request: Request, { params }: { params: Promise<{ id: strin
       const body = await readJson(request);
       const ref = z.object({ templateRef: LibraryRefSchema }).safeParse(body);
       if (!ref.success || ref.data.templateRef.id !== (await params).id)
-        throw new ValidationError('La versión no corresponde a la plantilla solicitada.');
+        throw new ValidationError('The version does not match the requested template.');
       return templateService.instantiate(owner, body);
     },
     201

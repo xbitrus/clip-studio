@@ -30,11 +30,11 @@ it('labels older revisions and reuses the exact admission key after a lost respo
     panel.open = true;
     fireEvent(panel, new Event('toggle'));
   });
-  expect(await screen.findByText(/Completada · Revisión anterior/)).toBeTruthy();
-  expect(screen.getByRole('link', { name: 'Descargar MP4' }).getAttribute('href')).toBe(
+  expect(await screen.findByText(/Completed · Previous revision/)).toBeTruthy();
+  expect(screen.getByRole('link', { name: 'Download MP4' }).getAttribute('href')).toBe(
     '/owned/file'
   );
-  const button = screen.getByRole('button', { name: 'Exportar revisión guardada' });
+  const button = screen.getByRole('button', { name: 'Export saved revision' });
   fireEvent.click(button);
   expect(await screen.findByRole('alert')).toBeTruthy();
   fireEvent.click(button);
@@ -67,11 +67,11 @@ it('recovers a running export after a 503 and stops polling on completion or clo
     });
   try {
     await toggle(true);
-    expect(screen.getByText('Exportando')).toBeTruthy();
+    expect(screen.getByText('Exporting')).toBeTruthy();
     await advance(1000);
     expect(screen.getByRole('alert').textContent).toContain('503');
     await advance(8000);
-    expect(screen.getByRole('link', { name: 'Descargar MP4' }).getAttribute('href')).toBe('/file');
+    expect(screen.getByRole('link', { name: 'Download MP4' }).getAttribute('href')).toBe('/file');
     expect(screen.queryByRole('alert')).toBeNull();
     await advance(20000);
     expect(read).toHaveBeenCalledTimes(3);
@@ -117,7 +117,7 @@ it('exports the revision returned by save and export', async () => {
     panel.open = true;
     fireEvent(panel, new Event('toggle'));
   });
-  fireEvent.click(screen.getByRole('button', { name: 'Guardar y exportar' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Save and export' }));
   await waitFor(() =>
     expect(request).toHaveBeenCalledWith(
       '/api/studio/projects/project/exports',

@@ -20,7 +20,7 @@ export function POST(request: Request, { params }: Context) {
         }),
       ])
       .safeParse(await readJson(request));
-    if (!parsed.success) throw new ValidationError('Operación de despacho no válida.');
+    if (!parsed.success) throw new ValidationError('Invalid dispatch operation.');
     const v = parsed.data;
     if (v.action === 'ack')
       return requests.ack(token, id, bindingId, v.requestId, v.attemptId, v.receipt);

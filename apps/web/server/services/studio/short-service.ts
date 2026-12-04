@@ -53,7 +53,7 @@ function invalid(message: string): never {
 }
 export function measuredVideo(asset: AssetRecord) {
   if (!asset.mediaType.startsWith('video/') || !asset.durationMs)
-    invalid('Selecciona un video con duración medida.');
+    invalid('Select a video with a measured duration.');
   return asset.durationMs;
 }
 
@@ -91,7 +91,7 @@ export class ShortService {
       sourceCaptions.some((c) => c.endMs > duration) ||
       new Set(sourceCaptions.map((c) => c.id)).size !== sourceCaptions.length
     )
-      invalid('Comprueba los identificadores y tiempos de los subtítulos del video.');
+      invalid('Check the identifiers and timings of the video captions.');
     const variant = processedClip?.variant;
     if (variant) {
       const derived = await this.assets.get(owner, variant.assetId);
@@ -121,7 +121,7 @@ export class ShortService {
           };
       if (templateRef && !fitsShort(doc, canvas, [length]))
         invalid(
-          'Elige una plantilla sin video propio que admita el lienzo y la duración de cada fragmento.'
+          'Choose a template without its own video that supports the canvas and duration of each clip.'
         );
       doc.durationMs = length;
       doc.title = asset.name + ' · ' + (docs.length + 1);
@@ -171,7 +171,7 @@ export class ShortService {
   }
   async prepareJob(owner: string, data: unknown) {
     const parsed = jobInput.safeParse(data);
-    if (!parsed.success) invalid('El trabajo o sus subtítulos no son válidos.');
+    if (!parsed.success) invalid('The job or its captions are invalid.');
     const { jobId, clipCaptions, ...settings } = parsed.data;
     const job = await this.jobs.getById(jobId, owner);
     if (!job || job.type !== 'clip_creation')
@@ -185,9 +185,9 @@ export class ShortService {
     const { sourceAssetId, variant } = crop;
     const { sourceStartMs: startMs, sourceEndMs: endMs } = variant;
     if (clipCaptions.some((c) => c.endMs > endMs - startMs))
-      invalid('Los subtítulos editados deben estar dentro del clip.');
+      invalid('Edited captions must fall within the clip.');
     if (new Set(clipCaptions.map((c) => c.id)).size !== clipCaptions.length)
-      invalid('Comprueba los identificadores de los subtítulos del clip.');
+      invalid('Check the clip caption identifiers.');
     const [record] = await this.prepareBatch(
       owner,
       { assetId: sourceAssetId, ranges: [{ startMs, endMs }], ...settings },

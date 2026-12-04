@@ -40,10 +40,10 @@ it('keeps a draft addressed to its original binding until another conversation i
     panel.open = true;
     fireEvent(panel, new Event('toggle'));
   });
-  const select = await screen.findByLabelText<HTMLSelectElement>('Conversación vinculada');
-  const message = screen.getByLabelText<HTMLTextAreaElement>('Instrucciones para el chat');
+  const select = await screen.findByLabelText<HTMLSelectElement>('Linked conversation');
+  const message = screen.getByLabelText<HTMLTextAreaElement>('Instructions for chat');
   const submit = screen.getByRole<HTMLButtonElement>('button', {
-    name: 'Enviar al chat vinculado',
+    name: 'Send to linked chat',
   });
   fireEvent.change(select, { target: { value: second.bindingId } });
   fireEvent.change(message, { target: { value: 'Revisar este titular' } });
@@ -53,7 +53,7 @@ it('keeps a draft addressed to its original binding until another conversation i
     await tick();
   });
   expect(submit.disabled).toBe(true);
-  expect(screen.getByText(/conversación.*no disponible/i)).toBeTruthy();
+  expect(screen.getByText(/conversation.*unavailable/i)).toBeTruthy();
   expect(message.value).toBe('Revisar este titular');
   fireEvent.click(submit);
   expect(sent).toHaveLength(0);

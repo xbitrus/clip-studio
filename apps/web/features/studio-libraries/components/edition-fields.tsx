@@ -22,18 +22,18 @@ export function useIdentity(entry: LibraryEntry | undefined, nextVersion: number
     fields: (
       <>
         <label>
-          Nombre
+          Name
           <input required value={name} onChange={(e) => setName(e.target.value)} />
         </label>
         {entry && (
           <label>
-            Publicar como
+            Publish as
             <select
               value={copy ? 'copy' : 'version'}
               onChange={(e) => setCopy(e.target.value === 'copy')}
             >
-              <option value="version">Nueva versión · v{nextVersion}</option>
-              <option value="copy">Entrada independiente · v1</option>
+              <option value="version">New version · v{nextVersion}</option>
+              <option value="copy">Separate entry · v1</option>
             </select>
           </label>
         )}
@@ -69,7 +69,7 @@ export function AssetField({
             onChange(e.target.value, page.items.find((x) => x.id === e.target.value)?.name ?? '')
           }
         >
-          <option value="">Seleccionar recurso</option>
+          <option value="">Select asset</option>
           {value && !page.items.some((x) => x.id === value) && (
             <option value={value}>{value}</option>
           )}
@@ -82,7 +82,7 @@ export function AssetField({
       </label>
       {page.cursor && (
         <button type="button" className="edit-button" disabled={page.busy} onClick={page.more}>
-          Mostrar más recursos
+          Show more assets
         </button>
       )}
       {page.error && <small role="alert">{page.error}</small>}
@@ -102,24 +102,24 @@ export function FontFields({
     [max, setMax] = useState(400);
   return (
     <details>
-      <summary>Fuentes vinculadas ({fonts.length})</summary>
+      <summary>Linked fonts ({fonts.length})</summary>
       <ul>
         {fonts.map((f, i) => (
           <li key={i}>
             {f.family} · {f.weight.min}–{f.weight.max}{' '}
             <button
               type="button"
-              aria-label={'Quitar ' + f.family}
+              aria-label={'Remove ' + f.family}
               onClick={() => onChange(fonts.filter((_, j) => j !== i))}
             >
-              Quitar
+              Remove
             </button>
           </li>
         ))}
       </ul>
       <AssetField
         media="font"
-        label="Archivo de fuente"
+        label="Font file"
         value={id}
         onChange={(v, name) => {
           setId(v);
@@ -127,12 +127,12 @@ export function FontFields({
         }}
       />
       <label>
-        Nombre de familia
+        Family name
         <input value={family} onChange={(e) => setFamily(e.target.value)} />
       </label>
       <div className="library-pair">
         <label>
-          Peso mínimo
+          Minimum weight
           <input
             type="number"
             min={1}
@@ -142,7 +142,7 @@ export function FontFields({
           />
         </label>
         <label>
-          Peso máximo
+          Maximum weight
           <input
             type="number"
             min={min}
@@ -162,7 +162,7 @@ export function FontFields({
           setFamily('');
         }}
       >
-        Vincular fuente
+        Link font
       </button>
     </details>
   );

@@ -4,12 +4,12 @@ import { projectRequest, projectsUrl } from '@/features/studio-projects/project-
 import type { RevisionPage } from '@/server/services/studio/project-service';
 
 const labels = {
-  create: 'Creación',
-  save: 'Edición',
-  restore: 'Restauración',
+  create: 'Created',
+  save: 'Edited',
+  restore: 'Restored',
   duplicate: 'Copia',
-  import: 'Importación',
-  repair: 'Reparación',
+  import: 'Imported',
+  repair: 'Repaired',
 };
 export function RevisionHistory({
   record,
@@ -41,7 +41,7 @@ export function RevisionHistory({
           );
       } catch (e) {
         if (!signal.aborted)
-          setError(e instanceof Error ? e.message : 'No se pudo leer el historial.');
+          setError(e instanceof Error ? e.message : 'Could not load revision history.');
       } finally {
         if (!signal.aborted) setLoading(false);
       }
@@ -58,24 +58,24 @@ export function RevisionHistory({
   }, [open, record.revision, read]);
   return (
     <details className="studio-catalog p-3" onToggle={(e) => setOpen(e.currentTarget.open)}>
-      <summary className="cursor-pointer">Historial de revisiones</summary>
+      <summary className="cursor-pointer">Revision history</summary>
       <ol className="divide-y">
         {page?.items.map((r, i) => (
           <li className="flex flex-wrap items-center justify-between gap-2 py-2" key={r.revision}>
             <span>
               {labels[r.operation]} ·{' '}
-              <time dateTime={r.createdAt}>{new Date(r.createdAt).toLocaleString('es')}</time>
+              <time dateTime={r.createdAt}>{new Date(r.createdAt).toLocaleString('en')}</time>
             </span>
             {r.revision === record.revision ? (
-              <strong>Actual</strong>
+              <strong>Current</strong>
             ) : (
               <button
                 className="studio-secondary"
                 disabled={disabled}
-                aria-label={'Restaurar revisión ' + (i + 1)}
+                aria-label={'Restore revision ' + (i + 1)}
                 onClick={() => onRestore(r.revision)}
               >
-                Restaurar
+                Restore
               </button>
             )}
           </li>
@@ -88,10 +88,10 @@ export function RevisionHistory({
             controller.current && void read(page.nextCursor, controller.current.signal)
           }
         >
-          Cargar revisiones anteriores
+          Load earlier revisions
         </button>
       )}
-      <p role="status">{loading ? 'Cargando historial…' : error}</p>
+      <p role="status">{loading ? 'Loading history…' : error}</p>
     </details>
   );
 }

@@ -35,7 +35,7 @@ export function ImportResources({
       } while (cursor);
       setAssets(items);
     })().catch(() => {
-      if (!request.signal.aborted) setError('No se pudieron cargar los archivos de audio.');
+      if (!request.signal.aborted) setError('Could not load audio files.');
     });
     return () => request.abort();
   }, [context]);
@@ -47,10 +47,10 @@ export function ImportResources({
     } else repair(slot.id, { action: 'replace', assetId: key });
   }
   return (
-    <section className="studio-catalog p-3 space-y-2" aria-label="Origen y recursos">
-      <h2>Origen y recursos</h2>
+    <section className="studio-catalog p-3 space-y-2" aria-label="Source and assets">
+      <h2>Source and assets</h2>
       <p>
-        {context.kind === 'motion-studio' ? 'Motion Studio' : 'Trabajo de Video Wizard'} ·{' '}
+        {context.kind === 'motion-studio' ? 'Motion Studio' : 'Video Wizard job'} ·{' '}
         {context.sourceId}
       </p>
       {context.diagnostics.map((d, i) => (
@@ -64,11 +64,11 @@ export function ImportResources({
               {(slot.kind === 'audio' || slot.kind === 'style') && (
                 <select
                   disabled={busy}
-                  aria-label={'Reemplazar · ' + slot.label}
+                  aria-label={'Replace · ' + slot.label}
                   value=""
                   onChange={(e) => choose(slot, e.target.value)}
                 >
-                  <option value="">Seleccionar {slot.kind === 'audio' ? 'audio' : 'estilo'}</option>
+                  <option value="">Select {slot.kind === 'audio' ? 'audio' : 'style'}</option>
                   {slot.kind === 'audio'
                     ? assets.map((a) => (
                         <option key={a.id} value={a.id}>
@@ -85,14 +85,14 @@ export function ImportResources({
               {slot.kind === 'video' && slot.assetId ? (
                 <>
                   <Link className="edit-button" href="/assets">
-                    Abrir Recursos
+                    Open assets
                   </Link>
                   <button
                     className="studio-secondary"
                     disabled={busy}
                     onClick={() => repair(slot.id, { action: 'recheck' })}
                   >
-                    Comprobar archivo repuesto
+                    Check replacement file
                   </button>
                 </>
               ) : (
@@ -101,13 +101,13 @@ export function ImportResources({
                   disabled={busy}
                   onClick={() => repair(slot.id, { action: 'omit' })}
                 >
-                  Omitir este recurso
+                  Omit this asset
                 </button>
               )}
             </>
           ) : (
             <small>
-              {slot.resolution === 'omitted' ? 'Omitido por decisión del usuario' : 'Reemplazado'}
+              {slot.resolution === 'omitted' ? 'Omitted by user' : 'Replaced'}
             </small>
           )}
         </div>

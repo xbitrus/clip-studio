@@ -23,32 +23,32 @@ export function ProjectEditions({
     setResult(undefined);
     try {
       const base = await save();
-      if (!base) throw Error('El proyecto no está guardado.');
+      if (!base) throw Error('The project has not been saved.');
       const url = '/api/studio/projects/' + encodeURIComponent(base.document.id) + '/' + kind;
       if (kind === 'duplicate') {
         const copy = await post<ProjectRecord>(url, { baseRevision: base.revision, engine });
         setResult({
-          message: 'Copia creada en ' + engineName[engine] + '.',
+          message: 'Copy created in ' + engineName[engine] + '.',
           href: '/designer/' + encodeURIComponent(copy.document.id),
-          label: 'Abrir copia',
+          label: 'Open copy',
         });
       } else {
         const entry = await post<LibraryEntry>(url, { baseRevision: base.revision, name });
         setResult({
-          message: 'Plantilla publicada · v' + entry.version,
+          message: 'Template published · v' + entry.version,
           href: '/templates?entry=' + encodeURIComponent(entry.id),
-          label: 'Editar plantilla',
+          label: 'Edit template',
         });
       }
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : 'No se pudo crear la edición.');
+      setError(cause instanceof Error ? cause.message : 'Could not create the edition.');
     } finally {
       setBusy(false);
     }
   }
   return (
     <details className="edit-section library-fields">
-      <summary>Copias y plantillas</summary>
+      <summary>Copies and templates</summary>
       <form
         onSubmit={(e) => {
           e.preventDefault();
@@ -56,14 +56,14 @@ export function ProjectEditions({
         }}
       >
         <label>
-          Motor de la copia
+          Copy engine
           <select value={engine} onChange={(e) => setEngine(e.target.value as EngineId)}>
             <option value="remotion">Remotion</option>
             <option value="hyperframes">HyperFrames</option>
           </select>
         </label>
         <button className="edit-button" disabled={busy}>
-          Crear copia
+          Create copy
         </button>
       </form>
       <form
@@ -73,11 +73,11 @@ export function ProjectEditions({
         }}
       >
         <label>
-          Nombre de la plantilla
+          Template name
           <input required value={name} onChange={(e) => setName(e.target.value)} />
         </label>
         <button className="edit-button" disabled={busy}>
-          Guardar como plantilla
+          Save as template
         </button>
       </form>
       {error && <p role="alert">{error}</p>}

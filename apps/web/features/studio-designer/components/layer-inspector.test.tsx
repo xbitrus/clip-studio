@@ -53,12 +53,12 @@ it('commits box, stacking, visibility and timing by layer ID; a negative interva
   );
   edit('X (px)', '140');
   edit('Y (px)', '250');
-  edit('Ancho (px)', '160');
-  edit('Alto (px)', '80');
-  edit('Orden Z', '4');
+  edit('Width (px)', '160');
+  edit('Height (px)', '80');
+  edit('Z order', '4');
   fireEvent.click(screen.getByLabelText('Visible'));
-  edit('Inicio (ms)', '150');
-  edit('Fin (ms)', '3000');
+  edit('Start (ms)', '150');
+  edit('End (ms)', '3000');
   expect(onCommand.mock.calls.map(([c]) => c.patch)).toStrictEqual([
     { box: { ...layer.box, x: 140 } },
     { box: { ...layer.box, y: 250 } },
@@ -74,7 +74,7 @@ it('commits box, stacking, visibility and timing by layer ID; a negative interva
       ([cmd]) => cmd.type === 'update-layer' && cmd.layerId === layer.id && cmd.sceneId === 'outro'
     )
   ).toBe(true);
-  edit('Fin (ms)', '50');
+  edit('End (ms)', '50');
   expect(onCommand).toHaveBeenCalledTimes(8);
   expect(screen.getByRole('alert')).toBeTruthy();
   expect(layer.endMs).toBe(2900);
@@ -95,7 +95,7 @@ it('restricts component fields to the pinned manifest and preserves unrecognized
   );
   expect(screen.queryByLabelText('legacy')).toBeNull();
   fireEvent.change(screen.getByLabelText('headline'), { target: { value: 'Nuevo' } });
-  fireEvent.click(screen.getByRole('button', { name: 'Aplicar propiedades' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Apply properties' }));
   expect(onCommand).not.toHaveBeenCalled();
   expect(screen.getByRole('alert')).toBeTruthy();
 });
@@ -103,15 +103,15 @@ it('restricts component fields to the pinned manifest and preserves unrecognized
 it('changing focal point and fit only patches framing; source trim enforces measured duration', () => {
   const onCommand = vi.fn();
   render(<MediaInspector sceneId="intro" layer={video} asset={asset} onCommand={onCommand} />);
-  edit('Foco horizontal (%)', '80');
-  fireEvent.change(screen.getByLabelText('Encuadre'), { target: { value: 'contain' } });
+  edit('Horizontal focus (%)', '80');
+  fireEvent.change(screen.getByLabelText('Framing'), { target: { value: 'contain' } });
   expect(onCommand.mock.calls.map(([c]) => c.patch)).toEqual([
     { focalPoint: { x: 0.8, y: 0.5 } },
     { fit: 'contain' },
   ]);
-  edit('Entrada de fuente (ms)', '5001');
+  edit('Source in (ms)', '5001');
   expect(onCommand).toHaveBeenCalledTimes(2);
-  edit('Entrada de fuente (ms)', '4999');
+  edit('Source in (ms)', '4999');
   expect(onCommand.mock.lastCall?.[0].patch).toEqual({ sourceInMs: 4999 });
 });
 
@@ -137,17 +137,17 @@ it('validates all declared property types together before emitting one reversibl
   );
   fireEvent.change(screen.getByLabelText('headline'), { target: { value: 'Próximo' } });
   fireEvent.change(screen.getByLabelText('count'), { target: { value: 'false' } });
-  fireEvent.click(screen.getByRole('button', { name: 'Aplicar propiedades' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Apply properties' }));
   expect(onCommand).not.toHaveBeenCalled();
   fireEvent.change(screen.getByLabelText('count'), { target: { value: '1e999' } });
-  fireEvent.click(screen.getByRole('button', { name: 'Aplicar propiedades' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Apply properties' }));
   expect(onCommand).not.toHaveBeenCalled();
   fireEvent.change(screen.getByLabelText('count'), { target: { value: '2' } });
-  fireEvent.click(screen.getByLabelText('Incluir tags'));
+  fireEvent.click(screen.getByLabelText('Include tags'));
   fireEvent.change(screen.getByLabelText('tags', { exact: true }), {
     target: { value: '["uno"]' },
   });
-  fireEvent.click(screen.getByRole('button', { name: 'Aplicar propiedades' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Apply properties' }));
   expect(onCommand).toHaveBeenCalledExactlyOnceWith({
     type: 'update-layer',
     sceneId: 'intro',
@@ -161,7 +161,7 @@ it('trims the source out point and explicitly repairs an older interval that can
   const { rerender } = render(
     <MediaInspector sceneId="intro" layer={video} asset={asset} onCommand={onCommand} />
   );
-  edit('Salida de fuente (ms)', '10000');
+  edit('Source out (ms)', '10000');
   expect(onCommand.mock.lastCall?.[0].patch).toEqual({ endMs: 6000, endAnchor: 'fixed' });
   rerender(
     <MediaInspector
@@ -171,7 +171,7 @@ it('trims the source out point and explicitly repairs an older interval that can
       onCommand={onCommand}
     />
   );
-  fireEvent.click(screen.getByRole('button', { name: 'Encajar tramo en la fuente' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Fit range to source' }));
   expect(onCommand.mock.lastCall?.[0].patch).toEqual({
     sourceInMs: 0,
     endMs: 13000,
@@ -196,7 +196,7 @@ it.each(['remotion', 'hyperframes'] as const)(
       />
     );
     fireEvent.change(screen.getByLabelText('title'), { target: { value: 'Título editado' } });
-    fireEvent.click(screen.getByRole('button', { name: 'Aplicar propiedades' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Apply properties' }));
     expect(onCommand).toHaveBeenCalledWith({
       type: 'update-layer',
       sceneId: 'intro',

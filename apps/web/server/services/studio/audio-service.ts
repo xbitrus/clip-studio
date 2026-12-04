@@ -30,13 +30,13 @@ export class AudioService {
     const result = replacement.safeParse(input);
     if (!result.success)
       throw new ValidationError(
-        'Comprueba la revisión, las capas y el texto y los tiempos de cada subtítulo y palabra.'
+        'Check the revision, layers, and text and timing of each caption and word.'
       );
     const { baseRevision, sceneId, audioLayerId, assetId, captions } = result.data;
     const current = await this.projects.get(ownerId, projectId);
     if (current.revision !== baseRevision) throw new ConflictError(current);
     if (current.importContext?.narration?.playback === 'master')
-      throw new ValidationError('Activa las tomas de escena antes de reemplazar la narración.');
+      throw new ValidationError('Enable scene takes before replacing the narration.');
     const asset = await this.assets.get(ownerId, assetId);
     if (
       !asset.hasAudio ||
@@ -44,18 +44,18 @@ export class AudioService {
       !asset.durationMs ||
       asset.durationMs <= 0
     )
-      throw new ValidationError('Selecciona un recurso con pista de audio y duración medida.');
+      throw new ValidationError('Select an asset with an audio track and measured duration.');
     const scene = current.document.scenes.find((s) => s.id === sceneId);
     const audio = scene?.layers.find((l) => l.id === audioLayerId);
     if (!scene || audio?.type !== 'audio')
-      throw new ValidationError('Selecciona una capa de audio de esta escena.');
+      throw new ValidationError('Select an audio layer from this scene.');
     const durationMs = asset.durationMs;
     if (!Number.isSafeInteger(audio.startMs + durationMs))
-      throw new ValidationError('El final de la toma excede el intervalo permitido.');
+      throw new ValidationError('The take ends outside the allowed range.');
     if (captions?.some((cue) => cue.endMs > durationMs))
-      throw new ValidationError('Los subtítulos deben caber en la duración medida de la toma.');
+      throw new ValidationError('Captions must fit within the measured take duration.');
     if (captions && new Set(captions.map((c) => c.id)).size !== captions.length)
-      throw new ValidationError('Cada subtítulo necesita un identificador único.');
+      throw new ValidationError('Each caption needs a unique identifier.');
     let document = applyCommand(current.document, {
       type: 'replace-take',
       sceneId,
@@ -71,7 +71,7 @@ export class AudioService {
       );
       if (captions.length && !linked.length)
         throw new ValidationError(
-          'Vincula una capa de subtítulos a esta toma antes de reemplazarla.'
+          'Link a caption layer to this take before replacing it.'
         );
       for (const layer of linked) {
         const offset = audio.startMs - layer.startMs;
@@ -82,7 +82,7 @@ export class AudioService {
         }));
         if (cues.some((c) => c.startMs < 0))
           throw new ValidationError(
-            'Hay subtítulos anteriores al inicio de su capa. Adelanta la capa vinculada antes de reemplazar la toma.'
+            'Some captions start before their layer. Move the linked layer earlier before replacing the take.'
           );
         document = applyCommand(document, {
           type: 'set-captions',

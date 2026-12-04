@@ -244,7 +244,7 @@ describe('AssetService', () => {
           filename: 'presentación.webm',
           mediaType: 'video/webm',
         })
-      ).rejects.toThrow(/tipo indicado/i);
+      ).rejects.toThrow(/specified type/i);
       expect(await readdir(join(process.env.STUDIO_DATA_DIR!, 'assets'))).toEqual(['.incoming']);
       expect(await readdir(join(process.env.STUDIO_DATA_DIR!, 'assets/.incoming'))).toEqual([]);
     }

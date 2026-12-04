@@ -44,15 +44,15 @@ function invalid(message: string): never {
   throw new ValidationError(message);
 }
 function deny(): never {
-  throw new CapabilityError('La credencial no autoriza esta operación.');
+  throw new CapabilityError('The credential does not authorize this operation.');
 }
 function collision(): never {
-  throw new RequestCollision('Ya existe otra entrega para esta solicitud.');
+  throw new RequestCollision('Another delivery already exists for this request.');
 }
 function parse<T>(schema: z.ZodType<T>, value: unknown): T {
   const result = schema.safeParse(value);
   if (!result.success)
-    invalid('Datos de solicitud no válidos. ' + result.error.issues[0]?.path.join('.'));
+    invalid('Invalid request data. ' + result.error.issues[0]?.path.join('.'));
   return result.data;
 }
 function fingerprint(value: unknown) {
@@ -120,9 +120,9 @@ function requireVoiceTarget(
   const scene = base.document.scenes.find((s) => s.id === selection.sceneId);
   const layer = scene?.layers.find((l) => l.id === selection.layerId);
   if (!scene || layer?.type !== 'audio' || base.importContext?.narration?.playback === 'master')
-    invalid('Activa las tomas y selecciona una capa de audio de escena.');
+    invalid('Enable takes and select a scene audio layer.');
   if (!scene.layers.some((l) => l.type === 'captions' && l.sourceAudioLayerId === layer.id))
-    invalid('Vincula una capa de subtítulos a esta toma antes de solicitar la voz.');
+    invalid('Link a caption layer to this take before requesting voice.');
 }
 async function change(tx: Tx, row: Row, patch: Partial<typeof requests.$inferInsert>) {
   const [saved] = await tx.update(requests).set(patch).where(eq(requests.id, row.id)).returning();
@@ -232,7 +232,7 @@ export class RequestService {
             gt(bindings.expires, new Date())
           )
         );
-      if (!binding) throw new ProjectNotFoundError('Vínculo no disponible.');
+      if (!binding) throw new ProjectNotFoundError('Link unavailable.');
       const s = input.selection,
         scene = base.document.scenes.find((a) => a.id === s.sceneId),
         layer = (scene?.layers ?? base.document.globalAudio).find((l) => l.id === s.layerId);
@@ -245,17 +245,17 @@ export class RequestService {
         (s.captionId &&
           !(layer?.type === 'captions' && layer.cues.some((c) => c.id === s.captionId)))
       )
-        invalid('La selección no coincide con la revisión.');
+        invalid('The selection does not match the revision.');
       if (input.kind === 'voice') requireVoiceTarget(base, s);
       if (input.kind === 'shorts') {
-        if (!input.sourceAssetId) invalid('Selecciona el video de origen.');
+        if (!input.sourceAssetId) invalid('Select the source video.');
         const duration = measuredVideo(
           await new AssetService(tx, this.dir).get(owner, input.sourceAssetId)
         );
         if (input.sourceCaptions?.some((c) => c.endMs > duration))
-          invalid('Los subtítulos exceden la duración de la fuente.');
+          invalid('Captions exceed the source duration.');
       } else if (input.sourceAssetId || input.sourceCaptions)
-        invalid('El recurso de origen corresponde a Shorts.');
+        invalid('The source asset belongs to Shorts.');
       const [r] = await tx
         .insert(requests)
         .values({
@@ -277,7 +277,7 @@ export class RequestService {
       .update(requests)
       .set({
         status: 'delivery-unknown',
-        note: 'El despacho quedó sin confirmar. Revisa la conversación.',
+        note: 'Dispatch could not be confirmed. Check the conversation.',
       })
       .where(
         and(
@@ -477,7 +477,7 @@ export class RequestService {
           if (!cue) deny();
           cue.text = action.text;
           delete cue.words;
-        } else invalid('Selecciona un titular o subtítulo.');
+        } else invalid('Select a headline or caption.');
       } else if (scene) {
         scene.editorial = { ...scene.editorial, headline: action.text };
       } else doc.title = action.text;
@@ -559,14 +559,14 @@ export class RequestService {
         active(r);
         if (r.generationStarted || r.assetId)
           throw new RequestCollision(
-            'La generación ya se inició. Comprueba el archivo antes de continuar.'
+            'Generation has already started. Check the file before continuing.'
           );
         const base = await readBaseRevision(tx, r.ownerId, project, r.payload.baseRevision);
         requireVoiceTarget(base, r.payload.selection);
         return change(tx, r, {
           generationStarted: new Date(),
           status: 'running',
-          note: 'Generación iniciada. Pendiente del archivo medido.',
+          note: 'Generation started. Waiting for the measured file.',
         });
       },
       id
@@ -575,7 +575,7 @@ export class RequestService {
   async upload(secret: string, input: Parameters<AssetService['ingest']>[1]) {
     const owner = await this.authorized(secret, undefined, ['voice'], async (_tx, r) => {
       if (!r.assetId) active(r);
-      if (!input.mediaType.startsWith('audio/')) invalid('Envía un archivo de audio.');
+      if (!input.mediaType.startsWith('audio/')) invalid('Send an audio file.');
       return r.ownerId;
     });
     // Stream and probe first. Register the measured asset and its origin in one short transaction.
@@ -589,7 +589,7 @@ export class RequestService {
             if (reserved.hash !== measured.hash) collision();
           } else active(r);
           if (!measured.hasAudio || !measured.durationMs)
-            invalid('No se pudo medir una toma de voz.');
+            invalid('Could not measure the voice take.');
           const asset = await register(tx);
           if (!r.assetId) await change(tx, r, { assetId: asset.id });
           return asset;
@@ -688,14 +688,14 @@ export class RequestService {
     if (value.resultRevision && value.resultRevision !== r.resultRevision) deny();
     if (terminal(r)) return receipt(r);
     if (value.status === 'completed' && !(r.resultRevision || r.ranges || r.proposalId))
-      invalid('Entrega primero el resultado autorizado.');
+      invalid('Deliver the authorized result first.');
     if (
       value.status === 'completed' &&
       r.proposalId &&
       (await new ProposalService(tx, this.dir).get(r.ownerId, r.projectId, r.proposalId)).status ===
         'invalid'
     )
-      invalid('La propuesta aún requiere correcciones.');
+      invalid('The proposal still needs corrections.');
     return change(tx, r, { status: value.status, note: value.note ?? null });
   }
   report(secret: string, project: string, id: string, raw: unknown) {

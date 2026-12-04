@@ -1,0 +1,435 @@
+/* A focused, dark workspace for finding and finishing clips. */
+.shorts-workspace {
+  --clip-bg: #101119;
+  --clip-surface: #181a25;
+  --clip-raised: #222534;
+  --clip-input: #11131d;
+  --clip-border: #35394a;
+  --clip-text: #f3f3f8;
+  --clip-muted: #adb1c2;
+  --clip-accent: #9498ff;
+  --clip-accent-foreground: #10111b;
+  background: var(--clip-bg);
+  color: var(--clip-text);
+  color-scheme: dark;
+  padding: 30px clamp(22px, 4vw, 60px) 80px;
+  font-variant-numeric: tabular-nums;
+}
+.shorts-workspace ::selection {
+  background: #a7aaff;
+  color: #14151f;
+}
+.shorts-workspace :is(input, textarea) {
+  caret-color: #aaaaff;
+}
+.shorts-workspace :is(button, a, input, select, textarea):focus-visible {
+  outline: 2px solid #b6b8ff;
+  outline-offset: 3px;
+}
+.shorts-workspace .clipper-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  max-width: 1500px;
+  margin: 0 auto 28px;
+  padding: 0 0 22px;
+  border-bottom: 1px solid #2c2f3e;
+}
+.shorts-workspace .clipper-header h1 {
+  margin: 0;
+  font-size: 24px;
+  line-height: 1.2;
+  font-weight: 650;
+  letter-spacing: -0.025em;
+}
+.clipper-header p {
+  margin: 6px 0 0;
+  color: var(--clip-muted);
+  font-size: 13px;
+}
+.shorts-workspace
+  :is(input:not([type='checkbox'], [type='file'], [type='range']), select, textarea) {
+  color: var(--clip-text);
+  background: var(--clip-input);
+  border: 1px solid var(--clip-border);
+  border-radius: 8px;
+}
+.shorts-workspace :is(input, textarea)::placeholder {
+  color: #9298ad;
+}
+.shorts-workspace :is(.edit-button, .studio-primary) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 9px 14px;
+  border-radius: 8px;
+  border: 1px solid #3a3e50;
+  background: #242735;
+  color: #f3f3f8;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  line-height: 1.2;
+}
+.shorts-workspace :is(.edit-button, .studio-primary):hover:not(:disabled) {
+  background: #303446;
+  border-color: #555b72;
+}
+.shorts-workspace .studio-primary {
+  color: #151526;
+  background: #a9abff;
+  border-color: #a9abff;
+}
+.shorts-workspace .studio-primary:hover:not(:disabled) {
+  color: #10111b;
+  background: #c2c3ff;
+  border-color: #c2c3ff;
+}
+.shorts-workspace :is(.shorts-error, [role='alert']) {
+  color: #ffb5b6;
+}
+.shorts-workspace .shorts-status:empty {
+  display: none;
+}
+.shorts-workspace .shorts-status:not(:empty) {
+  color: #c4c7ff;
+  padding: 10px 14px;
+  background: #242540;
+  border-radius: 8px;
+}
+.clipper-welcome {
+  max-width: 840px;
+  margin: clamp(40px, 8vh, 100px) auto 0;
+  text-align: center;
+}
+.clipper-welcome-icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 22px;
+  border-radius: 16px;
+  background: #292b48;
+  color: #c5c7ff;
+}
+.shorts-workspace .clipper-welcome h2 {
+  margin: 0;
+  color: #fafaff;
+  font-size: clamp(27px, 3vw, 38px);
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+.clipper-intro {
+  max-width: 450px;
+  margin: 12px auto 30px;
+  color: var(--clip-muted);
+  font-size: 14px;
+  line-height: 1.65;
+}
+.shorts-workspace .clipper-import {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  text-align: left;
+  background: var(--clip-surface);
+  border: 1px solid var(--clip-border);
+  border-radius: 16px;
+  overflow: hidden;
+}
+.clipper-import > :is(section, form) {
+  min-width: 0;
+  padding: clamp(24px, 3vw, 34px);
+}
+.clipper-import > form {
+  border-left: 1px solid var(--clip-border);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+}
+.clipper-import-symbol {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  background: #292b3b;
+  color: #c1c4ff;
+  margin-bottom: 22px;
+}
+.shorts-workspace .clipper-import h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+.shorts-workspace .clipper-import p {
+  margin: 7px 0 22px;
+  color: var(--clip-muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.shorts-workspace .clipper-import label.edit-upload {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 0;
+  min-height: 40px;
+}
+.clipper-import-file small,
+.clipper-import-link small {
+  display: block;
+  color: #a5aabc;
+  font-size: 11px;
+  margin-top: 12px;
+}
+.shorts-workspace .clipper-import-link label {
+  margin: 0 0 10px;
+}
+.shorts-workspace .clipper-import-link input {
+  min-height: 40px;
+  font-size: 13px;
+}
+.clipper-import-link button {
+  align-self: start;
+}
+.clipper-welcome-footer {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px 26px;
+  margin-top: 22px;
+}
+.clipper-welcome-footer a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #c5c7ff;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.clipper-welcome-footer a:hover {
+  color: #ececff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.shorts-workspace .shorts-layout {
+  max-width: 1500px;
+  margin: 0 auto;
+  grid-template-columns: minmax(0, 1.3fr) minmax(340px, 0.8fr);
+  gap: clamp(20px, 3vw, 44px);
+}
+.clipper-source-heading {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 12px;
+}
+.clipper-source-icon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  flex: none;
+  color: #c5c7ff;
+  background: #292b43;
+  border-radius: 9px;
+}
+.clipper-source-title {
+  min-width: 0;
+  flex: 1;
+}
+.clipper-source-title > span {
+  color: var(--clip-muted);
+  font-size: 11px;
+}
+.shorts-workspace .clipper-source-title h2 {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin: 2px 0 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+.clipper-source-meta {
+  color: var(--clip-muted);
+  font-size: 12px;
+}
+.clipper-player {
+  overflow: hidden;
+  background: #08090d;
+  border-radius: 12px;
+  border: 1px solid #303340;
+}
+.shorts-workspace .shorts-source video {
+  width: 100%;
+  max-height: 580px;
+  margin: 0;
+  border-radius: 0;
+  background: #08090d;
+}
+.shorts-workspace .shorts-duration {
+  margin: 10px 2px 26px;
+  color: var(--clip-muted);
+  font-size: 12px;
+}
+.shorts-workspace .shorts-transcript,
+.shorts-workspace .shorts-settings,
+.shorts-workspace .shorts-source > form,
+.shorts-workspace .shorts-results,
+.shorts-workspace .clipper-range-editor,
+.shorts-workspace .clipper-panel {
+  background: var(--clip-surface);
+  border: 1px solid var(--clip-border);
+  border-radius: 12px;
+  padding: 20px;
+}
+.shorts-workspace .shorts-transcript {
+  margin: 0 0 16px;
+}
+.shorts-workspace .shorts-transcript h2,
+.shorts-workspace .shorts-results h2 {
+  font-size: 16px;
+  margin: 0 0 12px;
+}
+.shorts-workspace .shorts-transcript p,
+.shorts-workspace .shorts-settings p,
+.shorts-workspace .shorts-source > form p {
+  color: var(--clip-muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+.shorts-workspace .shorts-transcript ol {
+  list-style: none;
+  padding: 0;
+}
+.shorts-workspace .shorts-transcript li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 10px;
+  border-color: var(--clip-border);
+}
+.shorts-workspace .shorts-transcript li label {
+  min-width: 0;
+}
+.shorts-workspace .shorts-transcript li textarea {
+  min-height: 54px;
+}
+.shorts-workspace .shorts-transcript li .edit-button {
+  grid-column: 2;
+}
+.shorts-workspace .shorts-settings {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0 0 16px;
+}
+.shorts-workspace .shorts-settings legend {
+  padding: 0 8px;
+  font-size: 14px;
+  color: var(--clip-text);
+}
+.shorts-workspace .shorts-settings p {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+.shorts-workspace .shorts-source > form {
+  display: grid;
+  gap: 10px;
+}
+.shorts-workspace .shorts-source > form h3 {
+  margin: 0;
+  font-size: 15px;
+}
+.shorts-workspace .shorts-source > form p {
+  margin: 0 0 4px;
+}
+.shorts-workspace .shorts-results {
+  max-width: 1500px;
+  margin: 24px auto 0;
+}
+.shorts-workspace .project-row {
+  border-color: var(--clip-border);
+}
+.shorts-workspace .project-row:hover {
+  background: var(--clip-raised);
+}
+@media (max-width: 960px) {
+  .shorts-workspace .shorts-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 600px) {
+  .shorts-workspace {
+    padding: 22px 16px 64px;
+  }
+  .shorts-workspace .clipper-header h1 {
+    font-size: 21px;
+  }
+  .clipper-welcome {
+    margin-top: 40px;
+  }
+  .shorts-workspace .clipper-import {
+    grid-template-columns: 1fr;
+  }
+  .clipper-import > form {
+    border-left: 0;
+    border-top: 1px solid var(--clip-border);
+  }
+  .shorts-workspace .shorts-settings {
+    grid-template-columns: 1fr;
+  }
+}
+.shorts-workspace .clipper-settings {
+  max-width: 1500px;
+  margin: 0 auto 24px;
+}
+.shorts-workspace .clipper-settings summary {
+  display: inline-flex;
+  min-height: 34px;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 11px;
+  border: 1px solid var(--clip-border);
+  border-radius: 8px;
+  color: #dedfff;
+  background: #202230;
+  list-style: none;
+}
+.shorts-workspace .clipper-settings summary::-webkit-details-marker {
+  display: none;
+}
+.shorts-workspace .clipper-settings summary::before {
+  content: '';
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg) translateY(-2px);
+}
+.shorts-workspace .clipper-settings[open] summary::before {
+  transform: rotate(225deg) translate(-1px, -1px);
+}
+.shorts-workspace .clipper-settings[open] {
+  margin-left: max(0px, calc((100% - 1500px) / 2));
+}
+@media (max-width: 1050px) {
+  main:has(.shorts-workspace) {
+    margin-inline-start: 0;
+  }
+}
+.shorts-workspace > .clipper-schedule {
+  max-width: 1500px;
+  margin: 24px auto 0;
+}
+.shorts-workspace > .clipper-schedule > form {
+  max-width: 680px;
+}

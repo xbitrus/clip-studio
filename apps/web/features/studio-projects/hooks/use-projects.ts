@@ -43,7 +43,7 @@ export function useProjects(initial: ProjectPage, ownerId: string) {
       });
     } catch (cause) {
       if (!request.signal.aborted)
-        setError(cause instanceof Error ? cause.message : 'No se pudieron cargar los proyectos.');
+        setError(cause instanceof Error ? cause.message : 'Could not load projects.');
     } finally {
       if (pageRequest.current === request) {
         pageRequest.current = null;
@@ -81,7 +81,7 @@ export function useProjects(initial: ProjectPage, ownerId: string) {
       else location.assign(href);
     } catch (cause) {
       if (!request.signal.aborted)
-        setError(cause instanceof Error ? cause.message : 'No se pudo crear el proyecto.');
+        setError(cause instanceof Error ? cause.message : 'Could not create the project.');
     } finally {
       createRequest.current = null;
       if (!request.signal.aborted) setCreating(false);

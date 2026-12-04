@@ -44,16 +44,16 @@ export function SceneExtension({
         error:
           cause instanceof RangeError
             ? cause.message
-            : 'La duración excede el intervalo permitido del proyecto.',
+            : 'The duration exceeds the allowed project range.',
       };
     }
   }, [document, scene, asset, durationMs]);
   const next = document.scenes[document.scenes.findIndex((s) => s.id === scene.id) + 1];
   return (
     <details className="edit-section">
-      <summary>Duración de la escena</summary>
+      <summary>Scene duration</summary>
       <NumberField
-        label="Duración propuesta (ms)"
+        label="Proposed duration (ms)"
         value={durationMs}
         min={1}
         onCommit={(ms) => {
@@ -64,12 +64,12 @@ export function SceneExtension({
       {edit?.preview && (
         <div>
           <p className="edit-note" role="status">
-            Escena de {scene.durationMs} a {durationMs} ms. Proyecto de {document.durationMs} a{' '}
+            Scene from {scene.durationMs} to {durationMs} ms. Project from {document.durationMs} to{' '}
             {edit.preview.durationMs} ms.
             {next &&
-              ' La escena siguiente comenzará en ' + sceneStartMs(edit.preview, next.id) + ' ms.'}
+              ' The next scene will start at ' + sceneStartMs(edit.preview, next.id) + ' ms.'}
             {durationMs > scene.durationMs &&
-              ' Capas con fin anclado que se amplían: ' +
+              ' End-anchored layers being extended: ' +
                 scene.layers.filter((l) => l.endAnchor === 'scene-end' && l.endMs < durationMs)
                   .length +
                 '.'}
@@ -82,7 +82,7 @@ export function SceneExtension({
               setProposal(null);
             }}
           >
-            {durationMs < scene.durationMs ? 'Aplicar duración' : 'Aplicar ampliación'}
+            {durationMs < scene.durationMs ? 'Apply duration' : 'Apply extension'}
           </button>
         </div>
       )}

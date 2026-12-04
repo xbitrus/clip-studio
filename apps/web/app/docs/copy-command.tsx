@@ -21,17 +21,17 @@ export function CopyCommand({ command, label }: { command: string; label: string
       <button
         type="button"
         className="inline-flex min-h-8 shrink-0 items-center gap-1.5 rounded-md px-2 text-xs font-medium hover:bg-accent"
-        aria-label={(status === 'copied' ? 'Copiado ' : 'Copiar ') + label}
+        aria-label={(status === 'copied' ? 'Copied ' : 'Copy ') + label}
         onClick={copy}
       >
         <Icon size={14} aria-hidden="true" />
-        {status === 'copied' ? 'Copiado' : 'Copiar'}
+        {status === 'copied' ? 'Copied' : 'Copy'}
       </button>
       <span role="status" className={status === 'failed' ? 'text-xs' : 'sr-only'}>
         {status === 'copied'
-          ? 'Comando copiado.'
+          ? 'Command copied.'
           : status === 'failed'
-            ? 'Selecciona el comando para copiarlo.'
+            ? 'Select the command to copy it.'
             : ''}
       </span>
     </>

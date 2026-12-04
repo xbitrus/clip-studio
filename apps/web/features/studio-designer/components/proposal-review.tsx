@@ -68,30 +68,30 @@ export function ProposalReview({
         await onApply(detail.id, detail.baseRevision);
       } else {
         await projectRequest(path + '/' + detail.id + '/library', { method: 'POST' });
-        setNotice('Versión guardada en biblioteca.');
+        setNotice('Version saved to the library.');
         onListed();
       }
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'No se pudo completar la operación.');
+      setError(e instanceof Error ? e.message : 'Could not complete the operation.');
     } finally {
       setBusy(false);
     }
   }
   return (
     <details className="edit-panel" onToggle={(e) => setOpen(e.currentTarget.open)}>
-      <summary>Revisar propuestas</summary>
+      <summary>Review proposals</summary>
       {open && (
         <>
-          <label htmlFor={selectId}>Propuesta</label>
+          <label htmlFor={selectId}>Proposal</label>
           <select id={selectId} value={selected} onChange={(e) => setSelected(e.target.value)}>
-            <option value="">Selecciona una propuesta</option>
+            <option value="">Select a proposal</option>
             {list.map((r, i) => (
               <option key={r.id} value={r.id}>
                 {list.length - i} ·{' '}
                 {
                   {
-                    invalid: 'Requiere corrección',
-                    ready: 'Lista para revisar',
+                    invalid: 'Needs correction',
+                    ready: 'Ready for review',
                     applied: 'Aplicada',
                   }[r.status]
                 }
@@ -102,7 +102,7 @@ export function ProposalReview({
             <>
               <p>
                 {detail.input.kind === 'component'
-                  ? (detail.input.name ?? 'Componente generado')
+                  ? (detail.input.name ?? 'Generated component')
                   : 'Storyboard'}{' '}
                 · {detail.input.commands.length} cambios
               </p>
@@ -113,7 +113,7 @@ export function ProposalReview({
               ))}
               {!!detail.samples?.length && (
                 <details>
-                  <summary>Fotogramas revisados</summary>
+                  <summary>Reviewed frames</summary>
                   <ul>
                     {detail.samples.map((s) => (
                       <li key={s.frame}>
@@ -122,7 +122,7 @@ export function ProposalReview({
                           target="_blank"
                           rel="noreferrer"
                         >
-                          Fotograma {s.frame}
+                          Frame {s.frame}
                         </a>
                       </li>
                     ))}
@@ -130,12 +130,12 @@ export function ProposalReview({
                 </details>
               )}
               <details>
-                <summary>Archivos y cambios</summary>
+                <summary>Files and changes</summary>
                 <pre>{JSON.stringify(detail.input, null, 2)}</pre>
               </details>
               {detail.status !== 'invalid' && (
                 <button type="button" className="edit-button" onClick={() => setPreview((v) => !v)}>
-                  {preview ? 'Cerrar vista previa' : 'Previsualizar propuesta'}
+                  {preview ? 'Close preview' : 'Preview proposal'}
                 </button>
               )}
               {preview && (
@@ -154,7 +154,7 @@ export function ProposalReview({
                     disabled={!transport}
                     onClick={() => transport?.play()}
                   >
-                    Reproducir propuesta
+                    Play proposal
                   </button>
                   <button
                     type="button"
@@ -162,7 +162,7 @@ export function ProposalReview({
                     disabled={!transport}
                     onClick={() => transport?.pause()}
                   >
-                    Pausar propuesta
+                    Pause proposal
                   </button>
                 </>
               )}
@@ -173,7 +173,7 @@ export function ProposalReview({
                   disabled={disabled || busy || record.revision !== detail.baseRevision}
                   onClick={() => void decide('apply')}
                 >
-                  Aplicar propuesta
+                  Apply proposal
                 </button>
               )}
               {detail.status === 'applied' && detail.input.kind === 'component' && (
@@ -183,7 +183,7 @@ export function ProposalReview({
                   disabled={busy}
                   onClick={() => void decide('library')}
                 >
-                  Guardar en biblioteca
+                  Save to library
                 </button>
               )}
             </>

@@ -65,7 +65,7 @@ export function guardProjectHistory(
     if (event.cancelable && event.canIntercept) {
       event.intercept({
         precommitHandler: async () => {
-          if (!(await mayLeave())) throw new DOMException('Salida cancelada', 'AbortError');
+          if (!(await mayLeave())) throw new DOMException('Navigation cancelled', 'AbortError');
         },
       });
       return;

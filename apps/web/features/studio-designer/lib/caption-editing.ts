@@ -9,7 +9,7 @@ export type CaptionEdit =
 
 export function checkCue(cue: CaptionCue) {
   if (!CaptionInputSchema.safeParse(cue).success)
-    throw new RangeError('Comprueba el texto, el intervalo y los tiempos de las palabras.');
+    throw new RangeError('Check the text, range, and word timing.');
 }
 
 export function withLiteralWebVttText(cue: CaptionCue): CaptionCue {
@@ -91,12 +91,12 @@ export function editCaptions(cues: CaptionCue[], edit: CaptionEdit): CaptionCue[
   if (edit.type === 'add') {
     checkCue(edit.cue);
     if (next.some((cue) => cue.id === edit.cue.id))
-      throw new RangeError('El identificador de subtítulo ya existe.');
+      throw new RangeError('This caption ID already exists.');
     return [...next, withLiteralWebVttText(edit.cue)].sort((a, b) => a.startMs - b.startMs);
   }
   const i = next.findIndex((cue) => cue.id === edit.id),
     cue = next[i];
-  if (!cue) throw new RangeError('El subtítulo ya no existe.');
+  if (!cue) throw new RangeError('This caption no longer exists.');
   switch (edit.type) {
     case 'delete':
       next.splice(i, 1);
@@ -113,9 +113,9 @@ export function editCaptions(cues: CaptionCue[], edit: CaptionEdit): CaptionCue[
     }
     case 'split': {
       if (!Number.isInteger(edit.atMs) || edit.atMs <= cue.startMs || edit.atMs >= cue.endMs)
-        throw new RangeError('Sitúa el cabezal dentro del subtítulo.');
+        throw new RangeError('Place the playhead inside the caption.');
       if (next.some((c) => c.id === edit.newId))
-        throw new RangeError('El identificador de subtítulo ya existe.');
+        throw new RangeError('This caption ID already exists.');
       const words = splitWordSpans(cue, edit.textIndex);
       const left = {
         ...cue,
@@ -131,7 +131,7 @@ export function editCaptions(cues: CaptionCue[], edit: CaptionEdit): CaptionCue[
         words: sliceWords(cue, edit.atMs, cue.endMs, words.right),
       };
       if (!left.text.trim() || !right.text.trim())
-        throw new RangeError('Coloca el cursor entre los dos fragmentos de texto.');
+        throw new RangeError('Place the cursor between the two pieces of text.');
       checkCue(left);
       checkCue(right);
       next.splice(i, 1, left, right);
@@ -139,7 +139,7 @@ export function editCaptions(cues: CaptionCue[], edit: CaptionEdit): CaptionCue[
     }
     case 'merge': {
       const after = next[i + 1];
-      if (!after) throw new RangeError('Selecciona un subtítulo con otro a continuación.');
+      if (!after) throw new RangeError('Select a caption that has another after it.');
       const shift = after.startMs - cue.startMs;
       const words = [
         ...(cue.words ?? []),

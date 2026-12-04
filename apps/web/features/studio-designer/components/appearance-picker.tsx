@@ -53,7 +53,7 @@ function RefSelect({
         <option value="">{empty}</option>
         {refValue && !entries.some((e) => keyOf(e) === value) && (
           <option value={value}>
-            {refValue.id} · v{refValue.version} (fijado)
+            {refValue.id} · v{refValue.version} (pinned)
           </option>
         )}
         {entries.map((e) => (
@@ -107,7 +107,7 @@ export function AppearancePicker({
           !metadata.width ||
           !metadata.height
         )
-          throw new Error('Imagen de logo inválida.');
+          throw new Error('Invalid logo image.');
         if (!controller.signal.aborted) {
           setImage(metadata);
           setImageError(undefined);
@@ -181,12 +181,12 @@ export function AppearancePicker({
   }
   return (
     <section className="edit-panel library-fields">
-      <h2>Apariencia</h2>
+      <h2>Appearance</h2>
       <RefSelect
-        label="Estilo del proyecto"
+        label="Project style"
         refValue={d.styleRef}
         entries={styles.entries}
-        empty="Sin estilo"
+        empty="No style"
         onChange={(row) =>
           onCommand(
             row?.kind === 'style' ? appearanceCommand(row) : { type: 'set-style', ref: null }
@@ -194,10 +194,10 @@ export function AppearancePicker({
         }
       />
       <RefSelect
-        label="Marca del proyecto"
+        label="Project brand"
         refValue={d.brandSnapshot?.ref}
         entries={brands.entries}
-        empty="Sin marca"
+        empty="No brand"
         onChange={(row) =>
           onCommand(
             row?.kind === 'brand' ? appearanceCommand(row) : { type: 'set-brand', snapshot: null }
@@ -207,7 +207,7 @@ export function AppearancePicker({
       {logo && scene && (
         <>
           <label>
-            Variante del logo
+            Logo variant
             <select value={logo.assetId} onChange={(e) => setVariant(e.target.value)}>
               {logos.map((l) => (
                 <option key={l.name} value={l.assetId}>
@@ -222,21 +222,21 @@ export function AppearancePicker({
             disabled={image?.id !== logoId}
             onClick={insertLogo}
           >
-            Insertar logo
+            Insert logo
           </button>
           {imageError === logoId && (
-            <small role="alert">La variante de logo no está disponible.</small>
+            <small role="alert">The logo variant is unavailable.</small>
           )}
         </>
       )}
       {scene && (
         <details>
-          <summary>Referencias de la escena</summary>
+          <summary>Scene references</summary>
           <RefSelect
-            label="Plantilla de procedencia"
+            label="Source template"
             entries={templates.entries}
             refValue={scene.templateRef}
-            empty="Sin referencia"
+            empty="No reference"
             onChange={(row) =>
               onCommand({
                 type: 'set-scene-template',
@@ -251,12 +251,12 @@ export function AppearancePicker({
           {visuals.length > 0 && (
             <>
               <label>
-                Componente visual
+                Visual component
                 <select
                   value={selectedVisual ? keyOf(selectedVisual) : ''}
                   onChange={(e) => setVisual(e.target.value)}
                 >
-                  <option value="">Elige un componente</option>
+                  <option value="">Choose a component</option>
                   {visuals.map((e) => (
                     <option key={keyOf(e)} value={keyOf(e)}>
                       {e.name} · v{e.version}
@@ -304,18 +304,18 @@ export function AppearancePicker({
                 }}
               >
                 {layer?.type === 'component'
-                  ? 'Cambiar componente visual'
-                  : 'Insertar componente visual'}
+                  ? 'Change visual component'
+                  : 'Insert visual component'}
               </button>
             </>
           )}
           <label>
-            Componente de subtítulos
+            Caption component
             <select
               value={selectedPreset ? preset : ''}
               onChange={(e) => setPreset(e.target.value)}
             >
-              <option value="">Elige un preset</option>
+              <option value="">Choose a preset</option>
               {components.entries
                 .filter((e) => e.kind === 'component' && e.manifest.builtin)
                 .map((e) => (
@@ -366,7 +366,7 @@ export function AppearancePicker({
                         id: crypto.randomUUID(),
                         startMs: 0,
                         endMs: scene.durationMs,
-                        text: scene.editorial?.headline ?? 'Subtítulo',
+                        text: scene.editorial?.headline ?? 'Caption',
                       },
                     ],
                   },
@@ -374,28 +374,28 @@ export function AppearancePicker({
             }}
           >
             {layer?.type === 'captions' || layer?.type === 'component'
-              ? 'Aplicar a la capa'
-              : 'Insertar capa con preset'}
+              ? 'Apply to layer'
+              : 'Insert layer with preset'}
           </button>
         </details>
       )}
       {[styles, brands, components, templates].some((l) => l.error) && (
-        <p role="alert">No se pudieron cargar todas las bibliotecas.</p>
+        <p role="alert">Could not load all libraries.</p>
       )}
       {pinError && <p role="alert">{pinError}</p>}
       {!!issues.length && (
         <div role="status" className="studio-warning">
-          <strong>Referencias que bloquean la exportación</strong>
+          <strong>References blocking export</strong>
           <ul>
             {issues.map((i, n) => (
               <li key={n}>
                 {i.message}
-                {i.sceneId && ' · Escena ' + (d.scenes.findIndex((s) => s.id === i.sceneId) + 1)}
-                {i.layerId && ' · Capa ' + i.layerId}
+                {i.sceneId && ' · Scene ' + (d.scenes.findIndex((s) => s.id === i.sceneId) + 1)}
+                {i.layerId && ' · Layer ' + i.layerId}
               </li>
             ))}
           </ul>
-          <p>Sustituye o quita las referencias incompatibles con el motor.</p>
+          <p>Replace or remove references incompatible with the engine.</p>
         </div>
       )}
     </section>

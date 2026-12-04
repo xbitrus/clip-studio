@@ -32,14 +32,14 @@ export function initialTemplates(engine: EngineId = 'remotion'): EntryOf<'templa
     type: 'captions',
     box: { x: 0, y: 0, width: canvas.width, height: canvas.height },
     templateRef: { id: engine === 'hyperframes' ? 'subtitulo-hyperframes' : 'minimal', version: 1 },
-    cues: [{ id: 'apertura', startMs: 0, endMs: durationMs, text: 'Una historia empieza aquí.' }],
+    cues: [{ id: 'apertura', startMs: 0, endMs: durationMs, text: 'A story begins here.' }],
   };
   return [
     {
       kind: 'template',
       id: 'short-con-subtitulos',
       version: engine === 'remotion' ? 1 : 2,
-      name: 'Short con subtítulos',
+      name: 'Short with captions',
       engine,
       assetIds: [],
       manifest: { version: 1, props: { subtitulo: { type: 'string' } } },
@@ -63,7 +63,7 @@ export function initialTemplates(engine: EngineId = 'remotion'): EntryOf<'templa
       kind: 'template',
       id: 'boletin-de-escenas',
       version: engine === 'remotion' ? 1 : 2,
-      name: 'Boletín de escenas',
+      name: 'Scene bulletin',
       engine,
       assetIds: [],
       manifest: { version: 1, props: { titular: { type: 'string' }, detalle: { type: 'string' } } },
@@ -71,8 +71,8 @@ export function initialTemplates(engine: EngineId = 'remotion'): EntryOf<'templa
         version: 1,
         canvas,
         scenes: [
-          headline('portada', 'La noticia del día'),
-          headline('desarrollo', 'Lo que viene después'),
+          headline('portada', 'Today’s news'),
+          headline('desarrollo', 'What comes next'),
         ],
         globalAudio: [],
         styleRef: null,

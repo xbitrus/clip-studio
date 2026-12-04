@@ -17,7 +17,7 @@ export function GET(request: Request, { params }: Context) {
       id,
       version: /^\d+$/.test(version) ? Number(version) : NaN,
     });
-    if (!ref.success) throw new ValidationError('La referencia de biblioteca no es válida.');
+    if (!ref.success) throw new ValidationError('Invalid library reference.');
     const entry = await libraryService.get(ownerId, ref.data);
     if (entry.kind !== expected) throw new LibraryNotFoundError();
     return entry;

@@ -199,7 +199,7 @@ class QueueService {
             status,
             completedAt: sql`clock_timestamp()`,
             resultData: null,
-            errorMessage: 'Se agotaron los intentos de exportación.',
+            errorMessage: 'Export retries have been exhausted.',
           })
           .where(eq(jobs.id, candidate.task.jobId));
         return null;

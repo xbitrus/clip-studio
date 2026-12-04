@@ -9,7 +9,7 @@ export function POST(
   return projectResponse(request, async (owner) => {
     const { id, proposalId } = await params;
     const data = z.strictObject({ baseRevision: z.uuid() }).safeParse(await readJson(request));
-    if (!data.success) throw new ValidationError('Revisión no válida.');
+    if (!data.success) throw new ValidationError('Invalid revision.');
     return proposals.apply(owner, id, proposalId, data.data.baseRevision);
   });
 }

@@ -21,10 +21,10 @@ import { useIdentity, type Publish, object } from './edition-fields';
 
 const icons = { component: Layers3, template: LayoutTemplate, style: Palette, brand: Stamp };
 const singular = {
-  component: 'componente',
-  template: 'plantilla',
-  style: 'estilo',
-  brand: 'marca',
+  component: 'component',
+  template: 'template',
+  style: 'style',
+  brand: 'brand',
 };
 function ComponentEditor({
   engine,
@@ -56,9 +56,9 @@ function ComponentEditor({
     >
       {identity.fields}
       <label>
-        Implementación de subtítulos
+        Caption implementation
         <select required value={source} onChange={(e) => setSource(e.target.value)}>
-          <option value="">Selecciona un preset</option>
+          <option value="">Select a preset</option>
           {library.entries.map((row) => (
             <option key={keyOf(row)} value={keyOf(row)}>
               {row.name} · v{row.version}
@@ -67,7 +67,7 @@ function ComponentEditor({
         </select>
       </label>
       <button className="studio-primary" disabled={!library.entries.length}>
-        Publicar componente
+        Publish component
       </button>
     </form>
   );
@@ -118,9 +118,9 @@ export function LibraryBrowser({ kind, initialId }: { kind: LibraryKind; initial
       await post('/api/studio/catalog', {});
       setGeneration((n) => n + 1);
       setCreating(false);
-      setNotice('Catálogo inicial instalado.');
+      setNotice('Starter catalog installed.');
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : 'No se pudo instalar el catálogo.');
+      setError(cause instanceof Error ? cause.message : 'Could not install the catalog.');
     } finally {
       setBusy(false);
     }
@@ -134,10 +134,10 @@ export function LibraryBrowser({ kind, initialId }: { kind: LibraryKind; initial
       setCreating(false);
       setSelection(row.id);
       setVersion(row.version);
-      setNotice(row.name + ' · v' + row.version + ' publicada.');
+      setNotice(row.name + ' · v' + row.version + ' published.');
       setGeneration((n) => n + 1);
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : 'No se pudo publicar la edición.');
+      setError(cause instanceof Error ? cause.message : 'Could not publish the edition.');
     } finally {
       setBusy(false);
     }
@@ -146,7 +146,7 @@ export function LibraryBrowser({ kind, initialId }: { kind: LibraryKind; initial
     hasEntries = all.entries.length > 0;
   const showEditor = selected || creating;
   return (
-    <section className="studio-workspace" lang="es">
+    <section className="studio-workspace" lang="en">
       <header className="studio-heading library-heading">
         <h1>{sectionNames[kind]}</h1>
         <button
@@ -159,7 +159,7 @@ export function LibraryBrowser({ kind, initialId }: { kind: LibraryKind; initial
             setNotice('');
           }}
         >
-          Crear {singular[kind]}
+          Create {singular[kind]}
         </button>
       </header>
       <LibraryNavigation
@@ -170,12 +170,12 @@ export function LibraryBrowser({ kind, initialId }: { kind: LibraryKind; initial
         }
       />
       <div className="library-layout">
-        <section aria-label="Catálogo">
+        <section aria-label="Catalog">
           <div className="library-toolbar">
-            <h2>Mi biblioteca</h2>
+            <h2>My library</h2>
             {kind !== 'brand' && (
               <label>
-                Motor
+                Engine
                 <select
                   value={engine}
                   onChange={(e) => {
@@ -184,7 +184,7 @@ export function LibraryBrowser({ kind, initialId }: { kind: LibraryKind; initial
                     setVersion(null);
                   }}
                 >
-                  <option value="">Todos</option>
+                  <option value="">All</option>
                   <option value="remotion">Remotion</option>
                   <option value="hyperframes">HyperFrames</option>
                 </select>
@@ -192,12 +192,12 @@ export function LibraryBrowser({ kind, initialId }: { kind: LibraryKind; initial
             )}
           </div>
           {library.loading ? (
-            <p role="status">Cargando biblioteca…</p>
+            <p role="status">Loading library…</p>
           ) : !first.length ? (
             <p className="studio-empty-library">
               {engine
-                ? 'No hay versiones verificadas para este motor.'
-                : 'Aún no hay entradas en esta biblioteca.'}
+                ? 'There are no verified versions for this engine.'
+                : 'There are no entries in this library yet.'}
             </p>
           ) : (
             <ul className="project-list">
@@ -232,9 +232,9 @@ export function LibraryBrowser({ kind, initialId }: { kind: LibraryKind; initial
                         <small>
                           {row.kind === 'template' && row.structure
                             ? row.structure.scenes.length +
-                              (row.structure.scenes.length === 1 ? ' escena' : ' escenas')
+                              (row.structure.scenes.length === 1 ? ' scene' : ' scenes')
                             : row.kind === 'component' && row.manifest.builtin
-                              ? 'Preset de subtítulos'
+                              ? 'Caption preset'
                               : sectionNames[kind]}{' '}
                           · v{row.version}
                         </small>
@@ -260,19 +260,19 @@ export function LibraryBrowser({ kind, initialId }: { kind: LibraryKind; initial
               disabled={busy}
               onClick={() => void provision()}
             >
-              Instalar catálogo inicial
+              Install starter catalog
             </button>
           )}
           {hasEntries && (
             <details className="library-install">
-              <summary>Catálogo inicial</summary>
+              <summary>Starter catalog</summary>
               <button
                 type="button"
                 className="studio-secondary"
                 disabled={busy}
                 onClick={() => void provision()}
               >
-                Instalar catálogo inicial
+                Install starter catalog
               </button>
             </details>
           )}
@@ -285,13 +285,13 @@ export function LibraryBrowser({ kind, initialId }: { kind: LibraryKind; initial
         {showEditor && (
           <section
             className="library-detail"
-            aria-label="Edición de biblioteca"
+            aria-label="Library edition"
             key={selected ? keyOf(selected) : 'new'}
           >
-            <h2>{selected?.name ?? 'Crear ' + singular[kind]}</h2>
+            <h2>{selected?.name ?? 'Create ' + singular[kind]}</h2>
             {selected && (
               <label>
-                Versión
+                Version
                 <select
                   value={selected.version}
                   onChange={(e) => {
@@ -314,12 +314,12 @@ export function LibraryBrowser({ kind, initialId }: { kind: LibraryKind; initial
               {selected?.kind === 'style' && (
                 <p className="edit-note">
                   {selected.engines?.some((e) => supportsStudioEngine(selected, e))
-                    ? 'Implementación disponible · ' +
+                    ? 'Implementation available · ' +
                       selected.engines
                         .filter((e) => supportsStudioEngine(selected, e))
                         .map((e) => (e === 'hyperframes' ? 'HyperFrames' : 'Remotion'))
                         .join(' · ')
-                    : 'Referencia archivada · sin implementación verificada'}
+                    : 'Archived reference · no verified implementation'}
                 </p>
               )}
               {kind === 'style' && (
@@ -354,7 +354,7 @@ export function LibraryBrowser({ kind, initialId }: { kind: LibraryKind; initial
                         aria-pressed={!editing}
                         onClick={() => setEditing(false)}
                       >
-                        Usar plantilla
+                        Use template
                       </button>
                       <button
                         className="edit-button"
@@ -362,17 +362,17 @@ export function LibraryBrowser({ kind, initialId }: { kind: LibraryKind; initial
                         aria-pressed={editing}
                         onClick={() => setEditing(true)}
                       >
-                        Editar plantilla
+                        Edit template
                       </button>
                     </div>
                   )}
                   {selected?.kind === 'template' && !editing ? (
                     !engine && verifiedTemplates.loading ? (
-                      <p role="status">Comprobando la plantilla…</p>
+                      <p role="status">Checking template…</p>
                     ) : canInstantiate ? (
                       <InstantiateForm entry={selected} />
                     ) : (
-                      <p>Esta versión carece de una implementación editable disponible.</p>
+                      <p>This version has no editable implementation available.</p>
                     )
                   ) : (
                     <TemplateEditor
@@ -396,7 +396,7 @@ export function LibraryBrowser({ kind, initialId }: { kind: LibraryKind; initial
         </p>
       )}
       <p role="status" className="library-notice">
-        {busy ? 'Guardando…' : notice}
+        {busy ? 'Saving…' : notice}
       </p>
     </section>
   );
@@ -415,17 +415,17 @@ export function AssetBrowser() {
     if (selectedId) previewHeading.current?.focus();
   }, [selectedId]);
   return (
-    <section className="studio-workspace" lang="es">
+    <section className="studio-workspace" lang="en">
       <header className="studio-heading">
-        <h1>Recursos</h1>
+        <h1>Assets</h1>
       </header>
       <LibraryNavigation active="/assets" />
       <div className="library-layout">
         <section>
           <div className="library-toolbar">
-            <h2>Archivos del estudio</h2>
+            <h2>Studio files</h2>
             <label>
-              Tipo
+              Type
               <select
                 value={media}
                 onChange={(e) => {
@@ -433,11 +433,11 @@ export function AssetBrowser() {
                   setMedia(e.target.value);
                 }}
               >
-                <option value="">Todos</option>
-                <option value="image">Imagen</option>
+                <option value="">All</option>
+                <option value="image">Image</option>
                 <option value="video">Video</option>
                 <option value="audio">Audio</option>
-                <option value="font">Fuente</option>
+                <option value="font">Font</option>
               </select>
             </label>
           </div>
@@ -460,24 +460,24 @@ export function AssetBrowser() {
                     type="button"
                     className="edit-button"
                     aria-pressed={a.id === selectedId}
-                    aria-label={'Vista previa de ' + a.name}
+                    aria-label={'Preview of ' + a.name}
                     onClick={(event) => {
                       previewTrigger.current = event.currentTarget;
                       if (selectedId === a.id) previewHeading.current?.focus();
                       else setSelectedId(a.id);
                     }}
                   >
-                    Vista previa
+                    Preview
                   </button>
                 )}
                 <a className="edit-button" href={'/api/studio/assets/' + a.id} download={a.name}>
-                  Descargar
+                  Download
                 </a>
               </li>
             ))}
           </ul>
           {!page.items.length && !page.busy && (
-            <p className="studio-empty-library">No hay archivos de este tipo.</p>
+            <p className="studio-empty-library">No files of this type.</p>
           )}
           {page.cursor && (
             <button
@@ -486,7 +486,7 @@ export function AssetBrowser() {
               disabled={page.busy}
               onClick={page.more}
             >
-              Cargar más recursos
+              Load more assets
             </button>
           )}
         </section>
@@ -509,7 +509,7 @@ export function AssetBrowser() {
                     previewTrigger.current?.focus();
                   }}
                 >
-                  Cerrar vista previa
+                  Close preview
                 </button>
               </div>
               {selected.mediaType.startsWith('video/') && (
@@ -517,16 +517,16 @@ export function AssetBrowser() {
                   className="edit-button"
                   href={'/shorts?source=' + encodeURIComponent(selected.id)}
                 >
-                  Crear shorts
+                  Create shorts
                 </Link>
               )}
               <AssetPreview asset={selected} />
             </section>
           )}
-          <h2>Subir recurso</h2>
+          <h2>Upload asset</h2>
           <label className="edit-button edit-upload">
             <Upload aria-hidden="true" size={16} />
-            Seleccionar archivo
+            Choose file
             <input
               disabled={uploading}
               type="file"
@@ -540,9 +540,9 @@ export function AssetBrowser() {
                 try {
                   const a = await uploadEditorAsset(file, new AbortController().signal);
                   page.reload();
-                  setNotice('Archivo guardado · ' + a.name);
+                  setNotice('File saved · ' + a.name);
                 } catch (cause) {
-                  setError(cause instanceof Error ? cause.message : 'No se pudo subir el archivo.');
+                  setError(cause instanceof Error ? cause.message : 'Could not upload the file.');
                 } finally {
                   setUploading(false);
                 }
@@ -551,7 +551,7 @@ export function AssetBrowser() {
           </label>
         </section>
       </div>
-      <p role="status">{uploading ? 'Subiendo archivo…' : notice}</p>
+      <p role="status">{uploading ? 'Uploading file…' : notice}</p>
       {(error || page.error) && <p role="alert">{error || page.error}</p>}
     </section>
   );

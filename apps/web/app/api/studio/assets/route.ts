@@ -44,13 +44,13 @@ function uploadBody(request: Request) {
   const mediaType = request.headers.get('content-type');
   const encodedName = request.headers.get('x-studio-filename');
   if (!request.body || !mediaType || !encodedName) {
-    throw new ValidationError('Envía los bytes del archivo, su nombre y su tipo.');
+    throw new ValidationError('Provide the file contents, name, and type.');
   }
   let filename: string;
   try {
     filename = decodeURIComponent(encodedName);
   } catch {
-    throw new ValidationError('El nombre del archivo no está codificado correctamente.');
+    throw new ValidationError('The file name is not encoded correctly.');
   }
   return { stream: request.body as NodeReadableStream<Uint8Array>, filename, mediaType };
 }

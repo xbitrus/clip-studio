@@ -38,15 +38,15 @@ function openEditor() {
 
 function upload(name: string, text: () => Promise<string>) {
   const file = Object.assign(new File([], name), { text });
-  fireEvent.change(screen.getByLabelText('Importar SRT/VTT'), { target: { files: [file] } });
+  fireEvent.change(screen.getByLabelText('Import SRT/VTT'), { target: { files: [file] } });
 }
 
 const srt = '1\n00:00:00,000 --> 00:00:01,000\nUno';
 const vtt = 'WEBVTT\n\n00:00:00.000 --> 00:00:01.000\nUno\n\n00:00:01.000 --> 00:00:02.000\nDos';
 
 it.each([
-  ['one.srt', srt, 'Se importó 1 subtítulo.', ['Uno']],
-  ['two.vtt', vtt, 'Se importaron 2 subtítulos.', ['Uno', 'Dos']],
+  ['one.srt', srt, 'Imported 1 caption.', ['Uno']],
+  ['two.vtt', vtt, 'Imported 2 captions.', ['Uno', 'Dos']],
 ] as const)(
   'announces the imported count for %s and replaces the cues',
   async (name, text, message, labels) => {
@@ -66,7 +66,7 @@ it('reports a malformed file and leaves the current cues in place', async () => 
   const onCommand = openEditor();
   upload('invalid.vtt', async () => 'malformed input');
   await waitFor(() =>
-    expect(screen.getByRole('status').textContent).toBe('Falta la cabecera WEBVTT.')
+    expect(screen.getByRole('status').textContent).toBe('The WEBVTT header is missing.')
   );
   expect(onCommand).not.toHaveBeenCalled();
   expect(screen.getByRole('button', { name: /Hola/ })).toBeTruthy();
@@ -80,7 +80,7 @@ it('ignores an earlier import that finishes after the newer one', async () => {
   await waitFor(() => expect(onCommand).toHaveBeenCalledTimes(1));
   await act(async () => earlier.resolve(srt));
   expect(onCommand).toHaveBeenCalledTimes(1);
-  expect(screen.getByRole('status').textContent).toBe('Se importaron 2 subtítulos.');
+  expect(screen.getByRole('status').textContent).toBe('Imported 2 captions.');
 });
 
 async function downloadCaption(format: 'SRT' | 'VTT', headline?: string) {
@@ -121,7 +121,7 @@ async function downloadCaption(format: 'SRT' | 'VTT', headline?: string) {
       />
     );
   });
-  fireEvent.click(screen.getByRole('button', { name: 'Exportar ' + format }));
+  fireEvent.click(screen.getByRole('button', { name: 'Export ' + format }));
   const blob = createObjectURL.mock.calls[0]?.[0];
   if (!blob) throw new Error('Missing caption download');
   return { filename, blob };
@@ -157,9 +157,9 @@ it.each([
 );
 
 it.each([
-  { format: 'SRT', headline: '', filename: 'subtitulos.srt' },
-  { format: 'VTT', headline: ' / : * ? ... ', filename: 'subtitulos.vtt' },
-  { format: 'VTT', headline: undefined, filename: 'subtitulos.vtt' },
+  { format: 'SRT', headline: '', filename: 'captions.srt' },
+  { format: 'VTT', headline: ' / : * ? ... ', filename: 'captions.vtt' },
+  { format: 'VTT', headline: undefined, filename: 'captions.vtt' },
 ] as const)('uses $filename for the headline $headline', async ({ format, headline, filename }) => {
   expect((await downloadCaption(format, headline)).filename).toBe(filename);
 });

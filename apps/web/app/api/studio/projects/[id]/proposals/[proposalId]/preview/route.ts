@@ -10,7 +10,7 @@ export function POST(
   return engineResponse(request, async (owner) => {
     const { id, proposalId } = await params;
     const body = z.object({ instance: z.uuidv4() }).safeParse(await readJson(request));
-    if (!body.success) throw new ValidationError('Instancia no válida.');
+    if (!body.success) throw new ValidationError('Invalid instance.');
     return proposals.preview(owner, id, proposalId, body.data.instance, request.signal);
   });
 }

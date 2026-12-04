@@ -35,7 +35,7 @@ export async function runStudioExport(
 ): Promise<RenderResult> {
   const input = storedExport(claim.job);
   if (!claim.task.attemptId || snapshotDigest(input.snapshot) !== input.snapshotHash)
-    throw new InvalidExport('La instantánea guardada no coincide con su hash.');
+    throw new InvalidExport('The saved snapshot does not match its hash.');
   const { signal, onProgress } = options;
   // The attempt UUID is durable before POST. If the acknowledgement is lost, query this exact ID.
   try {
@@ -59,7 +59,7 @@ export async function runStudioExport(
     }
     const state = await response.json();
     if (state.attemptId !== claim.task.attemptId || state.snapshotHash !== input.snapshotHash)
-      throw Error('Recibo de intento no válido.');
+      throw Error('Invalid attempt receipt.');
     if (!admitted) {
       await exportsService.receipt(claim);
       admitted = true;
@@ -70,7 +70,7 @@ export async function runStudioExport(
         ? new ExportAttemptFailure(state.error)
         : new InvalidExport(state.error);
     if (!['running', 'queued'].includes(state.status))
-      throw Error('El motor no pudo completar este intento.');
+      throw Error('The engine could not complete this attempt.');
     if (Number.isFinite(state.progress)) onProgress(state.progress * 100);
     await delay(400, undefined, { signal });
   }

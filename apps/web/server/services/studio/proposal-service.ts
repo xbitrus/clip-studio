@@ -108,7 +108,7 @@ export class ProposalService {
         !('schemaVersion' in old.manifest) ||
         old.engine !== input.manifest.engine
       )
-        throw new ValidationError('Selecciona una versión generada del mismo motor.');
+        throw new ValidationError('Select a generated version for the same engine.');
       const [latest] = await this.database
         .select({ version: studioLibraries.version })
         .from(studioLibraries)
@@ -141,10 +141,10 @@ export class ProposalService {
     const key = candidate && libraryKey(candidate);
     const bytes = hash ? await this.bundles.read(owner, hash) : undefined;
     if (candidate && 'schemaVersion' in candidate.manifest) {
-      if (!bytes || !hash) throw new ValidationError('Falta el módulo sellado.');
+      if (!bytes || !hash) throw new ValidationError('The sealed module is missing.');
       const sealed = verifyModule(bytes, candidate.manifest, hash);
       if (input.kind !== 'component' || sealed.sourceHash !== componentSourceHash(input))
-        throw new ValidationError('Las fuentes no coinciden con el módulo revisado.');
+        throw new ValidationError('The sources do not match the reviewed module.');
     }
     const library = new LibraryService(database, this.dir);
     const build = snapshotBuilder(new AssetService(database, this.dir), {
@@ -183,7 +183,7 @@ export class ProposalService {
       ((declaredEngine === 'remotion' || declaredEngine === 'hyperframes') &&
         declaredEngine !== base.document.engine)
     )
-      throw new ValidationError('Selecciona un proyecto editable del mismo motor.');
+      throw new ValidationError('Select an editable project using the same engine.');
     const input: ProposalDelivery =
       delivery.kind === 'component'
         ? {
@@ -277,10 +277,10 @@ export class ProposalService {
         );
         diagnostics.push(...checked.diagnostics);
         if (checked.moduleHashes && moduleHash && !checked.moduleHashes.includes(moduleHash))
-          throw new ValidationError('La vista no cargó el módulo revisado.');
+          throw new ValidationError('The preview did not load the reviewed module.');
         for (const capture of checked.samples ?? []) {
           const bytes = Buffer.from(capture.base64, 'base64');
-          if (digest(bytes) !== capture.sha256) throw new ValidationError('Captura no válida.');
+          if (digest(bytes) !== capture.sha256) throw new ValidationError('Invalid capture.');
           await this.bundles.store(owner, capture.sha256, bytes);
           samples.push({ frame: capture.frame, sha256: capture.sha256 });
         }
@@ -293,7 +293,7 @@ export class ProposalService {
         message:
           e instanceof ValidationError || e instanceof RangeError
             ? e.message
-            : 'No se pudo validar el componente.',
+            : 'Could not validate the component.',
       });
     }
     return finalize(async (db) => {
@@ -341,7 +341,7 @@ export class ProposalService {
   ) {
     const row = await this.get(owner, project, id);
     if (row.status === 'invalid' || !z.uuidv4().safeParse(instance).success)
-      throw new ValidationError('La propuesta requiere correcciones.');
+      throw new ValidationError('The proposal needs corrections.');
     const base = await revisionForProject(this.database, project, row.baseRevision);
     if (!base) throw new ProjectNotFoundError();
     const snapshot = await this.snapshot(
@@ -370,7 +370,7 @@ export class ProposalService {
           if (applied) return toRecord(owner, applied);
         }
         if (row.status !== 'ready' || inputHash(row.input) !== row.sourceDigest)
-          throw new ValidationError('La propuesta requiere validación.');
+          throw new ValidationError('The proposal requires validation.');
         const base = await readBaseRevision(tx, owner, project, baseRevision);
         const snap = await this.snapshot(
           owner,
@@ -440,7 +440,7 @@ export class ProposalService {
     const row = await this.get(owner, project, id),
       entry = row.candidate;
     if (!entry || !row.appliedRevision)
-      throw new ValidationError('Aplica esta versión antes de guardarla en biblioteca.');
+      throw new ValidationError('Apply this version before saving it to the library.');
     await this.database
       .update(studioLibraries)
       .set({ listed: true })

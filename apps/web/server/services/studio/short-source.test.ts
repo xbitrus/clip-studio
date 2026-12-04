@@ -41,7 +41,7 @@ describe('source registration and transcription', () => {
     vi.stubGlobal('fetch', fetcher);
     await expect(
       new ClipIntegrationService().downloadYouTube(context, 'https://youtu.be/jNQXAC9IVRw')
-    ).rejects.toThrow(/descargar/);
+    ).rejects.toThrow(/download/i);
     expect(fetcher).toHaveBeenCalledTimes(1);
   });
   it('permits a silent measured source without contacting Whisper', async () => {

@@ -1,0 +1,72 @@
+.clipper-crop-stage {
+  position: relative;
+  overflow: hidden;
+  line-height: 0;
+}
+.clipper-crop-stage > video {
+  object-fit: contain;
+}
+.clipper-crop-mask {
+  position: absolute;
+  overflow: hidden;
+  pointer-events: none;
+  inset: auto;
+}
+.clipper-crop-frame {
+  position: absolute;
+  top: 0;
+  left: 0;
+  box-sizing: border-box;
+  border: 2px solid #d9d8ff;
+  box-shadow: 0 0 0 9999px rgb(5 6 12 / 55%);
+  pointer-events: none;
+}
+.clipper-crop-label {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%);
+  padding: 4px 8px;
+  border-radius: 0 0 6px 6px;
+  background: #d9d8ff;
+  color: #17172a;
+  font: 700 11px/1.2 var(--font-sans, sans-serif);
+}
+.clipper-crop-handle {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 1px solid #f3f2ff;
+  border-radius: 50%;
+  background: rgb(20 20 35 / 85%);
+  color: #fff;
+  cursor: grab;
+  pointer-events: auto;
+  touch-action: none;
+  user-select: none;
+}
+.clipper-crop-handle:active {
+  cursor: grabbing;
+}
+.clipper-crop-handle:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+.clipper-crop-instruction {
+  padding: 9px 12px;
+  margin: 0;
+  color: #c7c8d6;
+  background: #171923;
+  font-size: 12px;
+  line-height: 1.45;
+}
+@media (hover: hover) and (pointer: fine) {
+  .clipper-crop-handle:hover {
+    background: #484a71;
+  }
+}

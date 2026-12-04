@@ -18,22 +18,22 @@ import { CopyCommand } from './copy-command';
 import styles from './documentation.module.css';
 
 export const metadata: Metadata = {
-  title: 'Documentación · Video Wizard',
+  title: 'Documentation · Video Wizard',
   description:
-    'Aprende a usar Studio, automatizar clips con el CLI y conectar Codex o Claude Code mediante MCP.',
+    'Learn to use Studio, automate clips with the CLI, and connect Codex or Claude Code through MCP.',
 };
 
 const source = 'https://github.com/elfrontend-org/video-wizard';
 const guide = source + '/blob/main/docs/';
 
 const sections = {
-  'primeros-pasos': { id: 'primeros-pasos', title: 'Primeros pasos', icon: Rocket },
-  studio: { id: 'studio', title: 'Usar Studio', icon: Clapperboard },
-  cli: { id: 'cli', title: 'CLI y carpeta vigilada', icon: Terminal },
-  mcp: { id: 'mcp', title: 'MCP y agentes', icon: Plug },
-  skills: { id: 'skills', title: 'Skills de Video Wizard', icon: BookOpen },
-  instalacion: { id: 'instalacion', title: 'Instalación local', icon: Download },
-  diagnostico: { id: 'diagnostico', title: 'Solución de problemas', icon: CircleHelp },
+  'primeros-pasos': { id: 'primeros-pasos', title: 'Getting started', icon: Rocket },
+  studio: { id: 'studio', title: 'Using Studio', icon: Clapperboard },
+  cli: { id: 'cli', title: 'CLI and folder watching', icon: Terminal },
+  mcp: { id: 'mcp', title: 'MCP and agents', icon: Plug },
+  skills: { id: 'skills', title: 'Video Wizard skills', icon: BookOpen },
+  instalacion: { id: 'instalacion', title: 'Local installation', icon: Download },
+  diagnostico: { id: 'diagnostico', title: 'Troubleshooting', icon: CircleHelp },
 } as const;
 
 const entryPoints = [
@@ -41,19 +41,19 @@ const entryPoints = [
     id: 'studio',
     title: 'Studio',
     icon: Clapperboard,
-    text: 'Edita escenas, subtítulos y clips en el navegador.',
+    text: 'Edit scenes, captions, and clips in your browser.',
   },
   {
     id: 'cli',
-    title: 'Línea de comandos',
+    title: 'Command line',
     icon: Terminal,
-    text: 'Exporta un video o automatiza una carpeta.',
+    text: 'Export a video or automate a folder.',
   },
   {
     id: 'mcp',
-    title: 'Codex y Claude Code',
+    title: 'Codex and Claude Code',
     icon: Plug,
-    text: 'Trabaja con un agente sobre un proyecto de Studio.',
+    text: 'Work with an agent on a Studio project.',
   },
 ] as const;
 
@@ -61,59 +61,59 @@ const tools = [
   {
     href: '/shorts',
     title: 'Shorts',
-    text: 'Carga un video o pega una URL de YouTube. Selecciona rangos de la fuente y crea un proyecto editable por fragmento. Puedes transcribir antes de recortar.',
+    text: 'Upload a video or paste a YouTube URL. Select source ranges and create an editable project for each clip. You can transcribe before clipping.',
   },
   {
     href: '/subtitle-generator',
-    title: 'Generador de subtítulos',
-    text: 'Transcribe un archivo o un video de YouTube, corrige el texto y los tiempos, y elige una plantilla. Descarga SRT, VTT o un video con subtítulos.',
+    title: 'Subtitle generator',
+    text: 'Transcribe a file or YouTube video, correct text and timing, and choose a template. Download SRT, VTT, or a captioned video.',
   },
   {
     href: '/video-wizard',
-    title: 'Análisis de video',
-    text: 'Detecta momentos destacados a partir de un video transcrito y prepara clips. El análisis usa una clave de OpenAI configurada en el servidor.',
+    title: 'Video analysis',
+    text: 'Find highlights in a transcribed video and prepare clips. Analysis uses an OpenAI key configured on the server.',
   },
   {
     href: '/content-intelligence',
-    title: 'Inteligencia de contenido',
-    text: 'Pega una transcripción para encontrar ideas, ganchos y fragmentos con potencial. Esta herramienta también requiere una clave de OpenAI.',
+    title: 'Content intelligence',
+    text: 'Paste a transcript to find ideas, hooks, and promising clips. This tool also requires an OpenAI key.',
   },
   {
     href: '/library',
-    title: 'Biblioteca',
-    text: 'Explora recursos, plantillas, componentes, estilos y marcas. Los proyectos guardan las versiones seleccionadas para que puedas reutilizarlas.',
+    title: 'Library',
+    text: 'Explore assets, templates, components, styles, and brands. Projects retain selected versions so you can reuse them.',
   },
   {
     href: '/jobs',
-    title: 'Actividad',
-    text: 'Consulta el estado de transcripciones y exportaciones, revisa errores y recupera los resultados disponibles.',
+    title: 'Activity',
+    text: 'Check transcription and export status, review errors, and retrieve available results.',
   },
 ] as const;
 
 const mcpTools = [
   [
     'studio_get_request_context',
-    'Lee el encargo, la selección del editor, el motor y la revisión asociada.',
+    'Reads the brief, editor selection, engine, and associated revision.',
   ],
-  ['studio_read_project', 'Consulta el contexto del proyecto y sus escenas y capas.'],
+  ['studio_read_project', 'Reads the project context, scenes, and layers.'],
   [
     'studio_read_source_ranges',
-    'Consulta la fuente, su duración medida y los subtítulos disponibles para una solicitud de Shorts.',
+    'Reads the source, measured duration, and available captions for a Shorts request.',
   ],
   [
     'studio_stage_storyboard',
-    'Propone escenas, narración y cambios mediante comandos de proyecto.',
+    'Proposes scenes, narration, and changes through project commands.',
   ],
   [
     'studio_stage_component',
-    'Propone un componente compatible con el motor y su colocación en la composición.',
+    'Proposes an engine-compatible component and its placement in the composition.',
   ],
 ] as const;
 
 const productSkills = [
-  ['studio', 'Crear un short, ajustar subtítulos y exportar desde el Diseñador.'],
-  ['cli', 'Exportar por ruta o URL, vigilar una carpeta y reanudar trabajos.'],
-  ['mcp', 'Leer el contexto de una solicitud vinculada o preparar una propuesta.'],
+  ['studio', 'Create a short, adjust captions, and export from Designer.'],
+  ['cli', 'Export by path or URL, watch a folder, and resume jobs.'],
+  ['mcp', 'Read a linked request’s context or prepare a proposal.'],
 ] as const;
 
 function CodeExample({ label, lines }: { label: string; lines: string[] }) {
@@ -153,7 +153,7 @@ export default function DocumentationPage() {
   return (
     <div className={styles.page} id="inicio">
       <a className={styles.skip} href="#contenido">
-        Saltar al contenido
+        Skip to content
       </a>
       <header className={styles.header}>
         <div className={styles.headerInner}>
@@ -161,22 +161,22 @@ export default function DocumentationPage() {
             <Video aria-hidden="true" size={21} />
             Video Wizard
           </Link>
-          <nav className={styles.headerLinks} aria-label="Enlaces principales">
+          <nav className={styles.headerLinks} aria-label="Main links">
             <a href={source} className={styles.repository}>
               <Github aria-hidden="true" size={17} />
               GitHub
             </a>
             <Link className={styles.openStudio} href="/">
-              Abrir Studio <ArrowRight aria-hidden="true" size={16} />
+              Open Studio <ArrowRight aria-hidden="true" size={16} />
             </Link>
           </nav>
         </div>
       </header>
 
       <div className={styles.layout}>
-        <nav className={styles.index} aria-label="Índice de la documentación">
+        <nav className={styles.index} aria-label="Documentation contents">
           <p>
-            <BookOpen aria-hidden="true" size={16} /> En esta guía
+            <BookOpen aria-hidden="true" size={16} /> In this guide
           </p>
           <ul>
             {Object.values(sections).map(({ id, title }) => (
@@ -189,10 +189,10 @@ export default function DocumentationPage() {
 
         <main id="contenido" className={styles.main} tabIndex={-1}>
           <div className={styles.intro}>
-            <h1>Documentación</h1>
+            <h1>Documentation</h1>
             <p>
-              De tu primer proyecto al MP4 final. Aprende a editar en Studio, automatizar clips
-              desde la terminal y conectar un agente a tu proyecto.
+              From your first project to the final MP4. Learn to edit in Studio, automate clips
+              from the terminal, and connect an agent to your project.
             </p>
             <ul className={styles.entryPoints}>
               {entryPoints.map(({ id, title, icon: Icon, text }) => (
@@ -209,45 +209,45 @@ export default function DocumentationPage() {
 
           <GuideSection section={sections['primeros-pasos']}>
             <p>
-              Si ya tienes una instancia de Video Wizard, puedes crear y exportar tu primer clip
-              desde el navegador. Para ejecutar los servicios en tu equipo, ve a{' '}
-              <a href="#instalacion">Instalación local</a>.
+              If you already have a Video Wizard instance, you can create and export your first clip
+              in the browser. To run the services on your computer, see{' '}
+              <a href="#instalacion">Local installation</a>.
             </p>
             <ol className={styles.steps}>
               <li>
-                <strong>Entra en tu espacio de trabajo.</strong>{' '}
-                <Link href="/signin">Inicia sesión</Link> o{' '}
-                <Link href="/signup">crea una cuenta</Link>. Tus proyectos, archivos y trabajos
-                quedan asociados a esa cuenta.
+                <strong>Enter your workspace.</strong>{' '}
+                <Link href="/signin">Sign in</Link> or{' '}
+                <Link href="/signup">create an account</Link>. Your projects, files, and jobs
+                are associated with that account.
               </li>
               <li>
-                <strong>Prepara un fragmento.</strong> Abre <Link href="/shorts">Shorts</Link>,
-                selecciona un video y marca un rango. Elige el formato y crea el proyecto. También
-                puedes empezar desde <Link href="/templates">Plantillas</Link> o{' '}
-                <Link href="/projects#new-project">Nuevo proyecto</Link>.
+                <strong>Prepare a clip.</strong> Open <Link href="/shorts">Shorts</Link>,
+                select a video, and mark a range. Choose a format and create the project. You can also
+                start from <Link href="/templates">Templates</Link> or{' '}
+                <Link href="/projects#new-project">New project</Link>.
               </li>
               <li>
-                <strong>Edita y exporta.</strong> Abre el proyecto en el Diseñador. Revisa la vista
-                previa y ajusta las capas. Pulsa <strong>Guardar y exportar</strong> si hiciste
-                cambios, o <strong>Exportar revisión guardada</strong> si ya está guardada. Descarga
-                el MP4 cuando termine el trabajo.
+                <strong>Edit and export.</strong> Open the project in Designer. Review the preview
+                and adjust the layers. Select <strong>Save and export</strong> if you made
+                changes, or <strong>Export saved revision</strong> if it is already saved. Download
+                the MP4 when the job finishes.
               </li>
             </ol>
           </GuideSection>
 
           <GuideSection section={sections['studio']}>
-            <h3>Proyectos y Diseñador</h3>
+            <h3>Projects and Designer</h3>
             <p>
-              Elige Remotion o HyperFrames al crear el proyecto. En el Diseñador puedes editar
-              escenas, guion, capas de video y audio, componentes y subtítulos. Selecciona una capa
-              para modificar sus propiedades, revisa la vista previa y guarda la revisión.
+              Choose Remotion or HyperFrames when creating a project. In Designer you can edit
+              scenes, script, video and audio layers, components, and captions. Select a layer
+              to change its properties, review the preview, and save the revision.
             </p>
             <p>
-              <strong>Exportar revisión guardada</strong> encola esa versión para el worker, incluso
-              si sigues editando. Puedes recuperar el MP4 desde el panel de exportaciones o
-              consultar el trabajo en <Link href="/jobs">Actividad</Link>.
+              <strong>Export saved revision</strong> queues that version for the worker, even
+              if you continue editing. Retrieve the MP4 from the exports panel or
+              check the job in <Link href="/jobs">Activity</Link>.
             </p>
-            <h3>Herramientas del espacio de trabajo</h3>
+            <h3>Workspace tools</h3>
             <dl className={styles.referenceList}>
               {tools.map(({ href, title, text }) => (
                 <div key={href}>
@@ -262,28 +262,28 @@ export default function DocumentationPage() {
 
           <GuideSection section={sections['cli']}>
             <p>
-              Ejecuta el CLI desde la raíz del repositorio con las dependencias instaladas.
-              Necesitas Studio, PostgreSQL, el worker y el renderer en ejecución. Para transcribir,
-              inicia también el motor de procesamiento con Whisper local.
+              Run the CLI from the repository root after installing dependencies.
+              Studio, PostgreSQL, the worker, and the renderer must be running. For transcription,
+              also start the processing engine with local Whisper.
             </p>
-            <h3>Autoriza tu terminal</h3>
+            <h3>Authorize your terminal</h3>
             <p>
-              Abre el enlace impreso en el navegador que ya tiene tu cuenta, comprueba el código y
-              pulsa <strong>Autorizar CLI</strong>. La sesión del CLI se guarda por origen. Para una
-              instancia con otro host, define <code>origin</code> en <code>defaults.json</code> y
-              pasa <code>--config ./defaults.json</code> al iniciar sesión y al exportar.
+              Open the printed link in a browser signed in to your account, check the code, and
+              select <strong>Authorize CLI</strong>. CLI sessions are saved per origin. For an
+              instance on another host, set <code>origin</code> in <code>defaults.json</code> and
+              pass <code>--config ./defaults.json</code> when signing in and exporting.
             </p>
-            <CodeExample label="Inicio de sesión del CLI" lines={['pnpm clip login']} />
-            <h3>Importa por URL o ruta local</h3>
+            <CodeExample label="CLI sign-in" lines={['pnpm clip login']} />
+            <h3>Import by URL or local path</h3>
             <p>
-              Studio admite URLs de YouTube y enlaces HTTPS finales de orígenes registrados en{' '}
-              <code>STUDIO_CLI_VIDEO_ORIGINS</code>. Para rutas locales, configura{' '}
-              <code>STUDIO_CLI_IMPORT_DIR</code> en el servidor, crea un subdirectorio con el
-              identificador de cuenta que imprime el login y coloca ahí el video. Monta esa carpeta
-              en la misma ruta canónica si Studio usa contenedores.
+              Studio supports YouTube URLs and direct HTTPS links from origins listed in{' '}
+              <code>STUDIO_CLI_VIDEO_ORIGINS</code>. For local paths, configure{' '}
+              <code>STUDIO_CLI_IMPORT_DIR</code> on the server, create a subdirectory using the
+              account ID printed during login, and place the video there. Mount that folder
+              at the same canonical path if Studio uses containers.
             </p>
             <CodeExample
-              label="Ejemplos de recorte por URL y vigilancia local"
+              label="URL clipping and local folder watching examples"
               lines={[
                 'pnpm clip clip --input "/media/incoming/$ACCOUNT_ID/source.mp4" --output ./clips',
                 "pnpm clip clip --input 'https://media.example.com/video.mp4' --output ./clips",
@@ -291,57 +291,57 @@ export default function DocumentationPage() {
               ]}
             />
             <p>
-              <code>watch</code> espera a que cada archivo esté estable. Usa una extensión temporal
-              mientras lo copias si la transferencia puede pausarse. Para controlar el corte, pasa{' '}
-              <code>--ranges ./ranges.json</code> con un arreglo de intervalos.
+              <code>watch</code> waits until each file is stable. Use a temporary extension
+              while copying if the transfer may pause. To control clipping, pass{' '}
+              <code>--ranges ./ranges.json</code> with an array of ranges.
             </p>
             <CodeExample
-              label="Rangos en milisegundos"
+              label="Ranges in milliseconds"
               lines={['[{ "startMs": 12000, "endMs": 42000 }]']}
             />
             <p>
-              Los rangos pueden venir de un agente que haya consultado la fuente con MCP. Si omites
-              los rangos, el CLI genera clips consecutivos desde el inicio según <code>clipMs</code>{' '}
-              y <code>maxClips</code>. Repite el comando con la misma entrada, salida y
-              configuración para reanudar el trabajo.
+              Ranges can come from an agent that has inspected the source with MCP. If you omit
+              ranges, the CLI generates consecutive clips from the beginning using <code>clipMs</code>{' '}
+              and <code>maxClips</code>. Repeat the command with the same input, output, and
+              configuration to resume the job.
             </p>
-            <a href={guide + 'clip-cli.md'}>Referencia completa del CLI</a>
+            <a href={guide + 'clip-cli.md'}>Full CLI reference</a>
           </GuideSection>
 
           <GuideSection section={sections['mcp']}>
             <p>
-              El MCP local permite que Codex o Claude Code lean el brief y propongan cambios para
-              una solicitud activa. Studio conserva la revisión, el motor y el proyecto asociados.
-              Tú previsualizas y aplicas las propuestas en el Diseñador.
+              The local MCP lets Codex or Claude Code read the brief and propose changes for
+              an active request. Studio retains the associated revision, engine, and project.
+              You preview and apply proposals in Designer.
             </p>
             <ol className={styles.steps}>
               <li>
-                <strong>Registra una conversación.</strong> Con Codex, usa{' '}
-                <code>pnpm companion bind codex --session-file RUTA</code> y un JSON privado con{' '}
-                <code>codexThreadId</code> y <code>workspace</code>. Cuando la CLI autenticada de
-                Claude permita ejecución local, <code>pnpm companion bind claude</code> crea una
-                sesión gestionada.
+                <strong>Register a conversation.</strong> With Codex, use{' '}
+                <code>pnpm companion bind codex --session-file RUTA</code> and a private JSON file containing{' '}
+                <code>codexThreadId</code> and <code>workspace</code>. When the authenticated Claude CLI
+                permits local execution, <code>pnpm companion bind claude</code> creates a
+                managed session.
               </li>
               <li>
-                <strong>Vincúlala al proyecto.</strong> En el Diseñador, abre{' '}
-                <strong>Vincular una conversación</strong>, descarga el permiso y empareja el
-                vínculo con el origen local del editor. Crea una solicitud de Storyboard o
-                Componente en <strong>Asistente de la conversación</strong> y despáchala con el
+                <strong>Link it to the project.</strong> In Designer, open{' '}
+                <strong>Link a conversation</strong>, download the permission, and pair the
+                binding with the editor’s local origin. Create a Storyboard or
+                Component request in <strong>Conversation assistant</strong> and dispatch it with the
                 companion.
               </li>
               <li>
-                <strong>Conecta el MCP.</strong> Establece <code>VIDEO_WIZARD_CHECKOUT</code> a la
-                ruta absoluta del repositorio y <code>R</code> al UUID de la solicitud despachada.
-                Usa el mismo checkout y directorio privado del companion.
+                <strong>Connect MCP.</strong> Set <code>VIDEO_WIZARD_CHECKOUT</code> to the
+                absolute repository path and <code>R</code> to the dispatched request UUID.
+                Use the same checkout and private companion directory.
               </li>
             </ol>
             <p>
-              Usa el identificador del vínculo en <code>B</code>, el del proyecto en <code>P</code>,
-              el origen canónico del editor en <code>O</code> y la ruta del permiso descargado en{' '}
+              Set <code>B</code> to the binding ID, <code>P</code> to the project ID,
+              <code>O</code> to the editor’s canonical origin, and the downloaded permission path in{' '}
               <code>PERMISO</code>.
             </p>
             <CodeExample
-              label="Emparejar y despachar la solicitud"
+              label="Pair and dispatch the request"
               lines={[
                 'chmod 600 "$PERMISO"',
                 'pnpm companion pair --binding-id "$B" --origin "$O" --file "$PERMISO"',
@@ -349,21 +349,21 @@ export default function DocumentationPage() {
               ]}
             />
             <CodeExample
-              label="Configurar MCP en Codex"
+              label="Configure MCP in Codex"
               lines={[
                 'codex mcp add video-wizard -- pnpm --dir "$VIDEO_WIZARD_CHECKOUT" ' + '\\',
                 '  --filter @workspace/companion exec node --import tsx src/mcp.ts --request-id "$R"',
               ]}
             />
             <CodeExample
-              label="Configurar MCP en Claude Code"
+              label="Configure MCP in Claude Code"
               lines={[
                 'claude mcp add --transport stdio video-wizard -- pnpm --dir "$VIDEO_WIZARD_CHECKOUT" ' +
                   '\\',
                 '  --filter @workspace/companion exec node --import tsx src/mcp.ts --request-id "$R"',
               ]}
             />
-            <h3>Herramientas disponibles</h3>
+            <h3>Available tools</h3>
             <dl className={styles.referenceList}>
               {mcpTools.map(([name, text]) => (
                 <div key={name}>
@@ -375,19 +375,19 @@ export default function DocumentationPage() {
               ))}
             </dl>
             <p>
-              Abre <strong>Revisar propuestas</strong> para previsualizar y aplicar el resultado.
-              Puedes guardar un componente aprobado en la Biblioteca. Al cambiar de solicitud,
-              actualiza el UUID y vuelve a conectar el cliente MCP.
+              Open <strong>Review proposals</strong> to preview and apply the result.
+              You can save an approved component to the Library. When changing requests,
+              update the UUID and reconnect the MCP client.
             </p>
-            <a href={guide + 'companion.md'}>Comandos de emparejamiento y guía del companion</a>
+            <a href={guide + 'companion.md'}>Companion pairing commands and guide</a>
           </GuideSection>
 
           <GuideSection section={sections.skills}>
             <p>
-              Las skills son instrucciones del repositorio para seguir flujos de Video Wizard. Abre
-              Codex o Claude Code desde la raíz del checkout. Codex las descubre en{' '}
-              <code>.agents/skills</code> y Claude Code en <code>.claude/skills</code>. Ambos
-              apuntan a las definiciones compartidas de <code>skills/</code>.
+              Skills are repository instructions for Video Wizard workflows. Open
+              Codex or Claude Code from the checkout root. Codex discovers them in{' '}
+              <code>.agents/skills</code> and Claude Code in <code>.claude/skills</code>. Both
+              point to shared definitions in <code>skills/</code>.
             </p>
             <dl className={styles.referenceList}>
               {productSkills.map(([name, purpose]) => (
@@ -396,54 +396,54 @@ export default function DocumentationPage() {
                     <code>video-wizard-{name}</code>
                   </dt>
                   <dd>
-                    {purpose} En Codex usa <code>$video-wizard-{name}</code>. En Claude Code usa{' '}
+                    {purpose} In Codex use <code>$video-wizard-{name}</code>. In Claude Code use{' '}
                     <code>/video-wizard-{name}</code>.
                   </dd>
                 </div>
               ))}
             </dl>
-            <h3>Combina Studio, MCP y CLI</h3>
+            <h3>Combine Studio, MCP, and CLI</h3>
             <ol className={styles.steps}>
               <li>
-                Abre la fuente en Shorts y despacha una solicitud vinculada a tu conversación.
+                Open the source in Shorts and dispatch a request linked to your conversation.
               </li>
               <li>
-                Usa la skill MCP para que el agente lea la fuente y prepare <code>ranges.json</code>{' '}
-                con los cortes en milisegundos.
+                Use the MCP skill to have the agent read the source and prepare <code>ranges.json</code>{' '}
+                with clip ranges in milliseconds.
               </li>
               <li>
-                Usa la skill CLI para exportar el mismo video con{' '}
-                <code>--ranges ./ranges.json</code>. Puedes abrir los proyectos resultantes en
-                Studio para editarlos.
+                Use the CLI skill to export the same video with{' '}
+                <code>--ranges ./ranges.json</code>. You can open the resulting projects in
+                Studio to edit them.
               </li>
             </ol>
             <p>
-              Cada flujo conserva su propio acceso. Studio usa tu sesión del navegador, el CLI se
-              autoriza con <code>pnpm clip login</code> y el MCP requiere una solicitud activa del
-              companion.
+              Each workflow has its own access. Studio uses your browser session, the CLI is
+              authorized with <code>pnpm clip login</code>, and MCP requires an active companion
+              request.
             </p>
-            <h3>Añade una skill al repositorio</h3>
+            <h3>Add a skill to the repository</h3>
             <p>
-              Crea <code>skills/nombre-de-la-skill/SKILL.md</code> con los campos YAML{' '}
-              <code>name</code> y <code>description</code>. Describe cuándo usarla y qué comprobar
-              antes de dar el flujo por completado. Desde la raíz, crea el enlace de Codex. Claude
-              Code usa el enlace existente de <code>.claude/skills</code>.
+              Create <code>skills/nombre-de-la-skill/SKILL.md</code> with the YAML fields{' '}
+              <code>name</code> and <code>description</code>. Describe when to use it and what to check
+              before the workflow is complete. From the root, create the Codex link. Claude
+              Code uses the existing link in <code>.claude/skills</code>.
             </p>
             <CodeExample
-              label="Registrar una skill del repositorio en Codex"
+              label="Register a repository skill in Codex"
               lines={['ln -s ../../skills/nombre-de-la-skill .agents/skills/nombre-de-la-skill']}
             />
           </GuideSection>
 
           <GuideSection section={sections['instalacion']}>
             <p>
-              Para una instalación nueva, usa Docker Compose v2 y ejecuta los comandos desde la raíz
-              del repositorio. Prepara <code>.env.docker</code> a partir de{' '}
-              <code>.env.docker.example</code>. Configura PostgreSQL, los orígenes del editor y de
-              la vista previa, y dos secretos independientes para Better Auth y el renderer.
+              For a new installation, use Docker Compose v2 and run commands from the repository
+              root. Prepare <code>.env.docker</code> from{' '}
+              <code>.env.docker.example</code>. Configure PostgreSQL, the editor and preview origins,
+              and two independent secrets for Better Auth and the renderer.
             </p>
             <CodeExample
-              label="Construir, migrar e iniciar Studio"
+              label="Build, migrate, and start Studio"
               lines={[
                 'docker compose --env-file .env.docker build',
                 'docker compose --env-file .env.docker up -d --wait postgres',
@@ -453,22 +453,22 @@ export default function DocumentationPage() {
               ]}
             />
             <p>
-              Abre <code>http://app.video-wizard.localhost:3000</code>. Si el seed generó la
-              contraseña de <code>demo@video-wizard.local</code>, búscala en el archivo privado{' '}
-              <code>.studio/bootstrap-user.json</code>. Para usar el CLI o el MCP desde el host,
-              instala Node y pnpm, y ejecuta <code>pnpm install --frozen-lockfile</code>.
+              Open <code>http://app.video-wizard.localhost:3000</code>. If the seed generated a
+              password for <code>demo@video-wizard.local</code>, find it in the private file{' '}
+              <code>.studio/bootstrap-user.json</code>. To use the CLI or MCP from the host,
+              install Node and pnpm, then run <code>pnpm install --frozen-lockfile</code>.
             </p>
             <p>
-              Whisper local requiere que el procesador disponga del modelo base. Reserva la clave de
-              OpenAI para las herramientas que llaman al proveedor. En instalaciones existentes,
-              sigue la guía de migración y respaldo antes de actualizar.
+              Local Whisper requires the base model on the processing service. Use the OpenAI key
+              for tools that call the provider. For existing installations, follow the migration
+              and backup guide before upgrading.
             </p>
             <ul className={styles.inlineLinks}>
               <li>
-                <a href={guide + 'DOCKER_SETUP.md'}>Instalación con Docker</a>
+                <a href={guide + 'DOCKER_SETUP.md'}>Docker installation</a>
               </li>
               <li>
-                <a href={guide + 'authentication.md'}>Configuración, migraciones y servicios</a>
+                <a href={guide + 'authentication.md'}>Configuration, migrations, and services</a>
               </li>
             </ul>
           </GuideSection>
@@ -476,42 +476,42 @@ export default function DocumentationPage() {
           <GuideSection section={sections['diagnostico']}>
             <div className={styles.questions}>
               <details>
-                <summary>El CLI devuelve HTTP 401</summary>
+                <summary>The CLI returns HTTP 401</summary>
                 <p>
-                  Ejecuta <code>pnpm clip login</code> para el mismo origen y reinicia{' '}
-                  <code>watch</code>. Usa los mismos directorios y configuración para recuperar el
-                  estado de los trabajos previos.
+                  Run <code>pnpm clip login</code> for the same origin and restart{' '}
+                  <code>watch</code>. Use the same directories and configuration to recover
+                  the state of previous jobs.
                 </p>
               </details>
               <details>
-                <summary>Studio no encuentra mi video local</summary>
+                <summary>Studio cannot find my local video</summary>
                 <p>
-                  Comprueba que la ruta está dentro del subdirectorio de tu cuenta en{' '}
-                  <code>STUDIO_CLI_IMPORT_DIR</code> y que el servicio web puede leerla. Si usas
-                  Docker, comprueba el montaje y la ruta dentro del contenedor.
+                  Check that the path is within your account subdirectory in{' '}
+                  <code>STUDIO_CLI_IMPORT_DIR</code> and that the web service can read it. If using
+                  Docker, check the mount and path inside the container.
                 </p>
               </details>
               <details>
-                <summary>Una exportación sigue pendiente</summary>
+                <summary>An export is still pending</summary>
                 <p>
-                  Revisa <Link href="/jobs">Actividad</Link> para ver el estado o error. Si se queda
-                  en cola, comprueba el worker y el renderer. Con CLI, repite el mismo comando para
-                  consultar o recuperar el trabajo guardado.
+                  Check <Link href="/jobs">Activity</Link> for the status or error. If it remains
+                  queued, check the worker and renderer. With the CLI, repeat the same command to
+                  check or recover the saved job.
                 </p>
               </details>
               <details>
-                <summary>El agente no puede leer el contexto</summary>
+                <summary>The agent cannot read the context</summary>
                 <p>
-                  Comprueba que la solicitud sigue activa, que el UUID corresponde a la solicitud
-                  despachada y que el MCP usa el directorio privado del companion. Si la solicitud
-                  terminó o caducó, despacha otra y actualiza la configuración.
+                  Check that the request is active, its UUID matches the dispatched request,
+                  and MCP uses the companion’s private directory. If the request has finished or
+                  expired, dispatch another and update the configuration.
                 </p>
               </details>
             </div>
             <p>
-              Si el problema continúa,{' '}
-              <a href={source + '/issues'}>consulta o abre una incidencia</a> con la acción, el
-              error y los pasos para reproducirlo. Evita incluir credenciales y archivos privados.
+              If the problem continues,{' '}
+              <a href={source + '/issues'}>view or open an issue</a> with the action,
+              error, and steps to reproduce it. Do not include credentials or private files.
             </p>
           </GuideSection>
         </main>
@@ -519,7 +519,7 @@ export default function DocumentationPage() {
 
       <footer className={styles.footer}>
         <span>Video Wizard</span>
-        <a href="#inicio">Volver arriba</a>
+        <a href="#inicio">Back to top</a>
       </footer>
     </div>
   );

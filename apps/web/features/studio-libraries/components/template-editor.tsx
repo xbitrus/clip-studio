@@ -30,7 +30,7 @@ const basic: TemplateStructure = {
         {
           type: 'text',
           id: 'titulo',
-          text: 'Titular',
+          text: 'Headline',
           startMs: 0,
           endMs: 3000,
           endAnchor: 'scene-end',
@@ -47,18 +47,18 @@ function targets(s: TemplateStructure, components: EntryOf<'component'>[]) {
   for (const [i, scene] of s.scenes.entries()) {
     const sceneId = scene.id;
     const add = (label: string, target: TemplateSlot, type: Field['type'] = 'string') =>
-      options.push({ label: 'Escena ' + (i + 1) + ' · ' + label, target, type });
-    add('Titular', { field: 'headline', sceneId });
-    add('Narración', { field: 'narration', sceneId });
+      options.push({ label: 'Scene ' + (i + 1) + ' · ' + label, target, type });
+    add('Headline', { field: 'headline', sceneId });
+    add('Narration', { field: 'narration', sceneId });
     for (const [j, l] of scene.layers.entries()) {
       const layerId = l.id,
         location = { sceneId, layerId },
-        prefix = 'Capa ' + (j + 1) + ' · ';
-      if (l.type === 'text') add(prefix + 'Texto', { ...location, field: 'text' });
+        prefix = 'Layer ' + (j + 1) + ' · ';
+      if (l.type === 'text') add(prefix + 'Text', { ...location, field: 'text' });
       if (l.type === 'captions')
         for (const [k, c] of l.cues.entries())
-          add(prefix + 'Subtítulo ' + (k + 1), { ...location, cueId: c.id, field: 'caption' });
-      if ('assetId' in l) add(prefix + 'Recurso', { ...location, field: 'asset' });
+          add(prefix + 'Caption ' + (k + 1), { ...location, cueId: c.id, field: 'caption' });
+      if ('assetId' in l) add(prefix + 'Asset', { ...location, field: 'asset' });
       if (l.type === 'component') {
         const e = components.find((row) => keyOf(row) === keyOf(l.componentRef));
         for (const [key, def] of Object.entries(e ? manifestFields(e.manifest) : {}))
@@ -116,11 +116,11 @@ export function TemplateEditor({
       onSubmit={(e) => {
         e.preventDefault();
         if (raw !== null) {
-          setError('Aplica los cambios de estructura antes de publicar.');
+          setError('Apply structure changes before publishing.');
           return;
         }
         if (new Set(bindings.map((b) => b.name.trim())).size !== bindings.length) {
-          setError('Cada campo necesita un nombre distinto.');
+          setError('Each field needs a unique name.');
           return;
         }
         setError('');
@@ -148,14 +148,14 @@ export function TemplateEditor({
       }}
     >
       {identity.fields}
-      <p>Motor · {engineName[engine]}</p>
+      <p>Engine · {engineName[engine]}</p>
       <fieldset>
-        <legend>Secuencia</legend>
+        <legend>Sequence</legend>
         {structure.scenes.map((s, i) => (
           <div key={s.id} className="library-sequence">
-            <strong>Escena {i + 1}</strong>
+            <strong>Scene {i + 1}</strong>
             <small>
-              {s.durationMs} ms · {s.layers.length} capas
+              {s.durationMs} ms · {s.layers.length} layers
             </small>
             {i > 0 && (
               <button
@@ -168,15 +168,15 @@ export function TemplateEditor({
                   setStructure({ ...structure, scenes });
                 }}
               >
-                Subir escena
+                Move scene up
               </button>
             )}
           </div>
         ))}
         <details>
-          <summary>Editar estructura de escenas y capas</summary>
+          <summary>Edit scene and layer structure</summary>
           <label>
-            Secuencia, lienzo y audio (JSON)
+            Sequence, canvas, and audio (JSON)
             <textarea
               rows={9}
               value={
@@ -210,22 +210,22 @@ export function TemplateEditor({
                 setRaw(null);
                 setError('');
               } catch {
-                setError('Revisa los identificadores, dimensiones e intervalos de la estructura.');
+                setError('Check the structure identifiers, dimensions, and time ranges.');
               }
             }}
           >
-            Aplicar estructura
+            Apply structure
           </button>
         </details>
       </fieldset>
       <fieldset>
-        <legend>Campos de contenido</legend>
+        <legend>Content fields</legend>
         {bindings.map((b, i) => {
           const selected = options.findIndex((o) => sameTarget(o.target, b.target));
           return (
             <div key={i} className="library-slot">
               <label>
-                Nombre del campo
+                Field name
                 <input
                   required
                   value={b.name}
@@ -233,7 +233,7 @@ export function TemplateEditor({
                 />
               </label>
               <label>
-                Destino
+                Target
                 <select
                   required
                   value={selected < 0 ? '' : selected}
@@ -243,7 +243,7 @@ export function TemplateEditor({
                   }}
                 >
                   <option disabled value="">
-                    Selecciona un destino
+                    Select a target
                   </option>
                   {options.map((o, j) => (
                     <option key={j} value={j}>
@@ -258,14 +258,14 @@ export function TemplateEditor({
                   checked={!!b.field.required}
                   onChange={(e) => update(i, { field: { ...b.field, required: e.target.checked } })}
                 />
-                Obligatorio
+                Required
               </label>
               <button
                 type="button"
                 className="edit-button"
                 onClick={() => setBindings(bindings.filter((_, j) => i !== j))}
               >
-                Quitar campo
+                Remove field
               </button>
             </div>
           );
@@ -285,11 +285,11 @@ export function TemplateEditor({
               ]);
           }}
         >
-          Añadir campo
+          Add field
         </button>
       </fieldset>
       {error && <p role="alert">{error}</p>}
-      <button className="studio-primary">Publicar plantilla</button>
+      <button className="studio-primary">Publish template</button>
     </form>
   );
 }
@@ -336,17 +336,17 @@ export function InstantiateForm({ entry }: { entry: EntryOf<'template'> }) {
         } catch (cause) {
           setError(
             cause instanceof SyntaxError
-              ? 'El campo necesita un valor JSON válido.'
+              ? 'The field needs a valid JSON value.'
               : cause instanceof Error
                 ? cause.message
-                : 'No se pudo crear el proyecto.'
+                : 'Could not create the project.'
           );
         } finally {
           setBusy(false);
         }
       }}
     >
-      <p>Motor · {engineName[entry.engine]}</p>
+      <p>Engine · {engineName[entry.engine]}</p>
       {Object.entries(entry.manifest.props).map(([key, def]) => {
         const slot = entry.structure?.slots[key];
         const s = entry.structure;
@@ -372,21 +372,21 @@ export function InstantiateForm({ entry }: { entry: EntryOf<'template'> }) {
         return (
           <label key={key}>
             {key}
-            {def.required ? ' (obligatorio)' : ''}
+            {def.required ? ' (required)' : ''}
             <input
               name={'slot-' + key}
               required={def.required}
               placeholder={
-                def.type === 'string' ? 'Usar contenido de la plantilla' : def.type + ' (JSON)'
+                def.type === 'string' ? 'Use template content' : def.type + ' (JSON)'
               }
             />
           </label>
         );
       })}
       <label>
-        Estilo inicial
+        Initial style
         <select value={style} onChange={(e) => setStyle(e.target.value)}>
-          <option value="">Usar el de la plantilla</option>
+          <option value="">Use template default</option>
           {styles.entries.map((e) => (
             <option value={keyOf(e)} key={keyOf(e)}>
               {e.name} · v{e.version}
@@ -395,9 +395,9 @@ export function InstantiateForm({ entry }: { entry: EntryOf<'template'> }) {
         </select>
       </label>
       <label>
-        Marca inicial
+        Initial brand
         <select value={brand} onChange={(e) => setBrand(e.target.value)}>
-          <option value="">Sin marca</option>
+          <option value="">No brand</option>
           {brands.entries.map((e) => (
             <option value={keyOf(e)} key={keyOf(e)}>
               {e.name} · v{e.version}
@@ -406,14 +406,14 @@ export function InstantiateForm({ entry }: { entry: EntryOf<'template'> }) {
         </select>
       </label>
       <button className="studio-primary" disabled={busy}>
-        Crear proyecto desde plantilla
+        Create project from template
       </button>
       {error && <p role="alert">{error}</p>}
       {result && (
         <p role="status">
-          Proyecto creado.{' '}
+          Project created.{' '}
           <Link href={'/designer/' + result.document.id} className="underline">
-            Abrir proyecto
+            Open project
           </Link>
         </p>
       )}

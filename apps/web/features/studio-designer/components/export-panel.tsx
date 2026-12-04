@@ -5,12 +5,12 @@ import { projectRequest, projectsUrl } from '@/features/studio-projects/project-
 import type { ExportJob } from '@/server/services/studio/export-service';
 
 const labels = {
-  queued: 'En cola',
-  running: 'Exportando',
-  cancelling: 'Cancelando',
-  cancelled: 'Cancelada',
-  completed: 'Completada',
-  failed: 'Fallida',
+  queued: 'Queued',
+  running: 'Exporting',
+  cancelling: 'Cancelling',
+  cancelled: 'Cancelled',
+  completed: 'Completed',
+  failed: 'Failed',
 };
 const active = (job: ExportJob) => ['queued', 'running', 'cancelling'].includes(job.status);
 
@@ -51,7 +51,7 @@ export function ExportPanel({
         if (jobs.some(active)) timer = setTimeout(() => void load(), 1000);
       } catch (e) {
         if (abort.signal.aborted) return;
-        setReadError(e instanceof Error ? e.message : 'No se pudieron cargar las exportaciones.');
+        setReadError(e instanceof Error ? e.message : 'Could not load exports.');
         timer = setTimeout(() => void load(), retryDelay);
         retryDelay = Math.min(8000, retryDelay * 2);
       }
@@ -69,7 +69,7 @@ export function ExportPanel({
     setBusy(true);
     try {
       const target = !job && prepare ? await prepare() : { revision };
-      if (!target) throw new Error('No se pudo guardar el proyecto para exportar.');
+      if (!target) throw new Error('Could not save the project for export.');
       if (!job && admission.current?.revision !== target.revision)
         admission.current = { revision: target.revision, key: crypto.randomUUID() };
       const item = await projectRequest<ExportJob>(
@@ -91,7 +91,7 @@ export function ExportPanel({
       setItems((prev) => [item, ...prev.filter((old) => old.id !== item.id)]);
       refresh((v) => v + 1);
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'No se pudo actualizar la exportación.');
+      setError(e instanceof Error ? e.message : 'Could not update the export.');
     } finally {
       actionPending.current = false;
       setBusy(false);
@@ -99,7 +99,7 @@ export function ExportPanel({
   }
   return (
     <details className="edit-panel" onToggle={(e) => setOpen(e.currentTarget.open)}>
-      <summary className="cursor-pointer">Exportaciones</summary>
+      <summary className="cursor-pointer">Exports</summary>
       <div className="edit-actions">
         <button
           type="button"
@@ -107,25 +107,25 @@ export function ExportPanel({
           disabled={busy || disabled}
           onClick={() => void action()}
         >
-          {dirty ? 'Guardar y exportar' : 'Exportar revisión guardada'}
+          {dirty ? 'Save and export' : 'Export saved revision'}
         </button>
-        <span className="edit-note">Revisión {revision.slice(0, 8)}</span>
+        <span className="edit-note">Revision {revision.slice(0, 8)}</span>
       </div>
       {(error || readError) && <p role="alert">{error || readError}</p>}
       <ol>
         {items.map((job) => (
           <li key={job.id} className="edit-section">
             <strong>
-              {job.engine === 'remotion' ? 'Remotion' : 'HyperFrames'} · Revisión{' '}
+              {job.engine === 'remotion' ? 'Remotion' : 'HyperFrames'} · Revision{' '}
               {job.revision.slice(0, 8)}
             </strong>
             <p role="status">
               {labels[job.status]}
-              {job.revision !== revision ? ' · Revisión anterior' : ''}
+              {job.revision !== revision ? ' · Previous revision' : ''}
             </p>
             {job.status === 'running' && (
               <progress
-                aria-label={'Progreso de la exportación ' + job.id.slice(0, 8)}
+                aria-label={'Export progress ' + job.id.slice(0, 8)}
                 max={100}
                 value={job.progress}
               />
@@ -137,7 +137,7 @@ export function ExportPanel({
                 disabled={busy}
                 onClick={() => void action(job)}
               >
-                Cancelar exportación
+                Cancel export
               </button>
             )}
             {job.error && <p>{job.error}</p>}
@@ -146,10 +146,10 @@ export function ExportPanel({
                 {job.artifacts.map((a) => (
                   <a className="edit-button" key={a.name} href={a.url} download>
                     {a.name === 'video.mp4'
-                      ? 'Descargar MP4'
+                      ? 'Download MP4'
                       : a.name === 'manifest.json'
                         ? 'Manifiesto'
-                        : 'Captura ' + a.name.slice(6, -4) + ' ms'}
+                        : 'Frame ' + a.name.slice(6, -4) + ' ms'}
                   </a>
                 ))}
               </div>

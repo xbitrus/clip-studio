@@ -30,7 +30,7 @@ export function BrandEditor({
   const [color, setColor] = useState(fieldText(palette.accent, '#FF6A3D')),
     [useColor, setUseColor] = useState(!!palette.accent || !entry),
     [font, setFont] = useState(fieldText(display.fontFamily, ''));
-  const extraColors = { background: 'Fondo', foreground: 'Texto', surface: 'Superficie' };
+  const extraColors = { background: 'Background', foreground: 'Text', surface: 'Surface' };
   const [extra, setExtra] = useState<Record<string, string>>(
     Object.fromEntries(
       Object.keys(extraColors).flatMap((k) =>
@@ -77,17 +77,17 @@ export function BrandEditor({
       {identity.fields}
       <label className="library-check">
         <input type="checkbox" checked={useColor} onChange={(e) => setUseColor(e.target.checked)} />
-        Aplicar acento de marca
+        Apply brand accent
       </label>
       {useColor && (
         <label>
-          Color de acento
+          Accent color
           <input type="color" value={color} onChange={(e) => setColor(e.target.value)} />
         </label>
       )}
       <details>
-        <summary>Colores adicionales</summary>
-        <p>Se aplican cuando el estilo admite el color de marca.</p>
+        <summary>Additional colors</summary>
+        <p>Applied when the style supports the brand color.</p>
         {Object.entries(extraColors).map(([k, label]) => (
           <div key={k}>
             <label className="library-check">
@@ -101,7 +101,7 @@ export function BrandEditor({
                   })
                 }
               />
-              Usar {label.toLowerCase()}
+              Use {label.toLowerCase()}
             </label>
             {extra[k] && (
               <label>
@@ -124,29 +124,29 @@ export function BrandEditor({
         }}
       />
       <label>
-        Fuente de marca
+        Brand font
         <select value={font} onChange={(e) => setFont(e.target.value)}>
-          <option value="">Heredar del estilo</option>
+          <option value="">Inherit from style</option>
           {[...new Set(fonts.map((f) => f.family))].map((f) => (
             <option key={f}>{f}</option>
           ))}
         </select>
       </label>
       <fieldset>
-        <legend>Logos y variantes</legend>
+        <legend>Logos and variants</legend>
         <ul>
           {logos.map((l, i) => (
             <li key={i}>
               {l.name}{' '}
               <button type="button" onClick={() => setLogos(logos.filter((_, j) => i !== j))}>
-                Quitar
+                Remove
               </button>
             </li>
           ))}
         </ul>
-        <AssetField label="Imagen del logo" media="image" value={logoId} onChange={setLogoId} />
+        <AssetField label="Logo image" media="image" value={logoId} onChange={setLogoId} />
         <label>
-          Nombre de la variante
+          Variant name
           <input value={variant} onChange={(e) => setVariant(e.target.value)} />
         </label>
         <button
@@ -159,11 +159,11 @@ export function BrandEditor({
             setLogoId('');
           }}
         >
-          Añadir variante
+          Add variant
         </button>
       </fieldset>
       <label>
-        Nota de tono
+        Tone note
         <textarea
           rows={3}
           maxLength={4000}
@@ -171,7 +171,7 @@ export function BrandEditor({
           onChange={(e) => setTone(e.target.value)}
         />
       </label>
-      <button className="studio-primary">Publicar marca</button>
+      <button className="studio-primary">Publish brand</button>
     </form>
   );
 }

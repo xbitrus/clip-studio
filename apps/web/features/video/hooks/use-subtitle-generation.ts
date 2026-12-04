@@ -213,7 +213,7 @@ export function useSubtitleGeneration(options?: UseSubtitleGenerationOptions) {
         throw new Error('Transcription finished but no subtitles were returned');
       }
       if (!isSourceDurationMs(result.sourceDurationMs)) {
-        throw new Error('La transcripción terminó sin devolver la duración del video de origen');
+        throw new Error('Transcription finished without returning the source video duration');
       }
 
       updateState({
@@ -246,7 +246,7 @@ export function useSubtitleGeneration(options?: UseSubtitleGenerationOptions) {
     const operation = workspaceIdentity();
     if (!state.sourceAssetId || state.sourceDurationMs === null) {
       updateState({
-        error: 'No hay un video de origen disponible',
+        error: 'No source video is available',
         currentStep: 'error',
       });
       return;

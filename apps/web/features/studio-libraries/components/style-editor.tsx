@@ -15,10 +15,10 @@ const familyNames = {
   'noticias-modern-editorial': 'Modern Editorial',
 };
 const colorNames = {
-  background: 'Fondo',
-  foreground: 'Texto',
-  accent: 'Acento',
-  surface: 'Superficie',
+  background: 'Background',
+  foreground: 'Text',
+  accent: 'Accent',
+  surface: 'Surface',
 };
 export function StyleEditor({
   entry,
@@ -74,7 +74,7 @@ export function StyleEditor({
     >
       {identity.fields}
       <label>
-        Familia visual
+        Visual family
         <select value={family} onChange={(e) => setFamily(e.target.value as typeof family)}>
           {StyleFamilySchema.shape.id.options.map((id) => (
             <option value={id} key={id}>
@@ -84,7 +84,7 @@ export function StyleEditor({
         </select>
       </label>
       <fieldset className="library-colors">
-        <legend>Paleta</legend>
+        <legend>Palette</legend>
         {(Object.keys(colors) as (keyof typeof colors)[]).map((role) => (
           <label key={role}>
             {colorNames[role]}
@@ -97,7 +97,7 @@ export function StyleEditor({
         ))}
       </fieldset>
       <details>
-        <summary>Valores que puede aplicar una marca</summary>
+        <summary>Values a brand can apply</summary>
         {StudioBrandRoleSchema.options.map((role) => (
           <label key={role} className="library-check">
             <input
@@ -108,7 +108,7 @@ export function StyleEditor({
               }
             />
             {role === 'typography.display.fontFamily'
-              ? 'Fuente del título'
+              ? 'Title font'
               : colorNames[role.substring(7) as keyof typeof colorNames]}
           </label>
         ))}
@@ -121,7 +121,7 @@ export function StyleEditor({
         }}
       />
       <label>
-        Tipografía del título
+        Title typography
         <select value={font} onChange={(e) => setFont(e.target.value)}>
           {[...new Set(['sans-serif', ...fonts.map((f) => f.family)])].map((f) => (
             <option key={f}>{f}</option>
@@ -130,7 +130,7 @@ export function StyleEditor({
       </label>
       <div className="library-pair">
         <label>
-          Peso
+          Weight
           <input
             type="number"
             min="1"
@@ -141,7 +141,7 @@ export function StyleEditor({
           />
         </label>
         <label>
-          Tamaño (% del ancho)
+          Size (% of width)
           <input
             type="number"
             min=".1"
@@ -154,7 +154,7 @@ export function StyleEditor({
         </label>
       </div>
       <label>
-        Interlineado
+        Line height
         <input
           type="number"
           min=".5"
@@ -166,13 +166,13 @@ export function StyleEditor({
         />
       </label>
       <details>
-        <summary>Referencia de diseño archivada</summary>
+        <summary>Archived design reference</summary>
         <label>
-          Documento de referencia
+          Reference document
           <textarea rows={6} value={archive} onChange={(e) => setArchive(e.target.value)} />
         </label>
       </details>
-      <button className="studio-primary">Publicar estilo</button>
+      <button className="studio-primary">Publish style</button>
     </form>
   );
 }

@@ -28,18 +28,18 @@ export async function projectRequest<T>(url: string, options?: RequestInit): Pro
   try {
     response = await authenticatedFetch(url, { cache: 'no-store', ...options });
   } catch {
-    throw new ProjectRequestError('No se pudo conectar con el estudio.');
+    throw new ProjectRequestError('Could not connect to the studio.');
   }
   const body:
     | { success: true; data: T }
     | { success: false; error: string; current?: ProjectRecord } = await response
     .json()
-    .catch(() => ({ success: false, error: 'El estudio devolvió una respuesta inesperada.' }));
+    .catch(() => ({ success: false, error: 'The studio returned an unexpected response.' }));
   if (!body.success)
     throw new ProjectRequestError(
       body.error,
       response.status === 409 ? (body.current ?? null) : null
     );
-  if (!response.ok) throw new ProjectRequestError('No se pudo completar la solicitud.');
+  if (!response.ok) throw new ProjectRequestError('Could not complete the request.');
   return body.data;
 }

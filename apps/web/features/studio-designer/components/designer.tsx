@@ -30,19 +30,19 @@ import { ProposalReview } from './proposal-review';
 import { PreviewPanel } from './preview-panel';
 
 const statusLabels = {
-  saved: 'Guardado',
-  dirty: 'Cambios sin guardar',
-  saving: 'Guardando…',
-  error: 'Error de guardado',
-  conflict: 'Conflicto de revisiones',
-  loading: 'Cargando…',
+  saved: 'Saved',
+  dirty: 'Unsaved changes',
+  saving: 'Saving…',
+  error: 'Save error',
+  conflict: 'Revision conflict',
+  loading: 'Loading…',
 };
 
 function TitleField({ title, onTitle }: { title: string; onTitle: (title: string) => void }) {
   const [invalid, setInvalid] = useState<string | null>(null);
   return (
     <div className="designer-title">
-      <label htmlFor="designer-title">Título del proyecto</label>
+      <label htmlFor="designer-title">Project title</label>
       <input
         id="designer-title"
         value={invalid ?? title}
@@ -60,7 +60,7 @@ function TitleField({ title, onTitle }: { title: string; onTitle: (title: string
         }}
         onBlur={() => setInvalid(null)}
       />
-      {invalid !== null && <span id="title-error">Escribe un título para guardar el cambio.</span>}
+      {invalid !== null && <span id="title-error">Enter a title to save the change.</span>}
     </div>
   );
 }
@@ -161,8 +161,8 @@ export function Designer({
       } catch {
         return window.confirm(
           session.recoveryError
-            ? 'No se pudo conservar una copia local. ¿Quieres salir con cambios sin guardar?'
-            : 'El borrador queda en este navegador. ¿Quieres salir sin guardarlo en el proyecto?'
+            ? 'Could not keep a local copy. Leave with unsaved changes?'
+            : 'The draft remains in this browser. Leave without saving it to the project?'
         );
       }
     }
@@ -170,7 +170,7 @@ export function Designer({
     toast.dismiss(recoveryNotice);
     function offerRecovery() {
       toast.warning(
-        'El navegador cambió de página. Tu borrador sigue disponible en esta pestaña.',
+        'The browser changed pages. Your draft is still available in this tab.',
         {
           id: recoveryNotice,
           duration: 15000,
@@ -179,7 +179,7 @@ export function Designer({
               className="font-semibold underline"
               href={'/designer/' + encodeURIComponent(projectId)}
             >
-              Reabrir borrador
+              Reopen draft
             </Link>
           ),
         }
@@ -229,8 +229,8 @@ export function Designer({
   }, [hasUnsavedChanges, save, router, projectId, retainDraft, session.recoveryError]);
   if (!draft || !saved)
     return (
-      <section lang="es" className="studio-workspace">
-        <p role="status">Abriendo proyecto…</p>
+      <section lang="en" className="studio-workspace">
+        <p role="status">Opening project…</p>
       </section>
     );
   const canSave = ['dirty', 'error', 'saving'].includes(session.status);
@@ -284,15 +284,15 @@ export function Designer({
     }
   }
   return (
-    <section lang="es" className="studio-workspace">
+    <section lang="en" className="studio-workspace">
       <div className="studio-crumb">
         <Link href="/projects">
           <ArrowLeft size={15} />
-          Proyectos
+          Projects
         </Link>
         {shortsSource && (
           <Link href={'/shorts?source=' + encodeURIComponent(shortsSource)}>
-            <ArrowLeft size={15} /> Volver a los fragmentos
+            <ArrowLeft size={15} /> Back to clips
           </Link>
         )}
       </div>
@@ -301,13 +301,13 @@ export function Designer({
         <div className="designer-actions">
           <span className="save-status" role="status">
             {session.status === 'saved' && <Check size={15} />}
-            {session.replacingAudio ? 'Guardando la toma…' : statusLabels[session.status]}
+            {session.replacingAudio ? 'Saving take…' : statusLabels[session.status]}
           </span>
           <button
             type="button"
             className="studio-icon"
-            aria-label="Deshacer"
-            title="Deshacer"
+            aria-label="Undo"
+            title="Undo"
             onClick={undo}
             disabled={session.replacingAudio || !session.canUndo}
           >
@@ -316,8 +316,8 @@ export function Designer({
           <button
             type="button"
             className="studio-icon"
-            aria-label="Rehacer"
-            title="Rehacer"
+            aria-label="Redo"
+            title="Redo"
             onClick={redo}
             disabled={session.replacingAudio || !session.canRedo}
           >
@@ -330,7 +330,7 @@ export function Designer({
             onClick={() => void save().catch(() => {})}
           >
             <Save size={16} />
-            Guardar
+            Save
           </button>
           <ExportPanel
             key={saved.document.id}
@@ -373,12 +373,12 @@ export function Designer({
       )}
       {session.candidates.length > 0 && (
         <details className="studio-warning" open>
-          <summary>Borradores locales disponibles</summary>
+          <summary>Local drafts available</summary>
           <ul>
             {session.candidates.map((entry) => (
               <li key={entry.stamp} className="flex flex-wrap gap-2 items-center">
                 <span>
-                  {entry.draft.title} · {new Date(entry.updatedAt).toLocaleString('es')} ·{' '}
+                  {entry.draft.title} · {new Date(entry.updatedAt).toLocaleString('en')} ·{' '}
                   {entry.base.revision.slice(0, 8)}
                 </span>
                 <button
@@ -386,7 +386,7 @@ export function Designer({
                   disabled={session.hasUnsavedChanges() || session.resolving}
                   onClick={() => session.recover(entry)}
                 >
-                  Recuperar borrador
+                  Recover draft
                 </button>
               </li>
             ))}
@@ -423,7 +423,7 @@ export function Designer({
         onRestore={(target) => {
           if (
             session.hasUnsavedChanges() &&
-            !window.confirm('¿Descartar el borrador abierto y restaurar esta revisión?')
+            !window.confirm('Discard the open draft and restore this revision?')
           )
             return;
           void session.resolveDocument('restore', { targetRevision: target }).catch(() => {});
@@ -440,7 +440,7 @@ export function Designer({
       )}
       {timingIssues.length > 0 && (
         <div className="studio-warning" role="status">
-          <strong>Exportación bloqueada por intervalos fuera de rango.</strong>
+          <strong>Export is blocked by out-of-range timings.</strong>
           <ul>
             {timingIssues.map((d, i) => (
               <li key={i}>
@@ -453,7 +453,7 @@ export function Designer({
       <div className="designer-layout" inert={session.replacingAudio || session.resolving}>
         <div className="preview-column">
           <div className="preview-bar">
-            <h2>Vista previa</h2>
+            <h2>Preview</h2>
             <div className="flex flex-wrap items-center gap-2">
               <span>{engineName[draft.engine]}</span>
               <button
@@ -462,7 +462,7 @@ export function Designer({
                 disabled={!handle}
                 onClick={() => handle?.play()}
               >
-                Reproducir
+                Play
               </button>
               <button
                 type="button"
@@ -470,7 +470,7 @@ export function Designer({
                 disabled={!handle}
                 onClick={() => handle?.pause()}
               >
-                Pausar
+                Pause
               </button>
             </div>
           </div>
@@ -489,7 +489,7 @@ export function Designer({
               max={Math.max(0, draft.durationMs - 1)}
               step={1}
               value={selection.timeMs}
-              aria-label="Posición de reproducción"
+              aria-label="Playback position"
               aria-valuetext={timeLabel(selection.timeMs)}
               disabled={!handle}
               onChange={(event) => seek(Number(event.target.value))}
@@ -527,7 +527,7 @@ export function Designer({
         </div>
         <aside className="designer-details">
           <details className="edit-panel" open={!layer}>
-            <summary>Configuración del proyecto</summary>
+            <summary>Project settings</summary>
             <TitleField
               title={draft.title}
               onTitle={(title) => session.dispatch({ type: 'set-title', title })}
