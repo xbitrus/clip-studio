@@ -117,7 +117,7 @@ describe.skipIf(import.meta.env.MODE !== 'exports')(
         '--mount',
         'type=bind,source=' + stage + ',target=/var/staging',
         ...mounts,
-        process.env.STUDIO_EXPORT_TEST_IMAGE || 'video-wizard-renderer:local',
+        process.env.STUDIO_EXPORT_TEST_IMAGE || 'clip-studio-renderer:local',
       ]);
       launched = true;
       const base = 'http://' + docker(['port', container, '3001/tcp']);

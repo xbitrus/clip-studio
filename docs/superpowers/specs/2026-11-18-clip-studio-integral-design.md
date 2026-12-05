@@ -1,4 +1,4 @@
-# Video Wizard · editor integral con asistentes y motores seleccionables
+# Clip Studio · editor integral con asistentes y motores seleccionables
 
 Estado: aprobado por Carlos en esta conversación el 18 de noviembre de 2026; listo para planificación.
 
@@ -6,7 +6,7 @@ Revisión independiente: sin decisiones importantes pendientes para planificar t
 
 ## 1. Intención y decisiones del usuario
 
-La base del producto será `el-frontend/video-wizard`. El objetivo es un estudio de video integral que conecte extracción de shorts, diseño visual, componentes, plantillas y generación asistida hasta obtener un video final. El boletín de noticias de IA es un caso de uso dentro del producto, no su única función.
+La base del producto será `el-frontend/clip-studio`. El objetivo es un estudio de video integral que conecte extracción de shorts, diseño visual, componentes, plantillas y generación asistida hasta obtener un video final. El boletín de noticias de IA es un caso de uso dentro del producto, no su única función.
 
 Decisiones expresadas por Carlos:
 
@@ -36,7 +36,7 @@ Los detalles señalados como «propuesta técnica» son decisiones del redactor,
 | Recursos | Videos, audio, imágenes, fuentes, transcripciones y resultados generados reutilizables |
 | Trabajos y exportaciones | Procesamiento, solicitudes, renders, estados reales, registros y archivos finales |
 
-La navegación no obliga a recorrer las áreas en orden. Las rutas actuales útiles de Video Wizard se conservan o redirigen durante la migración para evitar perder sus flujos existentes. Los nombres de rutas y el diseño exacto de navegación quedan al constructor; la interfaz nueva se redacta en español.
+La navegación no obliga a recorrer las áreas en orden. Las rutas actuales útiles de Clip Studio se conservan o redirigen durante la migración para evitar perder sus flujos existentes. Los nombres de rutas y el diseño exacto de navegación quedan al constructor; la interfaz nueva se redacta en español.
 
 ## 3. Qué representa cada biblioteca
 
@@ -126,19 +126,19 @@ Propuesta técnica: paquete compartido `video-project` con esquema validado y ve
 
 Propuesta de tiempo canónico: milisegundos enteros explícitos en el documento; conversión a frames de Remotion o segundos de HyperFrames únicamente en adaptadores. Las escenas forman una secuencia ordenada; sus capas usan tiempos locales y las pistas globales usan tiempos absolutos. Las capas pueden declarar fin fijo o seguimiento explícito del final de escena. Los timestamps de transcripción se normalizan al importar. Los intervalos deben ser válidos y su cuantización a frames no puede producir capas de duración cero. La duración total viene del documento/pistas, no del último caption.
 
-Persistencia propuesta: PostgreSQL/Drizzle de Video Wizard para proyectos, revisiones, metadatos, bibliotecas y solicitudes; archivos locales/volúmenes del despliegue para multimedia y código versionado de componentes. No guardar todos los binarios en JSON de jobs. Las exportaciones identifican revisión, motor y versiones de dependencias utilizadas.
+Persistencia propuesta: PostgreSQL/Drizzle de Clip Studio para proyectos, revisiones, metadatos, bibliotecas y solicitudes; archivos locales/volúmenes del despliegue para multimedia y código versionado de componentes. No guardar todos los binarios en JSON de jobs. Las exportaciones identifican revisión, motor y versiones de dependencias utilizadas.
 
-Migrar lo existente mediante importadores: proyecto/episodio/captions de Motion Studio y resultados de los flujos actuales de Video Wizard. La API de proyecto es la única vía de escritura para editor y asistentes; el historial no se delega a dos instancias locales independientes.
+Migrar lo existente mediante importadores: proyecto/episodio/captions de Motion Studio y resultados de los flujos actuales de Clip Studio. La API de proyecto es la única vía de escritura para editor y asistentes; el historial no se delega a dos instancias locales independientes.
 
 ## 10. Jobs, render y comprobación
 
-Reutilizar la cola persistente de Video Wizard. Separar tipos de operación: procesamiento/transcripción, solicitud al asistente, generación de recursos y render. Un estado «enviado al chat» no es «audio generado» ni «render completado».
+Reutilizar la cola persistente de Clip Studio. Separar tipos de operación: procesamiento/transcripción, solicitud al asistente, generación de recursos y render. Un estado «enviado al chat» no es «audio generado» ni «render completado».
 
 Cada render recibe una revisión inmutable. El adaptador valida, prepara, genera snapshots y ejecuta el motor, con progreso, logs, cancelación y artefactos consistentes. El resultado de una revisión anterior se conserva identificado; no reemplaza silenciosamente la exportación actual de un draft posterior. El sistema debe recuperarse de un worker interrumpido y evitar doble ejecución de efectos pagados.
 
 QA común: recursos existentes, duración/fps coherentes, fuentes disponibles, captions dentro de límites y avisos de texto fuera de área. El adaptador HyperFrames conserva check estricto/snapshots/render; Remotion incorpora comprobaciones y snapshots equivalentes apropiados a sus composiciones. La exportación válida produce un MP4 con pistas y dimensiones comprobadas.
 
-## 11. Integración en Video Wizard
+## 11. Integración en Clip Studio
 
 Se conservan Next.js, `packages/ui`, identidad, PostgreSQL, cola, servicio Remotion y procesamiento Python. Se aprovechan conceptos, estilos y contratos del editor actual; no se copia su archivo React monolítico como arquitectura definitiva.
 
@@ -169,7 +169,7 @@ Este orden no reduce el producto a un editor de noticias: organiza la construcci
 
 ## Referencias
 
-- Brief de producto: `docs/product/2026-11-18-video-wizard-estudio-integral.md`.
-- Análisis estático y fuentes del monorepo: `docs/analysis/2026-11-18-integracion-video-wizard.md`.
+- Brief de producto: `docs/product/2026-11-18-clip-studio-estudio-integral.md`.
+- Análisis estático y fuentes del monorepo: `docs/analysis/2026-11-18-integracion-clip-studio.md`.
 - Companion actual: `studio/README.md` y `studio/server/companion.mjs`.
 - Versiones analizadas del repositorio base: `main`, commit `cab50b873ca60f18e3a72106855822d31d0c3558`; revisar cambios posteriores antes de implementar.

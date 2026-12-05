@@ -24,7 +24,7 @@ it.skipIf(!run)(
   async () => {
     const evidence = resolve(
       process.env.STUDIO_NATIVE_EVIDENCE_DIR ||
-        '../../.superpowers/sdd/2026-11-18-video-wizard-03-generacion/r2-evidence'
+        '../../.superpowers/sdd/2026-11-18-clip-studio-03-generacion/r2-evidence'
     );
     await mkdir(evidence, { recursive: true });
     const workspace = await mkdtemp(join(tmpdir(), 'studio-native-'));

@@ -25,9 +25,9 @@ it.skipIf(import.meta.env.MODE !== 'r3-journey')(
     const port = reserve.address().port,
       renderPort = http.address().port;
     await new Promise((ok) => reserve.close(ok));
-    const origin = 'http://app.video-wizard.localhost:' + port,
+    const origin = 'http://app.clip-studio.localhost:' + port,
       renderer = 'http://127.0.0.1:' + renderPort,
-      preview = 'http://preview.video-wizard.localhost:' + renderPort;
+      preview = 'http://preview.clip-studio.localhost:' + renderPort;
     const secret = randomBytes(40).toString('hex'),
       fixture = await authFixture(),
       space = await mkdtemp(join(tmpdir(), 'r3-browser-')),

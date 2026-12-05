@@ -5,7 +5,7 @@ import { db } from '@/server/db';
 import { ProjectNotFoundError, ProjectService } from '@/server/services/studio/project-service';
 import { Designer } from '@/features/studio-designer/components/designer';
 
-export const metadata: Metadata = { title: 'Designer · Video Wizard' };
+export const metadata: Metadata = { title: 'Designer · Clip Studio' };
 
 export default workspacePage('/designer/[id]', async (user, { params, searchParams }) => {
   const { id } = await params;

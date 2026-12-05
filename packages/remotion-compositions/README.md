@@ -1,6 +1,6 @@
 # Remotion Compositions
 
-Shared Remotion video compositions for the Video Wizard monorepo.
+Shared Remotion video compositions for the Clip Studio monorepo.
 
 ## Features
 

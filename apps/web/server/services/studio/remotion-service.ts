@@ -34,7 +34,7 @@ export async function internal(
 ) {
   const authorization = await serviceHeaders({
     ownerId,
-    audience: 'video-wizard-renderer',
+    audience: 'clip-studio-renderer',
     ...operation,
   });
   const response = await fetch(

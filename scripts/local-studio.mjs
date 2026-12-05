@@ -116,9 +116,9 @@ async function main() {
     STUDIO_RENDER_SECRET: render.STUDIO_RENDER_SECRET,
     STUDIO_DATA_DIR: data,
     STUDIO_EXPORT_DIR: join(data, 'export-runtime'),
-    BETTER_AUTH_URL: 'http://app.video-wizard.localhost:3000',
-    STUDIO_EDITOR_ORIGIN: 'http://app.video-wizard.localhost:3000',
-    STUDIO_PREVIEW_ORIGIN: 'http://preview.video-wizard.localhost:3001',
+    BETTER_AUTH_URL: 'http://app.clip-studio.localhost:3000',
+    STUDIO_EDITOR_ORIGIN: 'http://app.clip-studio.localhost:3000',
+    STUDIO_PREVIEW_ORIGIN: 'http://preview.clip-studio.localhost:3001',
     REMOTION_SERVER_URL: 'http://127.0.0.1:3001',
     PYTHON_ENGINE_INTERNAL_URL: 'http://127.0.0.1:8000',
   };
@@ -188,7 +188,7 @@ async function main() {
       );
       console.info('Verified existing identity and ownership after migration.');
       // A second explicit seed must preserve the actual identity, hash and catalog.
-      const email = (env.SEED_USER_EMAIL || 'demo@video-wizard.local').trim().toLowerCase();
+      const email = (env.SEED_USER_EMAIL || 'demo@clip-studio.local').trim().toLowerCase();
       const seedState = async () =>
         (
           await db.query(
@@ -247,7 +247,7 @@ async function main() {
         '--detach',
         '--init',
         '--name',
-        'video-wizard-studio-renderer',
+        'clip-studio-studio-renderer',
         '--restart',
         'unless-stopped',
         '--shm-size=2g',
@@ -269,7 +269,7 @@ async function main() {
         'STUDIO_PREVIEW_ORIGIN',
         '-e',
         'RENDER_CONCURRENCY=2',
-        process.argv[3] || 'video-wizard-renderer:local',
+        process.argv[3] || 'clip-studio-renderer:local',
       ],
       env
     );

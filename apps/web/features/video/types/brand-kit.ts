@@ -50,7 +50,7 @@ export type LogoPosition = BrandKit['logoPosition'];
 /**
  * localStorage key for persisting brand kit
  */
-export const BRAND_KIT_STORAGE_KEY = 'video-wizard-brand-kit';
+export const BRAND_KIT_STORAGE_KEY = 'clip-studio-brand-kit';
 
 /**
  * Predefined font options (web-safe and commonly available)

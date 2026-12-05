@@ -9,7 +9,7 @@ function sessionPath(origin) {
   const configRoot = process.env.XDG_CONFIG_HOME;
   const directory = join(
     configRoot && isAbsolute(configRoot) ? configRoot : join(homedir(), '.config'),
-    'video-wizard'
+    'clip-studio'
   );
   return { directory, file: join(directory, 'session-' + digest(origin) + '.json') };
 }

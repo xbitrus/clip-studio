@@ -1,9 +1,9 @@
-# Renderer de Video Wizard
+# Renderer de Clip Studio
 
 Este servicio ejecuta Remotion y HyperFrames. Desde la raíz del monorepo se construye con el contexto completo para incluir las composiciones, el worker HyperFrames, FFmpeg y Chromium de Linux.
 
 ```sh
-docker build -f apps/remotion-server/Dockerfile -t video-wizard-renderer:local .
+docker build -f apps/remotion-server/Dockerfile -t clip-studio-renderer:local .
 ```
 
 El arranque con Compose monta Studio Data en modo lectura y publica 3001 en loopback. Remotion abre además un proxy efímero durante la codificación. El aislamiento de red del contenedor mantiene ese puerto fuera del host. Consulta los [pasos de instalación](../../docs/DOCKER_SETUP.md).

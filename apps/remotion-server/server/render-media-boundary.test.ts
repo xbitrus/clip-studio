@@ -93,7 +93,7 @@ it('executes an admitted job after expiry and closes the staged media host', asy
   try {
     vi.useFakeTimers({ toFake: ['Date'] });
     const token = await signServiceToken(
-      { ownerId, jobId, scope: 'render.create', audience: 'video-wizard-renderer' },
+      { ownerId, jobId, scope: 'render.create', audience: 'clip-studio-renderer' },
       { secret }
     );
     const create = () =>

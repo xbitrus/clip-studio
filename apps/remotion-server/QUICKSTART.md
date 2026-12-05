@@ -7,7 +7,7 @@ The Remotion Render Server is a standalone Express.js server that handles video 
 ## Architecture
 
 ```
-video-wizard/
+clip-studio/
 ├── apps/
 │   └── remotion-server/          # Render server application
 │       ├── server/

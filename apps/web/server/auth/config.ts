@@ -18,7 +18,7 @@ import {
 } from '../db/schema';
 import { hashPassword, verifyPassword } from '../lib/password';
 
-export const USER_AUDIENCE = 'video-wizard-api';
+export const USER_AUDIENCE = 'clip-studio-api';
 export const USER_TOKEN_SECONDS = 15 * 60;
 
 export function createAuth(database: typeof db, options: { baseURL: string; secret: string }) {
@@ -96,7 +96,7 @@ export function createAuth(database: typeof db, options: { baseURL: string; secr
         verificationUri: '/cli/authorize',
         expiresIn: '10m',
         interval: '5s',
-        validateClient: (id) => id === 'video-wizard-cli',
+        validateClient: (id) => id === 'clip-studio-cli',
         async onDeviceAuthRequest() {
           await database.delete(authDeviceCodes).where(lt(authDeviceCodes.expiresAt, new Date()));
         },

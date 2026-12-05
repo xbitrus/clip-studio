@@ -81,7 +81,7 @@ export default async function AuthorizeCliPage({
 
   return (
     <main className="mx-auto flex min-h-[60vh] w-full max-w-md flex-col justify-center gap-5 p-6">
-      <h1 className="text-2xl font-semibold">Authorize Video Wizard CLI</h1>
+      <h1 className="text-2xl font-semibold">Authorize Clip Studio CLI</h1>
       {status ? (
         <p role="status">{status}</p>
       ) : identity ? (

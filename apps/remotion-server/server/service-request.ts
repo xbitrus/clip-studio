@@ -27,7 +27,7 @@ async function serviceRequest(req: Request, scope: string, secret: string) {
   try {
     const principal = await verifyServiceToken(authorization.slice(7), {
       secret,
-      audience: 'video-wizard-renderer',
+      audience: 'clip-studio-renderer',
       scope,
     });
     const allowed = refs[scope];

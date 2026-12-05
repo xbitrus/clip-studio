@@ -53,7 +53,7 @@ async function checkAnonymousRoutes(web) {
     '/brands',
     '/assets',
     '/components',
-    '/video-wizard',
+    '/clip-studio',
     '/content-intelligence',
     '/subtitle-generator',
     '/editor/' + id,
@@ -117,7 +117,7 @@ async function checkAnonymousRoutes(web) {
 it.skipIf(import.meta.env.MODE !== 'journey')(
   'completes a private local media journey after migrating a bcrypt owner',
   async () => {
-    const image = process.env.STUDIO_TEST_RENDER_IMAGE || 'video-wizard-renderer:local';
+    const image = process.env.STUDIO_TEST_RENDER_IMAGE || 'clip-studio-renderer:local';
     const root = resolve('../..'),
       workspace = await mkdtemp(join(tmpdir(), 'studio-auth-journey-'));
     console.info('Private technical fixture evidence:', workspace);
@@ -125,8 +125,8 @@ it.skipIf(import.meta.env.MODE !== 'journey')(
     await mkdir(data);
     const fixture = await authFixture(7);
     const [webPort, pythonPort, rendererPort] = await Promise.all([port(), port(), port()]);
-    const web = 'http://app.video-wizard.localhost:' + webPort,
-      renderer = 'http://preview.video-wizard.localhost:' + rendererPort;
+    const web = 'http://app.clip-studio.localhost:' + webPort,
+      renderer = 'http://preview.clip-studio.localhost:' + rendererPort;
     // Chrome resolves *.localhost itself. Keep the Node test client independent of OS DNS.
     const lookup = dns.lookup.bind(dns);
     const localHosts = new Set([new URL(web).hostname, new URL(renderer).hostname]);

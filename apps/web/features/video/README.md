@@ -6,7 +6,7 @@ This module implements the complete video processing workflows using a screaming
 
 The video feature handles two main workflows:
 
-1. **Video Wizard** — Full pipeline: upload → transcribe → AI analysis → viral clips → render
+1. **Clip Studio** — Full pipeline: upload → transcribe → AI analysis → viral clips → render
 2. **Subtitle Generator** — Standalone: upload → transcribe → edit → render (no AI analysis)
 
 Plus cross-cutting capabilities:
@@ -69,11 +69,11 @@ features/video/
 │   └── index.ts                   # Component exports
 ├── containers/                    # Container components
 │   ├── subtitle-generator-container.tsx  # Subtitle Generator orchestrator
-│   └── video-container.tsx        # Video Wizard orchestrator
+│   └── video-container.tsx        # Clip Studio orchestrator
 ├── hooks/                         # Custom hooks
 │   ├── use-brand-kit.ts           # Brand kit state (localStorage persistence)
 │   ├── use-subtitle-generation.ts # Subtitle Generator workflow state
-│   └── use-video-processing.ts    # Video Wizard workflow state
+│   └── use-video-processing.ts    # Clip Studio workflow state
 ├── types/                         # Type definitions
 │   ├── brand-kit.ts               # BrandKit Zod schema + types
 │   ├── silence-filler.ts          # Detection types + config schema
@@ -93,10 +93,10 @@ features/video/
 ### Recommended: Using Container Component (Server Page)
 
 ```tsx
-// app/video-wizard/page.tsx (Server Component)
+// app/clip-studio/page.tsx (Server Component)
 import { VideoContainer } from '@/features/video/containers/video-container';
 
-export default function VideoWizardPage() {
+export default function ClipStudioPage() {
   return <VideoContainer />;
 }
 ```
@@ -139,7 +139,7 @@ Main container for the `/subtitle-generator` page.
 
 ### VideoContainer
 
-Main container for the `/video-wizard` page.
+Main container for the `/clip-studio` page.
 
 **Location**: `containers/video-container.tsx`
 
@@ -276,7 +276,7 @@ Manages the standalone subtitle generation workflow.
 
 ### useVideoProcessing
 
-Manages the full Video Wizard workflow.
+Manages the full Clip Studio workflow.
 
 **State**:
 

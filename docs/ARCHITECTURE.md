@@ -1,4 +1,4 @@
-# Video Wizard Architecture Overview
+# Clip Studio Architecture Overview
 
 ## High-Level Architecture
 
@@ -20,7 +20,7 @@ The Studio export queue seals a snapshot at admission. Worker leases, attempt ID
 apps/web/
 ├── app/                          # Next.js pages & API routes
 │   ├── page.tsx                  # Dashboard (/)
-│   ├── video-wizard/page.tsx     # Video Wizard
+│   ├── clip-studio/page.tsx     # Clip Studio
 │   ├── subtitle-generator/page.tsx # Subtitle Generator
 │   ├── content-intelligence/page.tsx # Content Intelligence
 │   └── api/                      # Legacy HTTP endpoints

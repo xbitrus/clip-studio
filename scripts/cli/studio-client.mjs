@@ -98,7 +98,7 @@ export function studioClient(origin, cookie, commandSignal) {
 
   return {
     async login(showUrl) {
-      const clientId = 'video-wizard-cli';
+      const clientId = 'clip-studio-cli';
       const response = await request('/api/auth/device/code', post({ client_id: clientId }), null);
       const {
         user_code: userCode,

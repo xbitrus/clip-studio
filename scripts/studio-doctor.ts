@@ -48,7 +48,7 @@ async function health(name: string, base: string, endpoint: string, expected?: s
       response.status === 200 &&
       (expected
         ? JSON.parse(response.text).status === expected
-        : response.text.includes('Video Wizard'));
+        : response.text.includes('Clip Studio'));
     return { name, available: ok, http: response.status, version: null };
   } catch {
     return { name, available: false, version: null };
@@ -74,7 +74,7 @@ async function main() {
       'Web',
       process.env.STUDIO_DOCTOR_WEB ||
         process.env.BETTER_AUTH_URL ||
-        'http://app.video-wizard.localhost:3000',
+        'http://app.clip-studio.localhost:3000',
       '/signin'
     ),
     health('Renderer', process.env.REMOTION_SERVER_URL || 'http://127.0.0.1:3001', '/health', 'ok'),

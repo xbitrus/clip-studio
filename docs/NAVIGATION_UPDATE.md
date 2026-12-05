@@ -28,7 +28,7 @@ Se ha agregado el **Subtitle Generator** a la navegación principal de la aplica
 
 - ✅ Importado icono `Subtitles` de lucide-react
 - ✅ Agregado item "Subtitle Generator" al array `navItems`
-- ✅ Posicionado entre "Video Wizard" y "Content Intelligence"
+- ✅ Posicionado entre "Clip Studio" y "Content Intelligence"
 
 **Features**:
 
@@ -41,7 +41,7 @@ Se ha agregado el **Subtitle Generator** a la navegación principal de la aplica
 ```
 Dashboard
 ├── Dashboard (/)
-├── Video Wizard (/video-wizard)
+├── Clip Studio (/clip-studio)
 ├── Subtitle Generator (/subtitle-generator) ← NUEVO
 ├── Content Intelligence (/content-intelligence)
 └── Remotion Studio (/remotion)
@@ -57,7 +57,7 @@ Bottom Navigation
 
 ```
 ┌─────────────────┬─────────────────┬─────────────────┬─────────────────┐
-│  Video Wizard   │ Subtitle Gen.   │ Content Intel.  │ Remotion Studio │
+│  Clip Studio   │ Subtitle Gen.   │ Content Intel.  │ Remotion Studio │
 │                 │                 │                 │                 │
 │  [Video Icon]   │ [Subtitles]     │ [Sparkles]      │ [Film Icon]     │
 │                 │                 │                 │                 │
@@ -71,10 +71,10 @@ Bottom Navigation
 
 ```
 ┌─────────────────────┐
-│  [Logo] Video Wizard│
+│  [Logo] Clip Studio│
 ├─────────────────────┤
 │  📊 Dashboard       │
-│  🎥 Video Wizard    │
+│  🎥 Clip Studio    │
 │  📝 Subtitle Gen.   │ ← NUEVO
 │  ✨ Content Intel.  │
 │  🎬 Remotion Studio │
@@ -92,7 +92,7 @@ Bottom Navigation
 | Ruta                    | Componente           | Descripción                         |
 | ----------------------- | -------------------- | ----------------------------------- |
 | `/`                     | Dashboard            | Página principal con cards          |
-| `/video-wizard`         | Video Wizard         | Pipeline completo de análisis       |
+| `/clip-studio`         | Clip Studio         | Pipeline completo de análisis       |
 | `/subtitle-generator`   | Subtitle Generator   | Generación de subtítulos únicamente |
 | `/content-intelligence` | Content Intelligence | Análisis de transcripción           |
 | `/remotion`             | Remotion Studio      | Estudio de composición              |
@@ -109,7 +109,7 @@ Bottom Navigation
 ### Verificar Sidebar
 
 1. En cualquier página, el sidebar debe mostrar:
-   - "Subtitle Generator" entre "Video Wizard" y "Content Intelligence"
+   - "Subtitle Generator" entre "Clip Studio" y "Content Intelligence"
    - Icono de subtítulos (📝)
 2. Click en "Subtitle Generator" debe navegar a la página
 3. Cuando estás en `/subtitle-generator`, el item debe estar resaltado (background primary)
@@ -121,11 +121,11 @@ Bottom Navigation
 └─ Todas las cards apiladas verticalmente
 
 # Tablet - md (2 columnas)
-├─ Video Wizard    ┬ Subtitle Generator
+├─ Clip Studio    ┬ Subtitle Generator
 └─ Content Intel.  ┴ Remotion Studio
 
 # Desktop - lg (4 columnas)
-├─ Video Wizard ┬ Subtitle Gen. ┬ Content Intel. ┬ Remotion
+├─ Clip Studio ┬ Subtitle Gen. ┬ Content Intel. ┬ Remotion
 ```
 
 ## Archivos Modificados

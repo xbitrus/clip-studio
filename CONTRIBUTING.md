@@ -1,6 +1,6 @@
-# Contributing to Video Wizard
+# Contributing to Clip Studio
 
-Thanks for your interest in contributing! Video Wizard is a monorepo for
+Thanks for your interest in contributing! Clip Studio is a monorepo for
 AI-powered video analysis, viral clip extraction and subtitle generation.
 This guide gets you from clone to first PR.
 
@@ -17,7 +17,7 @@ version:
 apps/
 ├── web/                      Next.js 16 + TS — UI, API routes, queue worker
 │   ├── app/                  App Router pages + /api routes
-│   ├── features/video/       Subtitle generator, video wizard hooks/components
+│   ├── features/video/       Subtitle generator, clip studio hooks/components
 │   ├── server/services/      Business logic (analysis, render, jobs, queue)
 │   ├── server/worker/        Worker loop + handler registry
 │   ├── server/db/            Drizzle schema + migrations

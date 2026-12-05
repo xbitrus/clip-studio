@@ -21,7 +21,7 @@ it('issues a separate session after browser approval and consumes the device cod
     expect(browserIdentity).toBeTruthy();
 
     const requestCode = () =>
-      server.handler(protocol('device/code', { client_id: 'video-wizard-cli' }));
+      server.handler(protocol('device/code', { client_id: 'clip-studio-cli' }));
     expect((await requestCode()).status).toBe(200);
     await fixture.pool.query(
       "UPDATE auth_device_codes SET expires_at = now() - interval '1 minute'"
@@ -38,7 +38,7 @@ it('issues a separate session after browser approval and consumes the device cod
     const exchange = () =>
       server.handler(
         protocol('device/token', {
-          client_id: 'video-wizard-cli',
+          client_id: 'clip-studio-cli',
           grant_type: 'urn:ietf:params:oauth:grant-type:device_code',
           device_code: code.device_code,
         })

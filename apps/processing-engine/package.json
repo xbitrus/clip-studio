@@ -1,5 +1,5 @@
 {
-  "name": "@video-wizard/processing-engine",
+  "name": "@clip-studio/processing-engine",
   "version": "1.0.0",
   "description": "Smart crop and video processing service using AI",
   "private": true,

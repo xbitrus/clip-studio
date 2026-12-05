@@ -1,4 +1,4 @@
-# Video Wizard - Procesamiento Automático Completo
+# Clip Studio - Procesamiento Automático Completo
 
 Flujo automatizado end-to-end: sube un video → transcripción → análisis de IA → clips virales.
 
@@ -49,7 +49,7 @@ pnpm dev
 
 Abre tu navegador en:
 ```
-http://localhost:3000/video-wizard
+http://localhost:3000/clip-studio
 ```
 
 ## 📋 Flujo de Trabajo

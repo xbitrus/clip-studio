@@ -1,4 +1,4 @@
-# Video Wizard · motores y generación Implementation Plan
+# Clip Studio · motores y generación Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
@@ -8,7 +8,7 @@
 
 **Tech Stack:** Paquetes existentes de Remotion, HyperFrames CLI fijado inicialmente en 0.8.173 como Motion Studio, GSAP local para HyperFrames, FFmpeg/ffprobe, companion F6 y cola PostgreSQL. No hace falta `@remotion/gsap` para el alcance: animaciones Remotion usan frames; una actualización coordinada futura es otra decisión.
 
-**Spec:** [Diseño aprobado](../specs/2026-11-18-video-wizard-integral-design.md). Leer [contratos](2026-11-18-video-wizard-integral.md), [base](2026-11-18-video-wizard-01-base.md) y [editor](2026-11-18-video-wizard-02-editor.md).
+**Spec:** [Diseño aprobado](../specs/2026-11-18-clip-studio-integral-design.md). Leer [contratos](2026-11-18-clip-studio-integral.md), [base](2026-11-18-clip-studio-01-base.md) y [editor](2026-11-18-clip-studio-02-editor.md).
 
 ## Global Constraints
 
@@ -104,7 +104,7 @@ Se mantienen las restricciones del plan general. Una solicitud enviada no es gen
 - [ ] **1. Escribir aceptación:** Playwright comprueba guardar/reabrir, dos shorts, plantilla editable, estilo/marca independientes, conflicto conservado, propuesta aplicada y recibo real persistido. Tests de verificador rechazan MP4 sin audio esperado, truncado o dimensiones incorrectas. Usar fixtures de vídeo/voz existentes medidos; las pruebas normales no lanzan generación de pago ni mensajes nuevos.
 - [ ] **2. Rojo:** `pnpm --filter web test:e2e -- studio-shorts.spec.ts studio-generation.spec.ts studio-exports.spec.ts`; `pnpm exec tsx --test scripts/verify-studio-media.test.ts` después de crear ese test junto al script. Fallar por capacidades ausentes; un servicio requerido ausente se reporta, no se oculta como pass.
 - [ ] **3. Completar recorridos:** una sesión real de Codex genera un componente y Claude otra versión/componente; ambos se editan por inspector y conservan versiones. Renderizar proyecto Remotion y proyecto HyperFrames separados, ambos con clip, overlay, captions, voz y música/offsets. Revisar capturas a inicio, fin, límites de escena y segundos con texto; seek inverso debe reproducir el mismo estado. Importar demo de noticias con sus tres estilos y comprobar que su cierre hablado sigue aprobado sin regenerarlo por un cambio visual.
-- [ ] **4. Verificar y documentar:** tests de paquetes, `pnpm --filter web typecheck`, `pnpm --filter web build`, lint de archivos modificados y tests E2E. Ejecutar doctor y verificador sobre ambos MP4; revisar audio escuchándolo y snapshots visualmente. El informe relaciona aceptación 1–10 del diseño con pruebas/evidencias, versiones y cualquier limitación real. Reprobar flujos existentes de subtítulos/clip para no romper Video Wizard. No ampliar testing después si todo pasa y no hay cambios/incertidumbre nuevos.
+- [ ] **4. Verificar y documentar:** tests de paquetes, `pnpm --filter web typecheck`, `pnpm --filter web build`, lint de archivos modificados y tests E2E. Ejecutar doctor y verificador sobre ambos MP4; revisar audio escuchándolo y snapshots visualmente. El informe relaciona aceptación 1–10 del diseño con pruebas/evidencias, versiones y cualquier limitación real. Reprobar flujos existentes de subtítulos/clip para no romper Clip Studio. No ampliar testing después si todo pasa y no hay cambios/incertidumbre nuevos.
 - [ ] **5. Commit:** `test: verify integrated studio workflows and document local operation`; solo tests/docs/scripts/config, archivos de producto pendientes van en su tarea correspondiente. Entregar enlaces de app, exportaciones y evidencias; si falta un motor/asistente, el objetivo integral sigue incompleto.
 
 ## Salida del bloque

@@ -31,7 +31,7 @@ export async function transcribeLocalSource(
     throw new ValidationError(
       'Add an OpenAI API key to enable transcription, or continue without captions.'
     );
-  const directory = await mkdtemp(join(tmpdir(), 'video-wizard-audio-'));
+  const directory = await mkdtemp(join(tmpdir(), 'clip-studio-audio-'));
   const segments: { id: number; start: number; end: number; text: string }[] = [];
   let detectedLanguage: string | null = null;
   try {

@@ -1,4 +1,4 @@
-# Video Wizard
+# Clip Studio
 
 [![Next.js](https://img.shields.io/badge/Next.js-16.1-black)](https://nextjs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.x-blue)](https://www.typescriptlang.org/)
@@ -6,30 +6,30 @@
 [![Python](https://img.shields.io/badge/Python-3.11-green)](https://www.python.org/)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](./CONTRIBUTING.md)
 
-Video Wizard is a local video editor for turning source clips and scripts into versioned projects. Select ranges in Shorts, edit layers and captions in the Designer, and export the saved revision with Remotion or HyperFrames. A local companion gives a linked Codex or Claude conversation the selected project context. Generated components can be reviewed, edited in the inspector and saved for reuse.
+Clip Studio is a local video editor for turning source clips and scripts into versioned projects. Select ranges in Shorts, edit layers and captions in the Designer, and export the saved revision with Remotion or HyperFrames. A local companion gives a linked Codex or Claude conversation the selected project context. Generated components can be reviewed, edited in the inspector and saved for reuse.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
-[![GitHub stars](https://img.shields.io/github/stars/el-frontend/video-wizard?style=social)](https://github.com/el-frontend/video-wizard/stargazers)
+[![GitHub stars](https://img.shields.io/github/stars/xbitrus/clip-studio?style=social)](https://github.com/xbitrus/clip-studio/stargazers)
 [![Docker](https://img.shields.io/badge/Docker-ready-2496ED?logo=docker&logoColor=white)](#quick-start)
 
 The studio uses a single Better Auth account for projects, media, tools and jobs.
 
-Open [the in-app documentation](http://app.video-wizard.localhost:3000/docs) in
+Open [the in-app documentation](http://app.clip-studio.localhost:3000/docs) in
 a running local instance for the first-project walkthrough, CLI commands, and
 MCP setup for Codex and Claude Code.
 
 ## Agent skills
 
 Launch Codex or Claude Code from the repository root to use the shared skills.
-Invoke them in Codex with `$video-wizard-studio`, `$video-wizard-cli`, or
-`$video-wizard-mcp`. In Claude Code, use `/video-wizard-studio`,
-`/video-wizard-cli`, or `/video-wizard-mcp`.
+Invoke them in Codex with `$clip-studio-studio`, `$clip-studio-cli`, or
+`$clip-studio-mcp`. In Claude Code, use `/clip-studio-studio`,
+`/clip-studio-cli`, or `/clip-studio-mcp`.
 
-- [Studio](./skills/video-wizard-studio/SKILL.md) guides browser workflows from source to export.
-- [CLI](./skills/video-wizard-cli/SKILL.md) guides headless clipping and folder watching.
-- [MCP](./skills/video-wizard-mcp/SKILL.md) guides request-scoped reads and proposals.
+- [Studio](./skills/clip-studio-studio/SKILL.md) guides browser workflows from source to export.
+- [CLI](./skills/clip-studio-cli/SKILL.md) guides headless clipping and folder watching.
+- [MCP](./skills/clip-studio-mcp/SKILL.md) guides request-scoped reads and proposals.
 
-The [skills guide](http://app.video-wizard.localhost:3000/docs#skills) shows
+The [skills guide](http://app.clip-studio.localhost:3000/docs#skills) shows
 how to combine the workflows and add a shared skill.
 
 ## What you get
@@ -40,7 +40,7 @@ how to combine the workflows and add a shared skill.
 | **Shorts**                | `/shorts`                                                    | Turn measured source ranges into separate editable projects.                                                  |
 | **Libraries**             | `/assets`, `/styles`, `/brands`, `/templates`, `/components` | Inspect media and publish or reuse pinned versions.                                                           |
 | **Subtitle Generator**    | `/subtitle-generator`                                        | Upload or paste YouTube → transcribe (Whisper) → edit subtitles → pick from 9 templates → render via Remotion |
-| **Video Wizard**          | `/video-wizard`                                              | Full pipeline: transcribe → GPT-4o scores 30-90s viral clips → render the winners                             |
+| **Clip Studio**          | `/clip-studio`                                              | Full pipeline: transcribe → GPT-4o scores 30-90s viral clips → render the winners                             |
 | **Content Intelligence**  | `/content-intelligence`                                      | Paste a transcript → viral-clip analysis without uploading video                                              |
 | **Job History**           | `/jobs`                                                      | Per-user list of every transcription / render / clip / analysis with status, progress and error messages      |
 | **Remotion Studio**       | `/remotion`                                                  | Reserved endpoint (501 after authentication)                                                                  |
@@ -54,16 +54,16 @@ fonts apply to every template.
 
 ## Application theme
 
-The [shared UI stylesheet](./packages/ui/src/styles/globals.css) defines the Video Wizard
+The [shared UI stylesheet](./packages/ui/src/styles/globals.css) defines the Clip Studio
 application theme. The Dashboard, sidebar, Studio and existing tools use the same semantic
 color tokens and Geist typography. Selectable video style packs and brand kits define the
 colors and typography inside the video preview and exported media.
 
 ## Quick start
 
-For the local clip workspace, run `VIDEO_WIZARD_PYTHON=python3.14 sh scripts/setup-local-downloader.sh` after preparing the private local database and environment. This installs the pinned downloader under `.studio/` without modifying system Python. Deno and FFmpeg must also be available on your PATH. Start the configured local instance with `sh scripts/start-local-clipper.sh`. The local-only editor and its processing services are not a Vercel deployment.
+For the local clip workspace, run `CLIP_STUDIO_PYTHON=python3.14 sh scripts/setup-local-downloader.sh` after preparing the private local database and environment. This installs the pinned downloader under `.studio/` without modifying system Python. Deno and FFmpeg must also be available on your PATH. Start the configured local instance with `sh scripts/start-local-clipper.sh`. The local-only editor and its processing services are not a Vercel deployment.
 
-Configure PostgreSQL and two independent private secrets, run the migration and seed the workspace explicitly. Open <http://app.video-wizard.localhost:3000/signin>. New accounts can also register at `/signup`. Local Whisper and manual clips work without provider keys.
+Configure PostgreSQL and two independent private secrets, run the migration and seed the workspace explicitly. Open <http://app.clip-studio.localhost:3000/signin>. New accounts can also register at `/signup`. Local Whisper and manual clips work without provider keys.
 
 - [Install, migrate and sign in](./docs/authentication.md)
 - [Docker Compose setup](./docs/DOCKER_SETUP.md)
@@ -156,4 +156,4 @@ stays in services, long work goes through the queue.
 
 ## License
 
-[MIT](./LICENSE) © Video Wizard Contributors.
+[MIT](./LICENSE) © Clip Studio Contributors.

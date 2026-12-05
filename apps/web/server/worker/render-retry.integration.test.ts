@@ -178,7 +178,7 @@ it.each([
             : 'render.read';
       const principal = await verifyServiceToken(token, {
         secret: process.env.STUDIO_RENDER_SECRET!,
-        audience: 'video-wizard-renderer',
+        audience: 'clip-studio-renderer',
         scope,
       });
       expect(principal).toMatchObject({

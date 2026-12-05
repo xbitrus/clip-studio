@@ -58,8 +58,8 @@ export default async function setup() {
     await fixture.apply('0011_studio_requests.sql');
     await fixture.apply('0012_studio_exports.sql');
     const [webPort, renderPort] = await Promise.all([port(), port()]);
-    const web = 'http://app.video-wizard.localhost:' + webPort,
-      preview = 'http://preview.video-wizard.localhost:' + renderPort;
+    const web = 'http://app.clip-studio.localhost:' + webPort,
+      preview = 'http://preview.clip-studio.localhost:' + renderPort;
     const data = join(space, 'data');
     await mkdir(data);
     const source = join(space, 'motion');
@@ -279,7 +279,7 @@ export default async function setup() {
         'STUDIO_PREVIEW_ORIGIN',
         '--workdir',
         '/app/apps/remotion-server',
-        process.env.STUDIO_TEST_RENDER_IMAGE || 'video-wizard-renderer:local',
+        process.env.STUDIO_TEST_RENDER_IMAGE || 'clip-studio-renderer:local',
         'pnpm',
         'exec',
         'tsx',

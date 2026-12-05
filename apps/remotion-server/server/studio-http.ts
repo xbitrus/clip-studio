@@ -196,7 +196,7 @@ export function installStudioRoutes(
         res.status(422).json({ diagnostics });
         return;
       }
-      workspace = await mkdtemp(join(tmpdir(), 'video-wizard-studio-'));
+      workspace = await mkdtemp(join(tmpdir(), 'clip-studio-studio-'));
       abort.signal.throwIfAborted();
       if (unavailable()) {
         await rm(workspace, { recursive: true, force: true });

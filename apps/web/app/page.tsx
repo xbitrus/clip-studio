@@ -12,7 +12,7 @@ const actions = [
   ['Add captions', '/subtitle-generator', 'Edit captions and download a file or video.'],
   ['Use a template', '/templates', 'Start with a ready-to-edit composition.'],
   ['Blank project', '/projects#new-project', 'Create a video from scratch.'],
-  ['Analyze a video', '/video-wizard', 'Find highlights with AI.'],
+  ['Analyze a video', '/clip-studio', 'Find highlights with AI.'],
   ['Analyze a transcript', '/content-intelligence', 'Find ideas in a transcript.'],
 ] as const;
 
@@ -21,7 +21,7 @@ export default workspacePage('/', async (user) => {
   const projects = await new ProjectService(db).list(user.id);
   const availableActions = actions.filter(
     ([, href]) =>
-      process.env.OPENAI_API_KEY || !['/video-wizard', '/content-intelligence'].includes(href)
+      process.env.OPENAI_API_KEY || !['/clip-studio', '/content-intelligence'].includes(href)
   );
   return (
     <section className="studio-workspace space-y-8">

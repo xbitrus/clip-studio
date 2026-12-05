@@ -1,4 +1,4 @@
-# Video Wizard - Guía de Inicio Rápido 🚀
+# Clip Studio - Guía de Inicio Rápido 🚀
 
 Procesa videos completos en 3 pasos: Upload → Transcripción → Análisis de IA
 
@@ -33,7 +33,7 @@ pnpm dev
 
 ### 3. Usar la Aplicación
 
-1. Abre: `http://localhost:3000/video-wizard`
+1. Abre: `http://localhost:3000/clip-studio`
 2. Selecciona un video (máx. 500MB)
 3. Haz clic en "🚀 Procesar Video"
 4. ¡Espera los resultados!
@@ -98,7 +98,7 @@ cat apps/web/.env.local | grep OPENAI_API_KEY
 
 ## 📚 Documentación Completa
 
-Ver [VIDEO_WIZARD.md](./VIDEO_WIZARD.md) para documentación detallada.
+Ver [CLIP_STUDIO.md](./CLIP_STUDIO.md) para documentación detallada.
 
 ## 🎯 Próximos Pasos
 

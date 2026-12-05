@@ -8,7 +8,7 @@ export default defineConfig({
   workers: 1,
   timeout: 90000,
   expect: { timeout: 10000 },
-  outputDir: join(tmpdir(), 'video-wizard-e2e-results', String(process.pid)),
+  outputDir: join(tmpdir(), 'clip-studio-e2e-results', String(process.pid)),
   use: {
     actionTimeout: 10000,
     headless: true,

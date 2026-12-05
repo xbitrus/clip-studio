@@ -6,7 +6,7 @@
  *
  * Time handling:
  * - Subtitle Generator stores times in MILLISECONDS
- * - Video Wizard stores times in SECONDS
+ * - Clip Studio stores times in SECONDS
  * - Use `timeScale` parameter to normalize:
  *   - timeScale=1 when subtitles are in ms (default)
  *   - timeScale=1000 when subtitles are in seconds

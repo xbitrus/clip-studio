@@ -53,7 +53,7 @@ it('retires one overlapping preview, then cancels an unmounted preview while sta
     authorization:
       'Bearer ' +
       (await signServiceToken(
-        { scope, previewId, projectId: project, ownerId: owner, audience: 'video-wizard-renderer' },
+        { scope, previewId, projectId: project, ownerId: owner, audience: 'clip-studio-renderer' },
         { secret }
       )),
     'content-type': 'application/json',

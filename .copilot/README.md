@@ -1,6 +1,6 @@
-# Video Wizard - Copilot Knowledge Base
+# Clip Studio - Copilot Knowledge Base
 
-This directory contains documentation and guidelines for GitHub Copilot to understand the Video Wizard project better and provide more accurate suggestions.
+This directory contains documentation and guidelines for GitHub Copilot to understand the Clip Studio project better and provide more accurate suggestions.
 
 ## 📚 Documentation Files
 
@@ -49,7 +49,7 @@ Documents important architectural decisions:
 ### Project Structure
 
 ```
-video-wizard/
+clip-studio/
 ├── apps/
 │   ├── web/                    # Next.js frontend
 │   │   ├── app/               # App Router (pages & API routes)
@@ -125,7 +125,7 @@ See [code-patterns.md](code-patterns.md) for detailed templates.
 
 ### File Naming Conventions
 
-- Components: `PascalCase.tsx` (e.g., `VideoWizard.tsx`)
+- Components: `PascalCase.tsx` (e.g., `ClipStudio.tsx`)
 - Pages: `page.tsx` (Next.js convention)
 - API Routes: `route.ts` (Next.js convention)
 - Utilities: `kebab-case.ts` (e.g., `content-analysis.ts`)

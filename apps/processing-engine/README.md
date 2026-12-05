@@ -282,7 +282,7 @@ Use the root Compose configuration for a complete studio installation. When adap
 
 ## 📝 License
 
-MIT License - Part of Video Wizard Project
+MIT License - Part of Clip Studio Project
 
 ## 🤝 Contributing
 

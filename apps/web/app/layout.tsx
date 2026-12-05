@@ -19,7 +19,7 @@ const mono = localFont({
 });
 
 export const metadata: Metadata = {
-  title: 'Video Wizard - AI-Powered Video Analysis',
+  title: 'Clip Studio - AI-Powered Video Analysis',
   description: 'Transform your videos into viral content with AI',
 };
 

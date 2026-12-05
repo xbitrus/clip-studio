@@ -1,4 +1,4 @@
-"""Private media processing API for the Video Wizard backend."""
+"""Private media processing API for the Clip Studio backend."""
 
 from contextlib import contextmanager
 from functools import lru_cache

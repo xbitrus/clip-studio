@@ -5,7 +5,7 @@ from uuid import UUID
 
 import jwt
 
-AUDIENCE = "video-wizard-processing"
+AUDIENCE = "clip-studio-processing"
 
 
 @dataclass(frozen=True)
@@ -38,8 +38,8 @@ def authorize(header, scope, *, source=False):
         secret,
         algorithms=["HS256"],
         audience=AUDIENCE,
-        issuer="video-wizard-backend",
-        subject="video-wizard-worker",
+        issuer="clip-studio-backend",
+        subject="clip-studio-worker",
         options={
             "strict_aud": True,
             "require": ["iat", "exp", "token_use", "scope", "ownerId", "jobId", "sub"],

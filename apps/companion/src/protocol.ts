@@ -159,7 +159,7 @@ export function promptFor(
   const context = parsed.data.callback
     ? 'Usa únicamente la API autorizada del editor para leer o editar el proyecto. Respeta la revisión base y registra el resultado con el callback de la solicitud.'
     : 'Esta es una comprobación de conexión. Responde en esta conversación y continúa la integración en curso. No uses herramientas, cambies archivos ni videos, ni generes voz.';
-  return `Solicitud de Video Wizard en la conversación vinculada. ${context}\n\n${JSON.stringify(parsed.data)}`;
+  return `Solicitud de Clip Studio en la conversación vinculada. ${context}\n\n${JSON.stringify(parsed.data)}`;
 }
 
 export function capabilities(

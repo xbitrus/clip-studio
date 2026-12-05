@@ -12,7 +12,7 @@ import { savePrivate } from './private-files';
 import type { Grant } from './request-dispatcher';
 
 it('reads and stages proposals under the configured request grant over stdio', async () => {
-  const directory = await mkdtemp(join(tmpdir(), 'video-wizard-mcp-'));
+  const directory = await mkdtemp(join(tmpdir(), 'clip-studio-mcp-'));
   const requestId = randomUUID();
   const projectId = randomUUID();
   const baseRevision = randomUUID();

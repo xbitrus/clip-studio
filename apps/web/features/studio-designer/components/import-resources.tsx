@@ -50,7 +50,7 @@ export function ImportResources({
     <section className="studio-catalog p-3 space-y-2" aria-label="Source and assets">
       <h2>Source and assets</h2>
       <p>
-        {context.kind === 'motion-studio' ? 'Motion Studio' : 'Video Wizard job'} ·{' '}
+        {context.kind === 'motion-studio' ? 'Motion Studio' : 'Clip Studio job'} ·{' '}
         {context.sourceId}
       </p>
       {context.diagnostics.map((d, i) => (

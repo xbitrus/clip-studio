@@ -1,8 +1,8 @@
-# Video Wizard - Project Instructions for GitHub Copilot
+# Clip Studio - Project Instructions for GitHub Copilot
 
 ## Project Overview
 
-Video Wizard is a full-stack application for analyzing video content and identifying viral-worthy clips using AI. The project consists of:
+Clip Studio is a full-stack application for analyzing video content and identifying viral-worthy clips using AI. The project consists of:
 
 - **Web App** (Next.js 16 + TypeScript + Tailwind CSS)
 - **Processing Engine** (Python + FastAPI)
@@ -32,7 +32,7 @@ Video Wizard is a full-stack application for analyzing video content and identif
 apps/web/
 ├── app/                        # Next.js App Router
 │   ├── api/                   # API Routes (HTTP handlers only)
-│   ├── video-wizard/          # Main feature page
+│   ├── clip-studio/          # Main feature page
 │   └── content-intelligence/  # Content analysis page
 ├── components/                 # React components
 │   └── ui/                    # shadcn/ui components

@@ -11,7 +11,7 @@ the processing engine for captions. See [Studio setup](authentication.md).
 The CLI uses local Whisper for transcription. It needs no OpenAI key.
 
 Apply the web database migrations before first use. The default origin is
-`http://app.video-wizard.localhost:3000`. If yours differs, set `origin` to the
+`http://app.clip-studio.localhost:3000`. If yours differs, set `origin` to the
 exact editor origin in your defaults file and use that file with login and
 clipping commands. The hostname must resolve to your Studio server.
 
@@ -27,13 +27,13 @@ Open the URL printed in the terminal, check that the code and account match,
 then choose **Autorizar CLI**. If you already have a Studio browser session, you
 can approve from that session. Otherwise, Studio prompts you to sign in and
 returns to the authorization page. The CLI stores its own session for that
-origin under `$XDG_CONFIG_HOME/video-wizard` or `~/.config/video-wizard` and
+origin under `$XDG_CONFIG_HOME/clip-studio` or `~/.config/clip-studio` and
 reuses it for `clip` and `watch`. If Studio rejects an expired session,
 run login again and restart the watcher.
 
 For unattended environments with externally managed credentials, the CLI also
-accepts `VIDEO_WIZARD_SESSION_COOKIE` or `VIDEO_WIZARD_EMAIL` and
-`VIDEO_WIZARD_PASSWORD` as environment overrides.
+accepts `CLIP_STUDIO_SESSION_COOKIE` or `CLIP_STUDIO_EMAIL` and
+`CLIP_STUDIO_PASSWORD` as environment overrides.
 
 ## Configure source access
 
@@ -74,7 +74,7 @@ integer milliseconds from the start of the original file.
 
 ```json
 {
-  "origin": "http://app.video-wizard.localhost:3000",
+  "origin": "http://app.clip-studio.localhost:3000",
   "engine": "remotion",
   "width": 1080,
   "height": 1920,
@@ -100,7 +100,7 @@ template, set `templateRef` to an object with its `id` and `version`.
 The CLI prints MP4 paths to stdout and per-file errors to stderr. Watch
 continues to the next file after an error. Rerun the one-shot command with the
 same input, output and defaults to retry or resume. The output directory's
-`.video-wizard` state uses the account, local file hash or source URL, and clip settings to
+`.clip-studio` state uses the account, local file hash or source URL, and clip settings to
 reuse saved projects, export jobs and verified MP4s across runs. Completed
 artifacts are checked against the SHA-256 Studio publishes.
 

@@ -6,7 +6,7 @@ import { db } from '@/server/db';
 import { ProjectService } from '@/server/services/studio/project-service';
 import { ProjectLibrary } from '@/features/studio-projects/components/project-library';
 
-export const metadata: Metadata = { title: 'Proyectos · Video Wizard' };
+export const metadata: Metadata = { title: 'Proyectos · Clip Studio' };
 
 export default workspacePage('/projects', async (user) => {
   const page = await new ProjectService(db).list(user.id);

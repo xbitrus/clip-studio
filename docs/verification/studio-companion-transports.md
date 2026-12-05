@@ -1,4 +1,4 @@
-# Transportes locales de Video Wizard
+# Transportes locales de Clip Studio
 
 ## Resultado de las pruebas reales
 
@@ -15,7 +15,7 @@ En el sandbox, Claude devolvió un falso negativo en el chequeo de autenticació
 
 ## Vínculos y comprobaciones locales
 
-Ejecuta la CLI de companion desde el checkout de Video Wizard, con las CLI de los asistentes disponibles en el `PATH` del Mac.
+Ejecuta la CLI de companion desde el checkout de Clip Studio, con las CLI de los asistentes disponibles en el `PATH` del Mac.
 
 ```bash
 pnpm companion --help

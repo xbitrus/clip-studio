@@ -23,7 +23,7 @@ flowchart LR
 | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `/signin`, `/signup`, favicon y recursos estáticos de interfaz de Next                                                                                                                                | Públicos. El shell de entrada muestra el formulario.                                                                                                             |
 | `/api/auth/[...all]`                                                                                                                                                                                  | Protocolo Better Auth. Registro, ingreso y `/api/auth/jwks` son públicos. La sesión autoriza la emisión en `/api/auth/token` y la gestión de sesión.             |
-| `/`, `/video-wizard`, `/subtitle-generator`, `/content-intelligence`, `/jobs`, `/shorts`, `/projects`, `/templates`, `/assets`, `/styles`, `/brands`, `/components`, `/editor/[id]`, `/designer/[id]` | Sesión web. La redirección a ingreso conserva ruta y consulta locales. Un destino ajeno se reemplaza por `/projects`. Diseñador y editor validan el propietario. |
+| `/`, `/clip-studio`, `/subtitle-generator`, `/content-intelligence`, `/jobs`, `/shorts`, `/projects`, `/templates`, `/assets`, `/styles`, `/brands`, `/components`, `/editor/[id]`, `/designer/[id]` | Sesión web. La redirección a ingreso conserva ruta y consulta locales. Un destino ajeno se reemplaza por `/projects`. Diseñador y editor validan el propietario. |
 | `/remotion`, `/api/render-final`                                                                                                                                                                      | Exigen identidad antes de responder 501.                                                                                                                         |
 | `/api/analyze-content`, `/api/create-clip`, `/api/generate-subtitles`, `/api/render-video-subtitles`, `/api/render-with-subtitles`, `/api/transcribe`, `/api/jobs` y `/api/jobs/[id]`                 | Identidad de usuario. Los trabajos y referencias de recursos se resuelven bajo el UUID del dueño.                                                                |
 | `/api/studio/assets`, `assets/[id]`, `assets/[id]/metadata`, `catalog`, `libraries/[kind]`, `libraries/[kind]/[id]/[version]`, `library-editions`, `templates/[id]/instantiate`, `shorts`             | Todas bajo `/api/studio`. Listados, archivos, ediciones y operaciones del dueño autenticado.                                                                     |
@@ -31,7 +31,7 @@ flowchart LR
 
 ### Procesador Python
 
-Python valida los Bearer de servicio con `aud=video-wizard-processing`. Para cada operación firmada exige el `scope` indicado, el UUID `ownerId` y exactamente las referencias de la última columna.
+Python valida los Bearer de servicio con `aud=clip-studio-processing`. Para cada operación firmada exige el `scope` indicado, el UUID `ownerId` y exactamente las referencias de la última columna.
 
 | Método y ruta                     | Acceso                                    | Referencias adicionales |
 | --------------------------------- | ----------------------------------------- | ----------------------- |
@@ -46,7 +46,7 @@ El lector busca el archivo del recibo dentro del directorio del propietario y tr
 
 ### Renderer
 
-El renderer valida los Bearer de servicio con `aud=video-wizard-renderer`, el `scope` indicado, `ownerId` y exactamente las referencias de la última columna. Express también acepta `HEAD` en las rutas de lectura `GET` con la misma autorización.
+El renderer valida los Bearer de servicio con `aud=clip-studio-renderer`, el `scope` indicado, `ownerId` y exactamente las referencias de la última columna. Express también acepta `HEAD` en las rutas de lectura `GET` con la misma autorización.
 
 | Método y ruta                   | Acceso                               | Referencias adicionales                                                |
 | ------------------------------- | ------------------------------------ | ---------------------------------------------------------------------- |
@@ -75,13 +75,13 @@ Para Remotion y HyperFrames, el iframe usa las siguientes rutas del renderer baj
 
 Better Auth 1.7.27 usa el adaptador Drizzle y sesiones en PostgreSQL durante siete días, renovables tras un día. La cookie es HttpOnly y SameSite=Lax y usa Secure con HTTPS. La renovación de la cookie se realiza a través del protocolo de sesión del navegador. Las lecturas del backend consultan el estado activo sin caché de cookie.
 
-El cliente obtiene un JWT Ed25519 de 15 minutos. Conserva el token en memoria y lo renueva con 30 segundos de margen. El encabezado lleva `alg=EdDSA` y `kid`. Los claims son `iss=BETTER_AUTH_URL`, `aud=video-wizard-api`, `sub` (UUID del usuario), `sid` (sesión), `token_use=user`, `iat` y `exp`. Cada llamada con Bearer valida firma, perfil y sesión activa del mismo UUID. Un Bearer inválido responde 401 aunque haya cookie. Cerrar sesión revoca esa sesión y sus JWT. Después de entrar, registrarse o salir, las otras pestañas reciben un aviso sin credenciales por el canal de Better Auth y consultan el estado de sesión. Un cambio de propietario oculta el espacio anterior e invalida el trabajo y el JWT que tenía en memoria.
+El cliente obtiene un JWT Ed25519 de 15 minutos. Conserva el token en memoria y lo renueva con 30 segundos de margen. El encabezado lleva `alg=EdDSA` y `kid`. Los claims son `iss=BETTER_AUTH_URL`, `aud=clip-studio-api`, `sub` (UUID del usuario), `sid` (sesión), `token_use=user`, `iat` y `exp`. Cada llamada con Bearer valida firma, perfil y sesión activa del mismo UUID. Un Bearer inválido responde 401 aunque haya cookie. Cerrar sesión revoca esa sesión y sus JWT. Después de entrar, registrarse o salir, las otras pestañas reciben un aviso sin credenciales por el canal de Better Auth y consultan el estado de sesión. Un cambio de propietario oculta el espacio anterior e invalida el trabajo y el JWT que tenía en memoria.
 
 Las peticiones JSON de la interfaz usan el cliente autenticado. SSR y medios del mismo origen pueden usar cookie. Las mutaciones por cookie requieren el `Origin` exacto del estudio. Better Auth aplica sus controles de origen y CSRF; `BETTER_AUTH_TRUSTED_ORIGINS`, si se define, solo puede contener el origen de `BETTER_AUTH_URL`. En producción el limitador predeterminado de Better Auth usa memoria por proceso y, con IP de cliente disponible, admite por regla general 100 solicitudes por 10 segundos y 3 por 10 segundos en ingreso, registro y cambios de credencial. En desarrollo el límite está desactivado por defecto. Un 429 pide esperar el tiempo indicado.
 
 Las entradas de procesamiento son `sourceAssetId` o `jobId` propios con procedencia verificable. Se miden los archivos durante la ingesta. Un trabajo antiguo sin procedencia requiere volver a importar la fuente. Los clips y MP4 terminados se entregan por una ruta web del dueño. Se admite GET/HEAD, rango de bytes (206), 416 para un intervalo insatisfacible y caché privada. Los kits de marca que guarda el navegador se identifican por UUID. Los kits antiguos sin atribución quedan en su clave original.
 
-Next y el worker emiten JWT HS256 nuevos por operación, con `iat` (emisión), `exp=iat+300` en segundos, un UUID `jti` por emisión, `iss=video-wizard-backend`, `sub=video-wizard-worker`, `token_use=service`, `ownerId`, `scope` exacto, referencias de trabajo/proyecto/instancia/recurso según proceda y `aud=video-wizard-processing` o `video-wizard-renderer`. El plazo controla la admisión de la operación. Un trabajo aceptado puede finalizar después de que caduque la sesión humana. El renderer comprueba los hashes y sirve temporalmente al codificador solo el original y el logo autorizados. Su contenedor publica únicamente el puerto principal en loopback. Remotion tiene un proxy efímero que puede escuchar en todas las interfaces del contenedor. Localmente se usa Docker para aislarlo.
+Next y el worker emiten JWT HS256 nuevos por operación, con `iat` (emisión), `exp=iat+300` en segundos, un UUID `jti` por emisión, `iss=clip-studio-backend`, `sub=clip-studio-worker`, `token_use=service`, `ownerId`, `scope` exacto, referencias de trabajo/proyecto/instancia/recurso según proceda y `aud=clip-studio-processing` o `clip-studio-renderer`. El plazo controla la admisión de la operación. Un trabajo aceptado puede finalizar después de que caduque la sesión humana. El renderer comprueba los hashes y sirve temporalmente al codificador solo el original y el logo autorizados. Su contenedor publica únicamente el puerto principal en loopback. Remotion tiene un proxy efímero que puede escuchar en todas las interfaces del contenedor. Localmente se usa Docker para aislarlo.
 
 Los previews Remotion y HyperFrames usan el mismo intercambio. Next autoriza un snapshot y entrega al editor un ticket de un solo uso válido por dos minutos. El frame comprueba origen e instancia con `postMessage` y canjea el ticket en el origen de preview. La cookie HttpOnly, SameSite=Strict y Secure en HTTPS se limita a la ruta de esa instancia, con una duración de hasta una hora. El editor retira el preview al salir o cerrar sesión cuando sigue montado. Al perder la sesión ya no puede renovarlo. Una capacidad emitida puede seguir siendo válida hasta su retiro o caducidad.
 
@@ -90,10 +90,10 @@ Los previews Remotion y HyperFrames usan el mismo intercambio. Next autoriza un 
 | Variable                                                  | Dónde y para qué                                                                                                                                                                            |
 | --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `DATABASE_URL`                                            | Next, migraciones, seed y worker. URL de PostgreSQL con la base y puerto correctos.                                                                                                         |
-| `BETTER_AUTH_URL`                                         | Origen público exacto de Next, sin barra final. Para el estudio local, `http://app.video-wizard.localhost:3000`.                                                                            |
+| `BETTER_AUTH_URL`                                         | Origen público exacto de Next, sin barra final. Para el estudio local, `http://app.clip-studio.localhost:3000`.                                                                            |
 | `BETTER_AUTH_SECRET`                                      | Secreto privado de Better Auth de al menos 32 bytes.                                                                                                                                        |
 | `STUDIO_RENDER_SECRET`                                    | Segundo secreto independiente de al menos 32 bytes, compartido por Next, worker, Python y renderer.                                                                                         |
-| `STUDIO_EDITOR_ORIGIN`, `STUDIO_PREVIEW_ORIGIN`           | Orígenes exactos de editor y renderer visibles al navegador. Usa dos hosts del mismo sitio, p. ej. `http://app.video-wizard.localhost:3000` y `http://preview.video-wizard.localhost:3001`. |
+| `STUDIO_EDITOR_ORIGIN`, `STUDIO_PREVIEW_ORIGIN`           | Orígenes exactos de editor y renderer visibles al navegador. Usa dos hosts del mismo sitio, p. ej. `http://app.clip-studio.localhost:3000` y `http://preview.clip-studio.localhost:3001`. |
 | `REMOTION_SERVER_URL`, `PYTHON_ENGINE_INTERNAL_URL`       | Direcciones internas de Next/worker. En host, `http://127.0.0.1:3001` y `http://127.0.0.1:8000`; en Compose, nombres de servicio.                                                           |
 | `STUDIO_DATA_DIR`                                         | Directorio privado absoluto de recursos del estudio, compartido por web y worker y montado en modo lectura en el renderer.                                                                  |
 | `USE_OPENAI_API=false`                                    | Activa Whisper base local en Python. El análisis de contenido y la transcripción alojada requieren configuración del proveedor.                                                             |
@@ -113,7 +113,7 @@ pnpm --filter web auth:seed
 
 La migración 0008 verifica las colisiones otra vez bajo bloqueo y conserva los UUID, propietarios, hashes bcrypt y tablas anteriores. Crea cuentas de credenciales de Better Auth para esos UUID y mantiene el timestamp histórico de verificación. Tras migrar, vuelve a entrar. Las altas nuevas aceptan entre 8 y 128 caracteres y usan scrypt con normalización Unicode NFKC. Las credenciales bcrypt existentes conservan su comparación histórica, también para contraseñas largas y Unicode. La columna antigua `password_hash` se conserva para diagnóstico. El código antiguo desconoce las cuentas y cambios de credencial creados después del corte. Para recuperar una copia anterior, planifica también cómo preservar y reconciliar las escrituras posteriores y el almacén de medios.
 
-El seed aprovisiona el catálogo para `demo@video-wizard.local` (nombre inicial `Usuario de prueba`). Si crea la cuenta y genera la contraseña, la guarda en `.studio/bootstrap-user.json` con permisos 0600. Si la cuenta ya existe conserva nombre, UUID y contraseña. Puedes repetir el seed después de un fallo de aprovisionamiento del catálogo. El proceso de inicio ordinario no ejecuta el seed.
+El seed aprovisiona el catálogo para `demo@clip-studio.local` (nombre inicial `Usuario de prueba`). Si crea la cuenta y genera la contraseña, la guarda en `.studio/bootstrap-user.json` con permisos 0600. Si la cuenta ya existe conserva nombre, UUID y contraseña. Puedes repetir el seed después de un fallo de aprovisionamiento del catálogo. El proceso de inicio ordinario no ejecuta el seed.
 
 ### Instalación Mac existente
 
@@ -123,8 +123,8 @@ El ayudante `scripts/local-studio.mjs` está acotado a la instalación local `lo
 node scripts/local-studio.mjs prepare
 node scripts/local-studio.mjs migrate
 node scripts/local-studio.mjs build
-docker build -f apps/remotion-server/Dockerfile -t video-wizard-renderer:local .
-node scripts/local-studio.mjs renderer video-wizard-renderer:local
+docker build -f apps/remotion-server/Dockerfile -t clip-studio-renderer:local .
+node scripts/local-studio.mjs renderer clip-studio-renderer:local
 ```
 
 La migración comprueba host, puerto y nombre real, guarda un archivo privado en `.studio/backups/`, valida su índice y ejecuta las migraciones y el seed dos veces. Usa una terminal por servicio.
@@ -135,7 +135,7 @@ node scripts/local-studio.mjs worker
 node scripts/local-studio.mjs web
 ```
 
-Abre <http://localhost:3000/signin>. Las entradas por localhost y 127.0.0.1 conservan ruta y query al redirigir al editor canónico. En el primer arranque con los nuevos hosts vuelve a iniciar sesión. Chrome resuelve los subdominios de localhost en loopback. Para clientes CLI sin esa resolución, usa una asignación por solicitud como `curl --resolve app.video-wizard.localhost:3000:127.0.0.1 http://app.video-wizard.localhost:3000/signin`. Con los servicios en ejecución, `node scripts/local-studio.mjs smoke` abre Chrome con el usuario demo, verifica la página privada y los controles de cuenta a 800 y 1280 píxeles y cierra la sesión. Guarda las capturas de la barra lateral en un directorio temporal privado. Para volver a iniciar un renderer ya creado con la misma configuración ejecuta `docker start video-wizard-studio-renderer`.
+Abre <http://localhost:3000/signin>. Las entradas por localhost y 127.0.0.1 conservan ruta y query al redirigir al editor canónico. En el primer arranque con los nuevos hosts vuelve a iniciar sesión. Chrome resuelve los subdominios de localhost en loopback. Para clientes CLI sin esa resolución, usa una asignación por solicitud como `curl --resolve app.clip-studio.localhost:3000:127.0.0.1 http://app.clip-studio.localhost:3000/signin`. Con los servicios en ejecución, `node scripts/local-studio.mjs smoke` abre Chrome con el usuario demo, verifica la página privada y los controles de cuenta a 800 y 1280 píxeles y cierra la sesión. Guarda las capturas de la barra lateral en un directorio temporal privado. Para volver a iniciar un renderer ya creado con la misma configuración ejecuta `docker start clip-studio-studio-renderer`.
 
 ## Diagnóstico
 
@@ -153,7 +153,7 @@ Para compilar en una copia de trabajo aislada, configura `apps/web/.env.local` c
 
 ```sh
 pnpm --filter web build
-docker build -f apps/remotion-server/Dockerfile -t video-wizard-renderer:local .
+docker build -f apps/remotion-server/Dockerfile -t clip-studio-renderer:local .
 pnpm test --filter=web -- --mode journey test/auth-journey.test.mjs
 ```
 
@@ -164,14 +164,14 @@ Para verificar también original, recorte, logo, audio decodificado, ambos forma
 ```sh
 export STUDIO_NATIVE_EVIDENCE_DIR="$(mktemp -d)"
 pnpm --filter @workspace/hyperframes-worker test --mode native src/native-acceptance.test.ts
-STUDIO_TEST_RENDER_IMAGE=video-wizard-renderer:local pnpm --filter remotion-server test --mode contained server/contained-render.test.mjs
+STUDIO_TEST_RENDER_IMAGE=clip-studio-renderer:local pnpm --filter remotion-server test --mode contained server/contained-render.test.mjs
 ```
 
 ## Propuestas de componentes
 
 Las rutas de propuestas reciben el propietario de la sesión Better Auth. El identificador `requestId` correlaciona la entrada del mismo propietario, proyecto y revisión. La admisión del companion requiere un recibo verificado en R4.
 
-Next envía al renderer un JWT de servicio con audiencia `video-wizard-renderer`, `ownerId`, `projectId`, `proposalId` y la operación `proposal.compile` o `proposal.check`. El renderer coteja esos vínculos antes de compilar o montar la propuesta. El compilador sólo lee las fuentes virtuales y las fachadas versionadas. El filtro acepta el dialecto visual documentado en `component-contract.ts`. El JavaScript se ejecuta en Chromium.
+Next envía al renderer un JWT de servicio con audiencia `clip-studio-renderer`, `ownerId`, `projectId`, `proposalId` y la operación `proposal.compile` o `proposal.check`. El renderer coteja esos vínculos antes de compilar o montar la propuesta. El compilador sólo lee las fuentes virtuales y las fachadas versionadas. El filtro acepta el dialecto visual documentado en `component-contract.ts`. El JavaScript se ejecuta en Chromium.
 
 La revisión crea un preview por la misma sesión efímera con ticket y cookie acotada a instancia que el editor. Las capturas pertenecen a la propuesta y su lectura usa la sesión del propietario. La aplicación fija una versión privada en el proyecto. **Guardar en biblioteca** incluye esa misma versión en el catálogo del propietario.
 

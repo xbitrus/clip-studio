@@ -1,16 +1,16 @@
-# Video Wizard Platform - Implementation Status
+# Clip Studio Platform - Implementation Status
 
 **Last Updated**: 2026-02-09
 
 ## Platform Overview
 
-Video Wizard is a monorepo platform for AI-powered video content analysis, viral clip identification, and subtitle generation. Three services: Web App (Next.js 16), Remotion Server (Express), Processing Engine (Python/FastAPI).
+Clip Studio is a monorepo platform for AI-powered video content analysis, viral clip identification, and subtitle generation. Three services: Web App (Next.js 16), Remotion Server (Express), Processing Engine (Python/FastAPI).
 
 ---
 
 ## Feature Status
 
-### 1. Video Wizard (`/video-wizard`) — COMPLETE
+### 1. Clip Studio (`/clip-studio`) — COMPLETE
 
 Full viral clip analysis pipeline.
 
@@ -122,12 +122,12 @@ Developer-facing video composition engine.
 | AspectRatioSelector  | ✅     | Both workflows     |
 | BrandKitSettings     | ✅     | Subtitle Generator |
 | SilenceFillerPanel   | ✅     | Subtitle Generator |
-| ClipCard             | ✅     | Video Wizard       |
-| ClipEditModal        | ✅     | Video Wizard       |
+| ClipCard             | ✅     | Clip Studio       |
+| ClipEditModal        | ✅     | Clip Studio       |
 | ProcessingProgress   | ✅     | Both workflows     |
 | RemotionPreview      | ✅     | Both workflows     |
-| TranscriptionResults | ✅     | Video Wizard       |
-| AnalysisResults      | ✅     | Video Wizard       |
+| TranscriptionResults | ✅     | Clip Studio       |
+| AnalysisResults      | ✅     | Clip Studio       |
 | VideoHeader          | ✅     | Both workflows     |
 | VideoHowItWorks      | ✅     | Both workflows     |
 
@@ -136,7 +136,7 @@ Developer-facing video composition engine.
 | Hook                  | Status | Description                       |
 | --------------------- | ------ | --------------------------------- |
 | useSubtitleGeneration | ✅     | Subtitle Generator workflow state |
-| useVideoProcessing    | ✅     | Video Wizard workflow state       |
+| useVideoProcessing    | ✅     | Clip Studio workflow state       |
 | useBrandKit           | ✅     | Brand kit with localStorage       |
 
 ## Remotion Templates (9 templates)
@@ -184,7 +184,7 @@ Developer-facing video composition engine.
 
 ## Architecture Stats
 
-- **Pages**: 5 (Dashboard, Video Wizard, Subtitle Generator, Content Intelligence, Remotion)
+- **Pages**: 5 (Dashboard, Clip Studio, Subtitle Generator, Content Intelligence, Remotion)
 - **API Routes**: 7 endpoints
 - **Services**: 4 (3 active + 1 legacy)
 - **Components**: 15 presentational

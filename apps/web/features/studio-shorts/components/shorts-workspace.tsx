@@ -170,7 +170,7 @@ export function ShortsWorkspace({
               Choose from your library <ArrowRight size={14} aria-hidden="true" />
             </Link>
             {aiAvailable && (
-              <Link href="/video-wizard?review=shorts">
+              <Link href="/clip-studio?review=shorts">
                 <WandSparkles size={14} aria-hidden="true" /> Suggest clips with AI
               </Link>
             )}

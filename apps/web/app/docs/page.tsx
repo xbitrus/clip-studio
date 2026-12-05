@@ -18,12 +18,12 @@ import { CopyCommand } from './copy-command';
 import styles from './documentation.module.css';
 
 export const metadata: Metadata = {
-  title: 'Documentation · Video Wizard',
+  title: 'Documentation · Clip Studio',
   description:
     'Learn to use Studio, automate clips with the CLI, and connect Codex or Claude Code through MCP.',
 };
 
-const source = 'https://github.com/elfrontend-org/video-wizard';
+const source = 'https://github.com/xbitrus/clip-studio';
 const guide = source + '/blob/main/docs/';
 
 const sections = {
@@ -31,7 +31,7 @@ const sections = {
   studio: { id: 'studio', title: 'Using Studio', icon: Clapperboard },
   cli: { id: 'cli', title: 'CLI and folder watching', icon: Terminal },
   mcp: { id: 'mcp', title: 'MCP and agents', icon: Plug },
-  skills: { id: 'skills', title: 'Video Wizard skills', icon: BookOpen },
+  skills: { id: 'skills', title: 'Clip Studio skills', icon: BookOpen },
   instalacion: { id: 'instalacion', title: 'Local installation', icon: Download },
   diagnostico: { id: 'diagnostico', title: 'Troubleshooting', icon: CircleHelp },
 } as const;
@@ -69,7 +69,7 @@ const tools = [
     text: 'Transcribe a file or YouTube video, correct text and timing, and choose a template. Download SRT, VTT, or a captioned video.',
   },
   {
-    href: '/video-wizard',
+    href: '/clip-studio',
     title: 'Video analysis',
     text: 'Find highlights in a transcribed video and prepare clips. Analysis uses an OpenAI key configured on the server.',
   },
@@ -159,7 +159,7 @@ export default function DocumentationPage() {
         <div className={styles.headerInner}>
           <Link className={styles.brand} href="/">
             <Video aria-hidden="true" size={21} />
-            Video Wizard
+            Clip Studio
           </Link>
           <nav className={styles.headerLinks} aria-label="Main links">
             <a href={source} className={styles.repository}>
@@ -209,7 +209,7 @@ export default function DocumentationPage() {
 
           <GuideSection section={sections['primeros-pasos']}>
             <p>
-              If you already have a Video Wizard instance, you can create and export your first clip
+              If you already have a Clip Studio instance, you can create and export your first clip
               in the browser. To run the services on your computer, see{' '}
               <a href="#instalacion">Local installation</a>.
             </p>
@@ -330,7 +330,7 @@ export default function DocumentationPage() {
                 companion.
               </li>
               <li>
-                <strong>Connect MCP.</strong> Set <code>VIDEO_WIZARD_CHECKOUT</code> to the
+                <strong>Connect MCP.</strong> Set <code>CLIP_STUDIO_CHECKOUT</code> to the
                 absolute repository path and <code>R</code> to the dispatched request UUID.
                 Use the same checkout and private companion directory.
               </li>
@@ -351,14 +351,14 @@ export default function DocumentationPage() {
             <CodeExample
               label="Configure MCP in Codex"
               lines={[
-                'codex mcp add video-wizard -- pnpm --dir "$VIDEO_WIZARD_CHECKOUT" ' + '\\',
+                'codex mcp add clip-studio -- pnpm --dir "$CLIP_STUDIO_CHECKOUT" ' + '\\',
                 '  --filter @workspace/companion exec node --import tsx src/mcp.ts --request-id "$R"',
               ]}
             />
             <CodeExample
               label="Configure MCP in Claude Code"
               lines={[
-                'claude mcp add --transport stdio video-wizard -- pnpm --dir "$VIDEO_WIZARD_CHECKOUT" ' +
+                'claude mcp add --transport stdio clip-studio -- pnpm --dir "$CLIP_STUDIO_CHECKOUT" ' +
                   '\\',
                 '  --filter @workspace/companion exec node --import tsx src/mcp.ts --request-id "$R"',
               ]}
@@ -384,7 +384,7 @@ export default function DocumentationPage() {
 
           <GuideSection section={sections.skills}>
             <p>
-              Skills are repository instructions for Video Wizard workflows. Open
+              Skills are repository instructions for Clip Studio workflows. Open
               Codex or Claude Code from the checkout root. Codex discovers them in{' '}
               <code>.agents/skills</code> and Claude Code in <code>.claude/skills</code>. Both
               point to shared definitions in <code>skills/</code>.
@@ -393,11 +393,11 @@ export default function DocumentationPage() {
               {productSkills.map(([name, purpose]) => (
                 <div key={name}>
                   <dt>
-                    <code>video-wizard-{name}</code>
+                    <code>clip-studio-{name}</code>
                   </dt>
                   <dd>
-                    {purpose} In Codex use <code>$video-wizard-{name}</code>. In Claude Code use{' '}
-                    <code>/video-wizard-{name}</code>.
+                    {purpose} In Codex use <code>$clip-studio-{name}</code>. In Claude Code use{' '}
+                    <code>/clip-studio-{name}</code>.
                   </dd>
                 </div>
               ))}
@@ -453,8 +453,8 @@ export default function DocumentationPage() {
               ]}
             />
             <p>
-              Open <code>http://app.video-wizard.localhost:3000</code>. If the seed generated a
-              password for <code>demo@video-wizard.local</code>, find it in the private file{' '}
+              Open <code>http://app.clip-studio.localhost:3000</code>. If the seed generated a
+              password for <code>demo@clip-studio.local</code>, find it in the private file{' '}
               <code>.studio/bootstrap-user.json</code>. To use the CLI or MCP from the host,
               install Node and pnpm, then run <code>pnpm install --frozen-lockfile</code>.
             </p>
@@ -518,7 +518,7 @@ export default function DocumentationPage() {
       </div>
 
       <footer className={styles.footer}>
-        <span>Video Wizard</span>
+        <span>Clip Studio</span>
         <a href="#inicio">Back to top</a>
       </footer>
     </div>

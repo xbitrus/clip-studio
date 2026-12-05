@@ -1,9 +1,9 @@
 ---
-name: video-wizard-studio
-description: Guide or perform a Video Wizard Studio browser workflow. Use for creating projects, selecting clips in Shorts, editing scenes or captions in Designer, reusing library items, and exporting saved revisions.
+name: clip-studio-studio
+description: Guide or perform a Clip Studio Studio browser workflow. Use for creating projects, selecting clips in Shorts, editing scenes or captions in Designer, reusing library items, and exporting saved revisions.
 ---
 
-# Use Video Wizard Studio
+# Use Clip Studio Studio
 
 Start at `/docs#studio` on the user's Studio instance. Use the browser if it is available and the user requested an action. For a walkthrough, provide links and steps the user can follow. If the session is signed out, let the user sign in through Studio.
 

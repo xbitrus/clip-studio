@@ -1,18 +1,18 @@
-# Video Wizard · base compartida Implementation Plan
+# Clip Studio · base compartida Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Dar a Video Wizard contratos temporales coherentes, proyectos/revisiones persistentes, recursos y bibliotecas versionadas, y un diagnóstico real de los transportes locales.
+**Goal:** Dar a Clip Studio contratos temporales coherentes, proyectos/revisiones persistentes, recursos y bibliotecas versionadas, y un diagnóstico real de los transportes locales.
 
 **Architecture:** Esquemas puros compartidos; servicios de negocio detrás de rutas delgadas; PostgreSQL como escritor único y disco local para archivos. El companion solo adapta transportes de agentes y consume la API, sin un segundo store.
 
 **Tech Stack:** Stack existente, Zod 4 para el paquete nuevo, Vitest y PostgreSQL aislado de pruebas; TypeScript/tsx para companion.
 
-**Spec:** [Diseño aprobado](../specs/2026-11-18-video-wizard-integral-design.md). Leer también [plan general y contratos](2026-11-18-video-wizard-integral.md).
+**Spec:** [Diseño aprobado](../specs/2026-11-18-clip-studio-integral-design.md). Leer también [plan general y contratos](2026-11-18-clip-studio-integral.md).
 
 ## Global Constraints
 
-Aplican todas las restricciones del plan general: un motor, milisegundos explícitos, revisión base, bibliotecas fijadas, sesiones existentes y uso local. `AGENTS.md` de Video Wizard exige servicios con lógica, rutas HTTP delgadas, módulos por feature, TypeScript estricto sin `any` y nombres de archivo kebab-case. No actualizar Remotion ni añadir `@remotion/gsap` para resolver los tiempos: este plan no requiere esa integración.
+Aplican todas las restricciones del plan general: un motor, milisegundos explícitos, revisión base, bibliotecas fijadas, sesiones existentes y uso local. `AGENTS.md` de Clip Studio exige servicios con lógica, rutas HTTP delgadas, módulos por feature, TypeScript estricto sin `any` y nombres de archivo kebab-case. No actualizar Remotion ni añadir `@remotion/gsap` para resolver los tiempos: este plan no requiere esa integración.
 
 ## Review Focus
 

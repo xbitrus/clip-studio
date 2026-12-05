@@ -1,5 +1,5 @@
 networks:
-  video-wizard-network:
+  clip-studio-network:
     driver: bridge
 
 volumes:
@@ -11,9 +11,9 @@ services:
   # PostgreSQL Database
   postgres:
     image: postgres:17-alpine
-    container_name: video-wizard-postgres
+    container_name: clip-studio-postgres
     networks:
-      - video-wizard-network
+      - clip-studio-network
     ports:
       - '127.0.0.1:5432:5432'
     environment:
@@ -36,9 +36,9 @@ services:
     build:
       context: .
       dockerfile: apps/web/Dockerfile
-    container_name: video-wizard-migrate
+    container_name: clip-studio-migrate
     networks:
-      - video-wizard-network
+      - clip-studio-network
     env_file:
       - .env.docker
     depends_on:
@@ -54,7 +54,7 @@ services:
       dockerfile: Dockerfile
     container_name: processing-engine
     networks:
-      - video-wizard-network
+      - clip-studio-network
     ports:
       - '127.0.0.1:8000:8000'
     volumes:
@@ -76,7 +76,7 @@ services:
       dockerfile: apps/remotion-server/Dockerfile
     container_name: remotion-server
     networks:
-      - video-wizard-network
+      - clip-studio-network
     ports:
       - '127.0.0.1:3001:3001'
     # Chromium (via Remotion) needs a large /dev/shm; Docker's 64MB default
@@ -84,8 +84,8 @@ services:
     shm_size: '2gb'
     environment:
       - STUDIO_RENDER_SECRET=${STUDIO_RENDER_SECRET:?Set the private service secret}
-      - STUDIO_EDITOR_ORIGIN=${STUDIO_EDITOR_ORIGIN:-http://app.video-wizard.localhost:3000}
-      - STUDIO_PREVIEW_ORIGIN=${STUDIO_PREVIEW_ORIGIN:-http://preview.video-wizard.localhost:3001}
+      - STUDIO_EDITOR_ORIGIN=${STUDIO_EDITOR_ORIGIN:-http://app.clip-studio.localhost:3000}
+      - STUDIO_PREVIEW_ORIGIN=${STUDIO_PREVIEW_ORIGIN:-http://preview.clip-studio.localhost:3001}
       - NODE_ENV=production
       - PORT=3001
       - STUDIO_EXPORT_STAGING=/var/studio-export-staging
@@ -110,9 +110,9 @@ services:
     build:
       context: .
       dockerfile: apps/web/Dockerfile
-    container_name: video-wizard-web
+    container_name: clip-studio-web
     networks:
-      - video-wizard-network
+      - clip-studio-network
     ports:
       - '127.0.0.1:3000:3000'
     env_file:
@@ -137,9 +137,9 @@ services:
     build:
       context: .
       dockerfile: apps/web/Dockerfile
-    container_name: video-wizard-worker
+    container_name: clip-studio-worker
     networks:
-      - video-wizard-network
+      - clip-studio-network
     env_file:
       - .env.docker
     environment:

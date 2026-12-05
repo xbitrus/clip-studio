@@ -4,7 +4,7 @@ import { signServiceToken, verifyServiceToken } from './index';
 
 const secret = randomBytes(40).toString('hex');
 const input = {
-  audience: 'video-wizard-renderer' as const,
+  audience: 'clip-studio-renderer' as const,
   scope: 'render.create',
   ownerId: randomUUID(),
   jobId: randomUUID(),
@@ -15,7 +15,7 @@ it('binds owner, operation, audience and exact five-minute admission', async () 
   expect(await verifyServiceToken(token, { ...input, secret, now })).toMatchObject(input);
   for (const invalid of [
     { scope: 'render.read' },
-    { audience: 'video-wizard-processing' as const },
+    { audience: 'clip-studio-processing' as const },
     { now: new Date(+now + 300000) },
     { secret: randomBytes(32).toString('hex') },
   ])
@@ -33,8 +33,8 @@ it('rejects a human EdDSA profile, invalid references and excessive lifetimes', 
     ownerId: input.ownerId,
     jobId: input.jobId,
     scope: input.scope,
-    iss: 'video-wizard-backend',
-    sub: 'video-wizard-worker',
+    iss: 'clip-studio-backend',
+    sub: 'clip-studio-worker',
     aud: input.audience,
     token_use: 'service',
     iat: now,

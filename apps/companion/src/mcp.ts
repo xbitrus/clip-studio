@@ -44,7 +44,7 @@ async function main() {
   });
 
   serveStdio(() => {
-    const server = new McpServer({ name: 'video-wizard', version: '0.1.0' });
+    const server = new McpServer({ name: 'clip-studio', version: '0.1.0' });
     const scope = [store.directory, requestId.data] as const;
     const noArguments = z.strictObject({});
     const commands = z.array(ProjectCommandSchema).min(1).max(100);
@@ -111,7 +111,7 @@ async function main() {
 
 main().catch(() => {
   console.error(
-    'Cannot start Video Wizard MCP. Pass --request-id with a Studio request UUID and check the companion configuration.'
+    'Cannot start Clip Studio MCP. Pass --request-id with a Studio request UUID and check the companion configuration.'
   );
   process.exitCode = 1;
 });

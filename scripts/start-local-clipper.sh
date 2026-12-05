@@ -18,10 +18,10 @@ if ! pg_ctl -D "$DB" status >/dev/null 2>&1; then
   chmod 700 "$SOCKET"
   pg_ctl -D "$DB" -l "$ROOT/.studio/local-db.log" -o "-h 127.0.0.1 -p 55439 -k \"$SOCKET\"" start
 fi
-printf '%s\n' 'Open http://app.video-wizard.localhost:3010/shorts'
+printf '%s\n' 'Open http://app.clip-studio.localhost:3010/shorts'
 if [ -x "$ROOT/.studio/bin/yt-dlp" ]; then
-  VIDEO_WIZARD_YTDLP_PATH="$ROOT/.studio/bin/yt-dlp"
-  export VIDEO_WIZARD_YTDLP_PATH
+  CLIP_STUDIO_YTDLP_PATH="$ROOT/.studio/bin/yt-dlp"
+  export CLIP_STUDIO_YTDLP_PATH
 fi
 cd "$ROOT/apps/web"
 exec ./node_modules/.bin/next dev --hostname 127.0.0.1 --port 3010

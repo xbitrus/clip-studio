@@ -2,11 +2,11 @@ import { randomUUID } from 'node:crypto';
 import { jwtVerify, SignJWT } from 'jose';
 import { z } from 'zod';
 
-const issuer = 'video-wizard-backend';
-const subject = 'video-wizard-worker';
+const issuer = 'clip-studio-backend';
+const subject = 'clip-studio-worker';
 const lifetime = 300;
 
-const audience = z.enum(['video-wizard-renderer', 'video-wizard-processing']);
+const audience = z.enum(['clip-studio-renderer', 'clip-studio-processing']);
 export type ServiceAudience = z.infer<typeof audience>;
 const reference = z.uuid().refine((value) => /^[1-8]$/.test(value[14] ?? ''));
 const operation = z.strictObject({

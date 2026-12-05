@@ -38,7 +38,7 @@ it('admits one job and limits status, cancellation and ranged artifacts to its t
     secret,
     rendersDir: directory,
     editorOrigin: 'http://localhost:3000',
-    previewOrigin: 'http://preview.video-wizard.localhost:3001',
+    previewOrigin: 'http://preview.clip-studio.localhost:3001',
   });
   const server = app.listen(0, '127.0.0.1');
   await once(server, 'listening');
@@ -65,7 +65,7 @@ it('admits one job and limits status, cancellation and ranged artifacts to its t
     authorization:
       'Bearer ' +
       (await signServiceToken(
-        { ownerId, jobId, audience: 'video-wizard-renderer', scope, ...extra },
+        { ownerId, jobId, audience: 'clip-studio-renderer', scope, ...extra },
         { secret }
       )),
     'content-type': 'application/json',
@@ -94,7 +94,7 @@ it('admits one job and limits status, cancellation and ranged artifacts to its t
     ).toBe(401);
     expect((await post({})).status).toBe(401);
     expect(
-      (await post(await headers('render.create', { audience: 'video-wizard-processing' }))).status
+      (await post(await headers('render.create', { audience: 'clip-studio-processing' }))).status
     ).toBe(401);
     expect(
       (await post({ ...(await headers('render.create')), 'x-studio-owner': ownerId })).status
@@ -157,7 +157,7 @@ it('admits one job and limits status, cancellation and ranged artifacts to its t
       authorization:
         'Bearer ' +
         (await signServiceToken(
-          { scope, audience: 'video-wizard-renderer', ownerId, ...refs },
+          { scope, audience: 'clip-studio-renderer', ownerId, ...refs },
           { secret }
         )),
     });

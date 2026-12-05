@@ -6,7 +6,7 @@ Registro de aceptación de la migración descrita en [authentication.md](authent
 
 La instalación del Mac se migró el 22 de noviembre de 2026 mediante `node scripts/local-studio.mjs migrate`. El controlador comprobó el destino de PostgreSQL, ejecutó el preflight y creó un respaldo CUSTOM privado verificable antes de aplicar `0008_better_auth`.
 
-La comparación antes y después conservó los UUID de los usuarios existentes, sus hashes heredados y las relaciones de propiedad de trabajos, proyectos, revisiones, recursos y bibliotecas. El seed explícito creó el propietario normal `demo@video-wizard.local`. Una segunda ejecución conservó su identidad, contraseña y catálogo. La contraseña y el respaldo están en archivos locales ignorados, con permisos 0600; su contenido no se publica aquí.
+La comparación antes y después conservó los UUID de los usuarios existentes, sus hashes heredados y las relaciones de propiedad de trabajos, proyectos, revisiones, recursos y bibliotecas. El seed explícito creó el propietario normal `demo@clip-studio.local`. Una segunda ejecución conservó su identidad, contraseña y catálogo. La contraseña y el respaldo están en archivos locales ignorados, con permisos 0600; su contenido no se publica aquí.
 
 La prueba de la instalación real ingresó con esa cuenta, abrió Proyectos y cerró sesión. Sus únicas escrituras fueron las del protocolo de autenticación. Las capturas a 800 y 1280 píxeles confirmaron que los controles de cuenta permanecen dentro de la barra lateral.
 

@@ -2,5 +2,5 @@
 
 This directory contains shared packages used across the monorepo:
 
-- `@video-wizard/ui` - Shared UI components
-- `@video-wizard/tsconfig` - Shared TypeScript configurations
+- `@clip-studio/ui` - Shared UI components
+- `@clip-studio/tsconfig` - Shared TypeScript configurations

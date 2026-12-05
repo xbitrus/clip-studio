@@ -297,9 +297,9 @@ def test_create_clip():
     assert os.path.exists(result["output_path"])
 ```
 
-## Integration with Video Wizard
+## Integration with Clip Studio
 
-The Smart Clipper integrates with the larger Video Wizard application:
+The Smart Clipper integrates with the larger Clip Studio application:
 
 1. **Upload Video:** User uploads video via `/upload` endpoint
 2. **Transcribe:** Get transcript with timestamps via `/transcribe`

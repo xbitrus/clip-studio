@@ -17,12 +17,12 @@ describe('companion client boundary', () => {
     ).toEqual({ PATH: '/bin', HOME: '/home/test' });
   });
   it('pins a local canonical origin and refuses credential redirects', async () => {
-    expect(canonicalOrigin('http://app.video-wizard.localhost:3150')).toBe(
-      'http://app.video-wizard.localhost:3150'
+    expect(canonicalOrigin('http://app.clip-studio.localhost:3150')).toBe(
+      'http://app.clip-studio.localhost:3150'
     );
     for (const origin of ['https://evil.test', 'http://u@localhost', 'http://localhost/?s=1'])
       expect(() => canonicalOrigin(origin)).toThrow();
-    const client = new StudioApi('http://app.video-wizard.localhost:3150');
+    const client = new StudioApi('http://app.clip-studio.localhost:3150');
     await expect(client.call('GET', '//evil.test', 'private')).rejects.toThrow();
   });
 });
@@ -38,7 +38,7 @@ it('uses the canonical Host on a local connection and stops at a redirect with n
     await once(server, 'listening');
     const address = server.address();
     if (!address || typeof address === 'string') throw Error('Missing port');
-    const host = 'app.video-wizard.localhost:' + address.port;
+    const host = 'app.clip-studio.localhost:' + address.port;
     await expect(
       new StudioApi('http://' + host).call('POST', '/api/studio/companion/bind', 'test', {
         provider: 'codex',

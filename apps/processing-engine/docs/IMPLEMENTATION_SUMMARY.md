@@ -333,7 +333,7 @@ const processVideo = async (videoPath: string) => {
 
 ## 📝 License
 
-MIT License - Part of the Video Wizard monorepo
+MIT License - Part of the Clip Studio monorepo
 
 ---
 

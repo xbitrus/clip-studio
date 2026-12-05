@@ -34,7 +34,7 @@ def test_claims_and_sibling_resources(machine, tmp_path, monkeypatch):
         data=dict(start_ms=0, end_ms=200, crop_mode="static", aspect_ratio="9:16"),
     )
     for invalid in [
-        dict(aud="video-wizard-renderer"),
+        dict(aud="clip-studio-renderer"),
         dict(token_use="user"),
         dict(ownerId="invalid"),
         dict(exp=1),
@@ -79,7 +79,7 @@ def test_cross_language_service_profile(machine):
       let token='';
       for await (const chunk of process.stdin) token+=chunk;
       const secret=process.env.STUDIO_RENDER_SECRET;
-      const input=await verifyServiceToken(token,{secret,audience:'video-wizard-processing',scope:'source.crop'});
+      const input=await verifyServiceToken(token,{secret,audience:'clip-studio-processing',scope:'source.crop'});
       process.stdout.write(await signServiceToken(input,{secret}));
     """
     web = Path(__file__).resolve().parents[1] / "remotion-server"
@@ -151,7 +151,7 @@ def test_real_http_crop_returns_only_this_operations_audio_video(
             assert (
                 client.post(
                     "/studio/crop-source",
-                    headers=machine("source.crop", aud="video-wizard-renderer"),
+                    headers=machine("source.crop", aud="clip-studio-renderer"),
                 ).status_code
                 == 401
             )

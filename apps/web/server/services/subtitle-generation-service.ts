@@ -83,7 +83,7 @@ export class SubtitleGenerationService {
     serviceKey(process.env.STUDIO_RENDER_SECRET ?? '');
     const headers = (scope: string, rendererJobId?: string) =>
       serviceHeaders({
-        audience: 'video-wizard-renderer',
+        audience: 'clip-studio-renderer',
         ownerId: owner,
         scope,
         jobId: webJobId,

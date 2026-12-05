@@ -335,4 +335,4 @@ Analyzes a transcript and returns viral clip suggestions.
 
 ## License
 
-Part of the Video Wizard monorepo project.
+Part of the Clip Studio monorepo project.

@@ -12,7 +12,7 @@ import { installStudioRoutes } from './studio-http';
 
 const evidence = resolve(
   process.env.STUDIO_NATIVE_EVIDENCE_DIR ||
-    '../../.superpowers/sdd/2026-11-18-video-wizard-03-generacion/r2-evidence'
+    '../../.superpowers/sdd/2026-11-18-clip-studio-03-generacion/r2-evidence'
 );
 it
   .skipIf(import.meta.env.MODE !== 'native')
@@ -67,8 +67,8 @@ it
       b = editor.listen(0, '127.0.0.1');
     await Promise.all([once(a, 'listening'), once(b, 'listening')]);
     const origin = (s) => 'http://127.0.0.1:' + s.address().port;
-    const editorUrl = 'http://app.video-wizard.localhost:' + b.address().port;
-    const previewUrl = 'http://preview.video-wizard.localhost:' + a.address().port;
+    const editorUrl = 'http://app.clip-studio.localhost:' + b.address().port;
+    const previewUrl = 'http://preview.clip-studio.localhost:' + a.address().port;
     const secret = randomBytes(40).toString('hex'),
       instance = randomUUID();
     snapshot.document.id = randomUUID();
@@ -89,7 +89,7 @@ it
             'Bearer ' +
             (await signServiceToken(
               {
-                audience: 'video-wizard-renderer',
+                audience: 'clip-studio-renderer',
                 scope: 'preview.create',
                 ownerId: snapshot.ownerId,
                 projectId: snapshot.document.id,

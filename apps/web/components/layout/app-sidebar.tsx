@@ -126,7 +126,7 @@ export function AppSidebar({
           ) : (
             <Video aria-hidden="true" size={18} />
           )}{' '}
-          Video Wizard
+          Clip Studio
         </Link>
         {items}
         {localMode && <div className="clipper-sidebar-footer">Local workspace</div>}
@@ -147,7 +147,7 @@ export function AppSidebar({
           <Menu aria-hidden="true" size={20} />
         </button>
         <Link href="/" className="font-semibold">
-          Video Wizard
+          Clip Studio
         </Link>
       </div>
       <dialog

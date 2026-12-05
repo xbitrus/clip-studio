@@ -9,7 +9,7 @@ export default function Page() {
       {/* Hero Section */}
       <div className="text-center mb-16">
         <h1 className="text-5xl font-bold mb-4 bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-          Video Wizard
+          Clip Studio
         </h1>
         <p className="text-xl text-gray-600 mb-6">
           Transforma tus videos largos en clips virales con IA
@@ -24,11 +24,11 @@ export default function Page() {
 
       {/* Main Features Grid */}
       <div className="grid md:grid-cols-2 gap-8 mb-12">
-        {/* Video Wizard - Full Pipeline */}
+        {/* Clip Studio - Full Pipeline */}
         <Card className="p-8 hover:shadow-2xl transition-all duration-300 border-2 border-blue-200">
           <div className="mb-4">
             <div className="text-5xl mb-4">🎬</div>
-            <h2 className="text-2xl font-bold mb-2">Video Wizard</h2>
+            <h2 className="text-2xl font-bold mb-2">Clip Studio</h2>
             <Badge className="mb-4">Recomendado</Badge>
           </div>
           
@@ -56,7 +56,7 @@ export default function Page() {
             </div>
           </div>
 
-          <Link href="/video-wizard">
+          <Link href="/clip-studio">
             <Button className="w-full" size="lg">
               Comenzar 🚀
             </Button>

@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-const origin = 'http://app.video-wizard.localhost:3000';
+const origin = 'http://app.clip-studio.localhost:3000';
 const authWrites = new Set([
   '/api/auth/sign-in/email',
   '/api/auth/sign-out',
@@ -30,8 +30,8 @@ export async function checkLocalStudio(root) {
     await file.close();
   }
   assert.ok(
-    credential.format === 'video-wizard/bootstrap-user/v1' &&
-      credential.email === 'demo@video-wizard.local' &&
+    credential.format === 'clip-studio/bootstrap-user/v1' &&
+      credential.email === 'demo@clip-studio.local' &&
       typeof credential.password === 'string',
     'This smoke check expects the local demo bootstrap account.'
   );

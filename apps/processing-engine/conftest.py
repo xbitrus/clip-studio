@@ -14,9 +14,9 @@ def machine(monkeypatch):
     def headers(scope, **changes):
         now = int(time.time())
         claims = dict(
-            iss="video-wizard-backend",
-            aud="video-wizard-processing",
-            sub="video-wizard-worker",
+            iss="clip-studio-backend",
+            aud="clip-studio-processing",
+            sub="clip-studio-worker",
             token_use="service",
             scope=scope,
             iat=now,

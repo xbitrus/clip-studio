@@ -77,8 +77,8 @@ async function start() {
     renderer = 'vw-r4-render-' + randomUUID().slice(0, 8);
   const password = randomBytes(24).toString('hex'),
     dbName = 'r4_acceptance_test',
-    origin = 'http://app.video-wizard.localhost:' + webPort,
-    preview = 'http://preview.video-wizard.localhost:' + renderPort;
+    origin = 'http://app.clip-studio.localhost:' + webPort,
+    preview = 'http://preview.clip-studio.localhost:' + renderPort;
   const connection = 'postgres://postgres:' + password + '@127.0.0.1:' + pgPort + '/' + dbName;
   const renderEnv = {
     ...common,
@@ -188,7 +188,7 @@ async function start() {
       'REMOTION_SERVE_URL=http://127.0.0.1:1',
       '--workdir',
       '/app/apps/remotion-server',
-      'video-wizard-r2-review:local',
+      'clip-studio-r2-review:local',
       'node',
       '--import',
       'tsx',

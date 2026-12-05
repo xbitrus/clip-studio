@@ -11,8 +11,8 @@ const assetId = 'cf1d2084-6e9f-4f11-a410-097afdb01f25';
 afterEach(() => vi.unstubAllEnvs());
 it('exports an owned source with timed captions, credit and audio', async () => {
   vi.stubEnv('NODE_ENV', 'development');
-  vi.stubEnv('VIDEO_WIZARD_LOCAL_MODE', '1');
-  vi.stubEnv('VIDEO_WIZARD_LOCAL_USER_ID', owner);
+  vi.stubEnv('CLIP_STUDIO_LOCAL_MODE', '1');
+  vi.stubEnv('CLIP_STUDIO_LOCAL_USER_ID', owner);
   vi.stubEnv('BETTER_AUTH_URL', 'http://localhost:3010');
   const dir = await mkdtemp(join(tmpdir(), 'clip-test-'));
   const source = join(dir, 'source.mp4');
@@ -103,8 +103,8 @@ it('exports an owned source with timed captions, credit and audio', async () => 
 
 it('exports the part selected by the source-relative focal point and keeps contain centered', async () => {
   vi.stubEnv('NODE_ENV', 'development');
-  vi.stubEnv('VIDEO_WIZARD_LOCAL_MODE', '1');
-  vi.stubEnv('VIDEO_WIZARD_LOCAL_USER_ID', owner);
+  vi.stubEnv('CLIP_STUDIO_LOCAL_MODE', '1');
+  vi.stubEnv('CLIP_STUDIO_LOCAL_USER_ID', owner);
   vi.stubEnv('BETTER_AUTH_URL', 'http://localhost:3010');
   const dir = await mkdtemp(join(tmpdir(), 'clip-crop-test-'));
   const source = join(dir, 'source.mp4');

@@ -15,7 +15,7 @@ it.skipIf(import.meta.env.MODE !== 'contained')(
   async () => {
     const evidence =
       process.env.STUDIO_NATIVE_EVIDENCE_DIR ||
-      '../../.superpowers/sdd/2026-11-18-video-wizard-03-generacion/r2-evidence';
+      '../../.superpowers/sdd/2026-11-18-clip-studio-03-generacion/r2-evidence';
     const workspace = (await readFile(join(evidence, 'workspace.txt'), 'utf8')).trim();
     const snapshot = JSON.parse(
       await readFile(join(workspace, 'noticias-liquid-glass', 'fixture.json'), 'utf8')
@@ -41,7 +41,7 @@ it.skipIf(import.meta.env.MODE !== 'contained')(
             'Bearer ' +
             (await signServiceToken(
               {
-                audience: 'video-wizard-renderer',
+                audience: 'clip-studio-renderer',
                 ownerId,
                 scope,
                 ...refs,
@@ -180,7 +180,7 @@ it.skipIf(import.meta.env.MODE !== 'contained')(
           'RENDER_CONCURRENCY=2',
           '-e',
           'RENDERS_DIR=/tmp/technical-renders',
-          process.env.STUDIO_TEST_RENDER_IMAGE || 'video-wizard-renderer:local',
+          process.env.STUDIO_TEST_RENDER_IMAGE || 'clip-studio-renderer:local',
         ],
         { ...process.env, STUDIO_RENDER_SECRET: secret }
       );

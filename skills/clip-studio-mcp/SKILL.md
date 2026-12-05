@@ -1,9 +1,9 @@
 ---
-name: video-wizard-mcp
-description: Use Video Wizard's local MCP from Codex or Claude Code for a linked Studio request. Use to inspect editor context, plan Shorts ranges, or stage a storyboard or reusable component proposal for review.
+name: clip-studio-mcp
+description: Use Clip Studio's local MCP from Codex or Claude Code for a linked Studio request. Use to inspect editor context, plan Shorts ranges, or stage a storyboard or reusable component proposal for review.
 ---
 
-# Use Video Wizard MCP
+# Use Clip Studio MCP
 
 If the tool is already connected, start with `studio_get_request_context`. Confirm the request kind, project, base revision, engine, and selected element against the user's task. If there is no active request, follow the pairing, dispatch, and client setup in `docs/companion.md`. The MCP uses the same checkout and private companion directory as the dispatched request. Configure the request UUID through `--request-id`.
 

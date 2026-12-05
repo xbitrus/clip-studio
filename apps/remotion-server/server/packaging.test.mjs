@@ -102,7 +102,7 @@ packageTest(
           '4s',
           '--health-retries',
           '50',
-          process.env.STUDIO_TEST_RENDER_IMAGE || 'video-wizard-renderer:local',
+          process.env.STUDIO_TEST_RENDER_IMAGE || 'clip-studio-renderer:local',
         ],
         { env: { ...process.env, STUDIO_RENDER_SECRET: randomUUID() } }
       );

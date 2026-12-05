@@ -125,7 +125,7 @@ All connections use proper TypeScript types:
    cd apps/web && pnpm dev
    ```
 
-2. Navigate to `/video-wizard`
+2. Navigate to `/clip-studio`
 
 3. Upload a video (MP4 recommended)
 

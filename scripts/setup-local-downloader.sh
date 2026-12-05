@@ -2,9 +2,9 @@
 # Install the video downloader in this project, not into the system Python.
 set -eu
 ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
-PYTHON=${VIDEO_WIZARD_PYTHON:-python3}
+PYTHON=${CLIP_STUDIO_PYTHON:-python3}
 if ! command -v "$PYTHON" >/dev/null 2>&1; then
-  printf '%s\n' 'Python 3.10 or newer is required. Set VIDEO_WIZARD_PYTHON to its executable.' >&2
+  printf '%s\n' 'Python 3.10 or newer is required. Set CLIP_STUDIO_PYTHON to its executable.' >&2
   exit 1
 fi
 PYTHON=$(command -v "$PYTHON")

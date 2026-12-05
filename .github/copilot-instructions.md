@@ -1,6 +1,6 @@
-# GitHub Copilot Instructions for Video Wizard
+# GitHub Copilot Instructions for Clip Studio
 
-You are working on the Video Wizard project, a full-stack application for AI-powered video content analysis.
+You are working on the Clip Studio project, a full-stack application for AI-powered video content analysis.
 
 ## Context Files
 

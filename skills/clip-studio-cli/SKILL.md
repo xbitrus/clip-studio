@@ -1,11 +1,11 @@
 ---
-name: video-wizard-cli
-description: Run or configure Video Wizard's clipping CLI. Use for browser-authorized login, rendering source paths or URLs, watching a media folder, handing off agent-selected ranges, and resuming exports.
+name: clip-studio-cli
+description: Run or configure Clip Studio's clipping CLI. Use for browser-authorized login, rendering source paths or URLs, watching a media folder, handing off agent-selected ranges, and resuming exports.
 ---
 
-# Use the Video Wizard CLI
+# Use the Clip Studio CLI
 
-Run from the Video Wizard checkout root. Read `docs/clip-cli.md` for installation, origin, and service requirements. The web app, database, worker, and renderer must be available. Transcription also uses the processing engine.
+Run from the Clip Studio checkout root. Read `docs/clip-cli.md` for installation, origin, and service requirements. The web app, database, worker, and renderer must be available. Transcription also uses the processing engine.
 
 1. Resolve the source, output directory, optional defaults file, and requested clip boundaries. Use `clip` for a single file or URL and `watch` for a local directory.
 2. Use an existing CLI session for the configured Studio origin. If Studio requests authentication, run `pnpm clip login` with the same `--config` if supplied. Show the user the printed URL and comparison code promptly so they can approve from their browser session.

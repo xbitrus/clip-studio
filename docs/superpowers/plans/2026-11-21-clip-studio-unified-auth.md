@@ -1,26 +1,26 @@
-# Video Wizard Unified Authentication Implementation Plan
+# Clip Studio Unified Authentication Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Every Video Wizard tool, API and media operation resolves one authenticated owner, using Better Auth and verified JWTs, with preserved accounts and an idempotent local user seed.
+**Goal:** Every Clip Studio tool, API and media operation resolves one authenticated owner, using Better Auth and verified JWTs, with preserved accounts and an idempotent local user seed.
 
 **Architecture:** Better Auth in the existing Next.js backend with PostgreSQL/Drizzle and its React client. User JWTs authorize API calls; verified HttpOnly sessions support SSR/media. Separate short-lived service JWTs protect Python/renderer; owned assets/jobs replace browser-supplied paths.
 
 **Tech Stack:** Better Auth 1.7.27, Next.js 16.1.1, React 19.2.3, Drizzle ORM 0.45.2 (required patch from 0.45.1), PostgreSQL, jose, FastAPI, Express, Vitest.
 
-**Spec:** `docs/superpowers/specs/2026-11-21-video-wizard-unified-auth-design.md`
+**Spec:** `docs/superpowers/specs/2026-11-21-clip-studio-unified-auth-design.md`
 
 ## Global Constraints
 
 - Preserve `users` UUIDs, all owner relations, storage paths, immutable library versions and CAS history. Do not recreate users or reset the real database.
 - Better Auth and its adapter are pinned to 1.7.27; apply only the required Drizzle ORM patch 0.45.1 to 0.45.2, without upgrading Next/React/Drizzle Kit wholesale.
-- User JWT: EdDSA, TTL 15 minutes, issuer BETTER_AUTH_URL, audience video-wizard-api, UUID sub, active session sid, token_use user. Only whitelisted nonsecret claims.
+- User JWT: EdDSA, TTL 15 minutes, issuer BETTER_AUTH_URL, audience clip-studio-api, UUID sub, active session sid, token_use user. Only whitelisted nonsecret claims.
 - Better Auth session: 7 days, daily renewal, HttpOnly, SameSite Lax, Secure on HTTPS, active database validation without revocation-stale session cache.
-- Service JWT: HS256, TTL 5 minutes, issuer video-wizard-backend, audience video-wizard-processing or video-wizard-renderer, sub video-wizard-worker, token_use service, UUID ownerId and operation scope/refs. Distinct secret from Better Auth, at least 32 bytes; reuse private STUDIO_RENDER_SECRET.
+- Service JWT: HS256, TTL 5 minutes, issuer clip-studio-backend, audience clip-studio-processing or clip-studio-renderer, sub clip-studio-worker, token_use service, UUID ownerId and operation scope/refs. Distinct secret from Better Auth, at least 32 bytes; reuse private STUDIO_RENDER_SECRET.
 - Invalid Bearer never falls back to a valid cookie. No tokens in localStorage, querystrings, logs, prompts or argv. No arbitrary cross-origin credential CORS.
 - Every functional page/API requires authentication; signin/signup/static UI/auth protocol/JWKS/minimal health and data-free preview bootstrap are documented exceptions. Preserve existing limited preview capability protocol and TTL.
 - Keep owner 404, unauthenticated 401, stale revision 409, private/no-store and media Range semantics. Do not automatically retry ambiguous mutations.
-- Seed default email demo@video-wizard.local/name Usuario de prueba, explicit password env or generated private ignored .studio/bootstrap-user.json mode 0600. Existing users never reset. Reuse provisionCatalog, no new RBAC/OAuth/email service.
+- Seed default email demo@clip-studio.local/name Usuario de prueba, explicit password env or generated private ignored .studio/bootstrap-user.json mode 0600. Existing users never reset. Reuse provisionCatalog, no new RBAC/OAuth/email service.
 - User-facing UI Spanish; code/comments English. No new voice/content generation. Technical fixture renders allowed. Tests only databases ending in \_test.
 - Preserve existing local R2 commit 98a0c5d as unreviewed integration work; no unrelated video changes, no accidental main merge or publication.
 
@@ -61,7 +61,7 @@
 **Files:**
 
 - Create: `apps/web/lib/{auth-client,authenticated-fetch,safe-return-path}.ts`, `apps/web/features/auth/{components,lib}/` focused session UI/controllers and tests, optional shared `apps/web/server/auth/page-policy.ts`.
-- Modify: `apps/web/app/{layout,signin/page,signup/page,page,video-wizard/page,subtitle-generator/page,content-intelligence/page}.tsx`, all existing protected page guards, `apps/web/components/layout/app-sidebar.tsx`, `apps/web/features/studio-projects/project-api.ts`, `apps/web/features/studio-shorts/lib/api.ts`, studio library API clients, `apps/web/features/studio-designer/{components/designer.tsx,hooks/use-project-session.ts}`, legacy browser fetch callers under `features/video`, `lib/hooks` and content intelligence, `apps/web/features/video/hooks/use-brand-kit.ts`.
+- Modify: `apps/web/app/{layout,signin/page,signup/page,page,clip-studio/page,subtitle-generator/page,content-intelligence/page}.tsx`, all existing protected page guards, `apps/web/components/layout/app-sidebar.tsx`, `apps/web/features/studio-projects/project-api.ts`, `apps/web/features/studio-shorts/lib/api.ts`, studio library API clients, `apps/web/features/studio-designer/{components/designer.tsx,hooks/use-project-session.ts}`, legacy browser fetch callers under `features/video`, `lib/hooks` and content intelligence, `apps/web/features/video/hooks/use-brand-kit.ts`.
 - Tests: `apps/web/lib/{safe-return-path,authenticated-fetch}.test.ts`, focused auth page/shell tests, `apps/web/features/studio-designer/hooks/use-project-session.test.tsx`, page policy/HTTP acceptance tests.
 
 **Interfaces:**

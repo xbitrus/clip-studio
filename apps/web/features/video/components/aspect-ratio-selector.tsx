@@ -22,7 +22,7 @@ const RATIO_ICONS: Record<AspectRatio, React.ReactNode> = {
  * AspectRatioSelector Component
  *
  * Grid of clickable cards for selecting the output aspect ratio.
- * Used in both Video Wizard and Subtitle Generator flows.
+ * Used in both Clip Studio and Subtitle Generator flows.
  */
 export function AspectRatioSelector({
   selected,

@@ -14,7 +14,7 @@ interface VideoHeaderProps {
  * Header section for the video feature
  */
 export function VideoHeader({
-  title = 'Video Wizard 🎬',
+  title = 'Clip Studio 🎬',
   description = 'Upload your video, extract subtitles, and discover viral clips automatically',
   badges = ['Automatic transcription', 'AI analysis', 'Viral clips'],
 }: VideoHeaderProps) {

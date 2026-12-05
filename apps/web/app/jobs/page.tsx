@@ -16,7 +16,7 @@ import {
 export const dynamic = 'force-dynamic';
 
 export const metadata = {
-  title: 'Activity · Video Wizard',
+  title: 'Activity · Clip Studio',
 };
 
 const TYPE_LABELS: Record<JobType, string> = {

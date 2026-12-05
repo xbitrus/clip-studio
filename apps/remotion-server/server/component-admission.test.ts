@@ -29,7 +29,7 @@ it('binds compile and check admission to the signed owner, project, proposal and
         Authorization:
           'Bearer ' +
           (await signServiceToken(
-            { audience: 'video-wizard-renderer', scope, ownerId, projectId, proposalId },
+            { audience: 'clip-studio-renderer', scope, ownerId, projectId, proposalId },
             { secret }
           )),
       },

@@ -15,8 +15,8 @@ const generate = (output: unknown) =>
 
 beforeEach(() => {
   vi.stubEnv('NODE_ENV', 'development');
-  vi.stubEnv('VIDEO_WIZARD_LOCAL_MODE', '1');
-  vi.stubEnv('VIDEO_WIZARD_LOCAL_USER_ID', assetId);
+  vi.stubEnv('CLIP_STUDIO_LOCAL_MODE', '1');
+  vi.stubEnv('CLIP_STUDIO_LOCAL_USER_ID', assetId);
   vi.stubEnv('BETTER_AUTH_URL', 'http://localhost:3010');
 });
 afterEach(() => {

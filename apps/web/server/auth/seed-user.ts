@@ -23,7 +23,7 @@ interface SeedResult {
   credentialFile?: string;
 }
 
-const bootstrapFormat = 'video-wizard/bootstrap-user/v1';
+const bootstrapFormat = 'clip-studio/bootstrap-user/v1';
 
 async function recoverCredential(path: string, email: string) {
   const invalid = () =>

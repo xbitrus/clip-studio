@@ -44,7 +44,7 @@ it('jwtRejectsRevocationAndInvalidBearerWithCookie', async () => {
       'sub',
       'token_use',
     ]);
-    expect(claims).toMatchObject({ iss: baseURL, aud: 'video-wizard-api', token_use: 'user' });
+    expect(claims).toMatchObject({ iss: baseURL, aud: 'clip-studio-api', token_use: 'user' });
     expect(claims.exp! - claims.iat!).toBe(900);
     expect(decodeProtectedHeader(token).alg).toBe('EdDSA');
     expect(typeof decodeProtectedHeader(token).kid).toBe('string');

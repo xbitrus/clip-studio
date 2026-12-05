@@ -22,7 +22,7 @@ assignees: ''
 
 ## Environment
 
-- Video Wizard commit: <!-- `git rev-parse --short HEAD` -->
+- Clip Studio commit: <!-- `git rev-parse --short HEAD` -->
 - OS: <!-- macOS 14 / Ubuntu 22.04 / Windows 11 -->
 - Running via: <!-- `docker compose up` / `pnpm dev` / production deploy -->
 - Browser (if UI bug):

@@ -68,13 +68,13 @@ function runDownloader(args: string[], signal?: AbortSignal): Promise<void> {
     // `ulimit` is set before exec, so the downloader and its FFmpeg children inherit
     // a kernel-enforced per-file ceiling. No user input is evaluated as shell code.
     // Using 1 KiB units is conservative for shells whose blocks are 512 bytes.
-    const downloader = process.env.VIDEO_WIZARD_YTDLP_PATH || 'yt-dlp';
+    const downloader = process.env.CLIP_STUDIO_YTDLP_PATH || 'yt-dlp';
     const command = grouped ? '/bin/sh' : downloader;
     const commandArgs = grouped
       ? [
           '-c',
           'ulimit -f "$1" || exit 125; shift; exec "$@"',
-          'video-wizard',
+          'clip-studio',
           String(Math.floor(MAX_BYTES / 1024)),
           downloader,
           ...args,
@@ -180,7 +180,7 @@ export async function importLocalYouTube(
     throw new ValidationError(
       'Enter a valid YouTube video, X post, Twitch VOD or Twitch clip link.'
     );
-  const directory = await mkdtemp(join(tmpdir(), 'video-wizard-youtube-'));
+  const directory = await mkdtemp(join(tmpdir(), 'clip-studio-youtube-'));
   const path = join(directory, 'source.mp4');
   try {
     await runDownloader(

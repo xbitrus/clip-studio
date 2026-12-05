@@ -1,12 +1,12 @@
-# Integración de Motion Studio con Video Wizard
+# Integración de Motion Studio con Clip Studio
 
-Fecha: 18 de noviembre de 2026. Análisis de `el-frontend/video-wizard`, rama `main`, commit `cab50b873ca60f18e3a72106855822d31d0c3558`, contrastado con este repositorio. Revisión estática: no se instaló ni ejecutó el stack de Video Wizard y no se modificó el repositorio remoto.
+Fecha: 18 de noviembre de 2026. Análisis de `el-frontend/clip-studio`, rama `main`, commit `cab50b873ca60f18e3a72106855822d31d0c3558`, contrastado con este repositorio. Revisión estática: no se instaló ni ejecutó el stack de Clip Studio y no se modificó el repositorio remoto.
 
-Actualización de alcance: Carlos definió después un estudio integral con shorts, diseñador, componentes, plantillas, estilos y marcas independientes, selección explícita del motor y soporte de Codex/Claude. Véase `../product/2026-11-18-video-wizard-estudio-integral.md`; esas decisiones prevalecen sobre las recomendaciones iniciales de este análisis.
+Actualización de alcance: Carlos definió después un estudio integral con shorts, diseñador, componentes, plantillas, estilos y marcas independientes, selección explícita del motor y soporte de Codex/Claude. Véase `../product/2026-11-18-clip-studio-estudio-integral.md`; esas decisiones prevalecen sobre las recomendaciones iniciales de este análisis.
 
 ## Recomendación
 
-Usar **Video Wizard como producto principal**, incorporar la experiencia de edición de Motion Studio y separar el documento del proyecto de su motor de render.
+Usar **Clip Studio como producto principal**, incorporar la experiencia de edición de Motion Studio y separar el documento del proyecto de su motor de render.
 
 Recomiendo empezar con **dos adaptadores de render y un único modelo de proyecto**. Esto permite reutilizar las composiciones HyperFrames existentes sin rehacerlas para el primer hito. En paralelo, una prueba acotada de **Remotion + GSAP** determinará si conviene converger después hacia un solo motor. Mantener dos motores de forma permanente solo se justifica si cada uno aporta ventajas comprobadas.
 
@@ -14,13 +14,13 @@ El híbrido puede existir a tres niveles distintos: interfaz y servicios compart
 
 ## Qué existe y qué falta
 
-| Área | Video Wizard | Motion Studio | Integración propuesta |
+| Área | Clip Studio | Motion Studio | Integración propuesta |
 |---|---|---|---|
-| Producto y navegación | Next.js 16, UI compartida y rutas de subtítulos, clips, análisis y trabajos | Editor especializado de boletines | Video Wizard conserva la aplicación principal; añadir un flujo de guion/noticias |
-| Identidad | Auth.js con credenciales y usuarios en PostgreSQL | Uso local en el Mac | Reutilizar la identidad de Video Wizard para proyectos y permisos |
+| Producto y navegación | Next.js 16, UI compartida y rutas de subtítulos, clips, análisis y trabajos | Editor especializado de boletines | Clip Studio conserva la aplicación principal; añadir un flujo de guion/noticias |
+| Identidad | Auth.js con credenciales y usuarios en PostgreSQL | Uso local en el Mac | Reutilizar la identidad de Clip Studio para proyectos y permisos |
 | Procesamiento | FastAPI, Whisper, FFmpeg y recorte inteligente | Voz por escena y timings medidos | Compartir la biblioteca de assets y los resultados de transcripción |
 | Render | Servicio Remotion separado y composiciones compartidas | HTML + GSAP con HyperFrames | Adaptadores con contrato de entrada, progreso, cancelación y resultado común |
-| Edición | Edición de subtítulos y plantillas; estado del flujo en React | Escenas, textos, captions, historial, conflictos y feedback contextual | Documento editable persistente y revisiones en la base de Video Wizard |
+| Edición | Edición de subtítulos y plantillas; estado del flujo en React | Escenas, textos, captions, historial, conflictos y feedback contextual | Documento editable persistente y revisiones en la base de Clip Studio |
 | Estilos | Nueve plantillas de captions y Brand Kit | Tres estilos completos de escena, fuentes y movimiento | Separar estilo de escena, plantilla de captions y marca |
 | Trabajos | Cola PostgreSQL, retries y progreso por usuario | Procesos locales y recibos de solicitudes al chat | Reutilizar la cola durable; mantener distinta una solicitud al agente de un render ejecutable |
 
@@ -32,7 +32,7 @@ La ampliación afecta también a las entradas de render: la ruta Next de subtít
 
 ### A. Puente entre las aplicaciones existentes
 
-Video Wizard añade una sección para abrir o consumir Motion Studio como servicio local. Los assets y el MP4 final pasan a Video Wizard.
+Clip Studio añade una sección para abrir o consumir Motion Studio como servicio local. Los assets y el MP4 final pasan a Clip Studio.
 
 - Esfuerzo inicial relativo: bajo.
 - Reutilización inmediata: alta.
@@ -42,9 +42,9 @@ Video Wizard añade una sección para abrir o consumir Motion Studio como servic
 
 Un iframe puede alojar un editor en la interfaz; esto no convierte automáticamente su animación en una composición determinista de Remotion.
 
-### B. Video Wizard con modelo común y dos motores
+### B. Clip Studio con modelo común y dos motores
 
-La interfaz, los proyectos, los assets, el historial y los trabajos pertenecen a Video Wizard. `RemotionRenderAdapter` y `HyperFramesRenderAdapter` consumen una revisión inmutable del mismo documento.
+La interfaz, los proyectos, los assets, el historial y los trabajos pertenecen a Clip Studio. `RemotionRenderAdapter` y `HyperFramesRenderAdapter` consumen una revisión inmutable del mismo documento.
 
 - Esfuerzo inicial relativo: medio.
 - Reutilización: alta, incluida la salida HTML de este repositorio.
@@ -64,13 +64,13 @@ Portar el layout de las escenas a React y reutilizar los principios de movimient
 - Costes: adaptar escenas, validar fidelidad y actualizar de forma coordinada las dependencias de Remotion.
 - Uso recomendado: posible destino de simplificación tras una prueba de paridad.
 
-La documentación marca `@remotion/gsap` desde **4.0.517**. El lockfile revisado de Video Wizard resuelve Remotion **4.0.405**. Esta vía requiere actualizar y alinear `remotion` y sus paquetes; no basta con añadir un import. GSAP debe quedar subordinado al frame de Remotion, con timeline pausada y búsqueda determinista. HyperFrames, sus hosts de subcomposiciones y sus atributos de render no se convierten automáticamente mediante ese paquete.
+La documentación marca `@remotion/gsap` desde **4.0.517**. El lockfile revisado de Clip Studio resuelve Remotion **4.0.405**. Esta vía requiere actualizar y alinear `remotion` y sus paquetes; no basta con añadir un import. GSAP debe quedar subordinado al frame de Remotion, con timeline pausada y búsqueda determinista. HyperFrames, sus hosts de subcomposiciones y sus atributos de render no se convierten automáticamente mediante ese paquete.
 
 ## Arquitectura propuesta
 
 ```text
 Video o YouTube ── Whisper / recorte ─┐
-                                    ├─ Documento del proyecto ─ Editor Video Wizard
+                                    ├─ Documento del proyecto ─ Editor Clip Studio
 Resumen de Dottie ─ guion / escenas ─┘          │                    │
                                               │                    └─ Companion local ↔ este chat
                                               │                                      ↔ ElevenLabs
@@ -112,7 +112,7 @@ También conviene retirar rutas de desarrollo con datos de ejemplo antes de conv
 
 ## Primer hito recomendado
 
-Importar el boletín existente de 55 segundos como un proyecto editable de Video Wizard, conservando los archivos de audio y captions. Debe permitir elegir los tres estilos, cambiar un titular y un caption, enviar feedback a esta conversación, recibir un cambio guardado y exportar una revisión identificable con historial.
+Importar el boletín existente de 55 segundos como un proyecto editable de Clip Studio, conservando los archivos de audio y captions. Debe permitir elegir los tres estilos, cambiar un titular y un caption, enviar feedback a esta conversación, recibir un cambio guardado y exportar una revisión identificable con historial.
 
 Antes de decidir mantener dos motores, portar **una escena de 12,4 segundos** con Liquid Glass a Remotion + GSAP. Comparar fuentes, blur, tarjetas, movimiento, seek hacia delante/atrás, sincronía de voz y frames exportados. Medir render en el Mac y en Docker con la misma entrada y calidad. El coste de integración, la fidelidad y las mediciones decidirán si completar el port de las seis escenas o mantener HyperFrames para composiciones específicas.
 

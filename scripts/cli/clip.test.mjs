@@ -10,7 +10,7 @@ import { setTimeout as sleep } from 'node:timers/promises';
 import { test } from 'node:test';
 
 test('one-shot clips use Studio exports and resume without resubmitting', async (t) => {
-  const root = await mkdtemp(join(tmpdir(), 'video-wizard-cli-'));
+  const root = await mkdtemp(join(tmpdir(), 'clip-studio-cli-'));
   t.after(() => rm(root, { recursive: true, force: true }));
   const input = join(root, 'source.mp4');
   const output = join(root, 'output');
@@ -20,8 +20,8 @@ test('one-shot clips use Studio exports and resume without resubmitting', async 
   const projectId = randomUUID();
   const revision = randomUUID();
   const jobId = randomUUID();
-  const artifact = process.env.VIDEO_WIZARD_TEST_MP4
-    ? await readFile(process.env.VIDEO_WIZARD_TEST_MP4)
+  const artifact = process.env.CLIP_STUDIO_TEST_MP4
+    ? await readFile(process.env.CLIP_STUDIO_TEST_MP4)
     : Buffer.from('rendered MP4 fixture');
   const hash = createHash('sha256').update(artifact).digest('hex');
   const calls = [];
@@ -105,7 +105,7 @@ test('one-shot clips use Studio exports and resume without resubmitting', async 
         '--ranges',
         rangesPath,
       ],
-      { env: { ...process.env, VIDEO_WIZARD_SESSION_COOKIE: 'studio=test' } }
+      { env: { ...process.env, CLIP_STUDIO_SESSION_COOKIE: 'studio=test' } }
     );
     let stderr = '';
     child.stderr.on('data', (chunk) => {
@@ -151,9 +151,9 @@ test('one-shot clips use Studio exports and resume without resubmitting', async 
     {
       env: {
         ...process.env,
-        VIDEO_WIZARD_SESSION_COOKIE: '',
-        VIDEO_WIZARD_EMAIL: 'fixture@example.test',
-        VIDEO_WIZARD_PASSWORD: 'fixture',
+        CLIP_STUDIO_SESSION_COOKIE: '',
+        CLIP_STUDIO_EMAIL: 'fixture@example.test',
+        CLIP_STUDIO_PASSWORD: 'fixture',
       },
     }
   );
@@ -195,7 +195,7 @@ test('one-shot clips use Studio exports and resume without resubmitting', async 
 });
 
 test('login exchanges a browser-approved device code and reuses the CLI session', async (t) => {
-  const root = await mkdtemp(join(tmpdir(), 'video-wizard-login-'));
+  const root = await mkdtemp(join(tmpdir(), 'clip-studio-login-'));
   t.after(() => rm(root, { recursive: true, force: true }));
   const config = join(root, 'defaults.json');
   const calls = [];
@@ -237,9 +237,9 @@ test('login exchanges a browser-approved device code and reuses the CLI session'
   const env = {
     ...process.env,
     XDG_CONFIG_HOME: root,
-    VIDEO_WIZARD_SESSION_COOKIE: '',
-    VIDEO_WIZARD_EMAIL: '',
-    VIDEO_WIZARD_PASSWORD: '',
+    CLIP_STUDIO_SESSION_COOKIE: '',
+    CLIP_STUDIO_EMAIL: '',
+    CLIP_STUDIO_PASSWORD: '',
   };
   const run = async (args) => {
     const child = spawn(process.execPath, ['scripts/cli/clip.mjs', ...args, '--config', config], {
@@ -271,7 +271,7 @@ test('login exchanges a browser-approved device code and reuses the CLI session'
 });
 
 test('bounds status polling, releases the lock on SIGINT and stops watch on a revoked session', async (t) => {
-  const root = await mkdtemp(join(tmpdir(), 'video-wizard-recovery-'));
+  const root = await mkdtemp(join(tmpdir(), 'clip-studio-recovery-'));
   t.after(() => rm(root, { recursive: true, force: true }));
   const input = join(root, 'source.mp4');
   const config = join(root, 'defaults.json');
@@ -329,7 +329,7 @@ test('bounds status polling, releases the lock on SIGINT and stops watch on a re
     const child = spawn(
       process.execPath,
       ['scripts/cli/clip.mjs', command, '--input', path, '--output', output, '--config', config],
-      { env: { ...process.env, VIDEO_WIZARD_SESSION_COOKIE: 'studio=test' } }
+      { env: { ...process.env, CLIP_STUDIO_SESSION_COOKIE: 'studio=test' } }
     );
     let stderr = '';
     child.stderr.on('data', (chunk) => {
@@ -369,7 +369,7 @@ test('bounds status polling, releases the lock on SIGINT and stops watch on a re
     interrupted.child.kill('SIGINT');
     assert.equal((await interrupted.result).code, 130);
     assert.ok(
-      (await readdir(join(output, '.video-wizard'))).every((name) => !name.endsWith('.lock'))
+      (await readdir(join(output, '.clip-studio'))).every((name) => !name.endsWith('.lock'))
     );
   } finally {
     if (interrupted.child.exitCode === null) interrupted.child.kill('SIGINT');

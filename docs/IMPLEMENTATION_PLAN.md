@@ -1,4 +1,4 @@
-# Video Wizard - Implementation Plan
+# Clip Studio - Implementation Plan
 
 **Created**: 2026-01-30
 **Status**: Draft for Review
@@ -6,7 +6,7 @@
 
 ## Executive Summary
 
-This plan outlines prioritized improvements and new features for Video Wizard based on codebase analysis, identified gaps, and future scalability needs. Items are categorized by priority and include implementation details, affected files, and complexity estimates.
+This plan outlines prioritized improvements and new features for Clip Studio based on codebase analysis, identified gaps, and future scalability needs. Items are categorized by priority and include implementation details, affected files, and complexity estimates.
 
 ---
 
@@ -312,7 +312,7 @@ export function TemplateGallery({ selectedTemplate, onSelect, onPreview }: Templ
 
 ### 2.4 Cross-Feature Integration: Clip → Subtitle Generator
 
-**Problem**: Users must manually copy video info between Video Wizard clips and Subtitle Generator.
+**Problem**: Users must manually copy video info between Clip Studio clips and Subtitle Generator.
 
 **Impact**: MEDIUM - Inefficient workflow, manual data entry
 
@@ -784,7 +784,7 @@ services:
   postgres:
     image: postgres:15-alpine
     environment:
-      POSTGRES_DB: video_wizard
+      POSTGRES_DB: clip_studio
       POSTGRES_USER: dev
       POSTGRES_PASSWORD: dev
     ports:

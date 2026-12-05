@@ -199,7 +199,7 @@ it.skipIf(!native || process.platform === 'win32')(
     }
     const evidence = resolve(
       process.env.STUDIO_NATIVE_EVIDENCE_DIR ||
-        '../../.superpowers/sdd/2026-11-18-video-wizard-03-generacion/r2-evidence'
+        '../../.superpowers/sdd/2026-11-18-clip-studio-03-generacion/r2-evidence'
     );
     await mkdir(evidence, { recursive: true });
     await writeFile(join(evidence, 'real-cancel.json'), JSON.stringify(results, null, 2));

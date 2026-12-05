@@ -82,7 +82,7 @@ afterEach(async () => {
 async function request(attemptId: string, method: 'POST' | 'GET' | 'DELETE', owner = ownerId) {
   const scope = { POST: 'export.create', GET: 'export.read', DELETE: 'export.cancel' }[method];
   const token = await signServiceToken(
-    { scope, audience: 'video-wizard-renderer', jobId, projectId, ownerId: owner, attemptId },
+    { scope, audience: 'clip-studio-renderer', jobId, projectId, ownerId: owner, attemptId },
     { secret }
   );
   return fetch(base + '/studio/export-attempts/' + attemptId, {

@@ -5,7 +5,7 @@ export function proxy(request: NextRequest) {
   const configured = process.env.BETTER_AUTH_URL;
   if (!configured) return NextResponse.next();
   const editor = new URL(configured);
-  if (editor.hostname !== 'app.video-wizard.localhost') return NextResponse.next();
+  if (editor.hostname !== 'app.clip-studio.localhost') return NextResponse.next();
   const host = request.headers.get('host');
   if (host === editor.host) return NextResponse.next();
   const localAliases = ['localhost', '127.0.0.1'].map((name) =>

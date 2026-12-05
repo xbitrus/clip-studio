@@ -72,7 +72,7 @@ export async function exportLocalClip(
   const asset = await assets.get(owner, assetId);
   validateShortRanges([{ startMs, endMs }], measuredVideo(asset));
   const source = await assets.resolveFile(owner, assetId);
-  const directory = await mkdtemp(join(tmpdir(), 'video-wizard-clip-'));
+  const directory = await mkdtemp(join(tmpdir(), 'clip-studio-clip-'));
   const output = join(directory, 'clip.mp4');
   const [width, height] = dimensions[ratio];
   const filter =

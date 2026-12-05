@@ -2,7 +2,7 @@
 
 ## Overview
 
-This document describes the complete end-to-end video processing workflow in Video Wizard, from upload to final clip creation with subtitle overlay.
+This document describes the complete end-to-end video processing workflow in Clip Studio, from upload to final clip creation with subtitle overlay.
 
 ## Architecture
 
@@ -335,7 +335,7 @@ ANTHROPIC_API_KEY=your_key_here
    ```
 
 3. **Upload a Video**:
-   - Navigate to `/video-wizard`
+   - Navigate to `/clip-studio`
    - Upload a video file
    - Wait for processing (upload → transcribe → analyze)
 
@@ -397,4 +397,4 @@ No `any` types used in the workflow.
 ---
 
 **Last Updated**: January 2026
-**Maintained By**: Video Wizard Team
+**Maintained By**: Clip Studio Team

@@ -136,7 +136,7 @@ export const RemotionRoot: React.FC = () => {
                 id: 1,
                 start: 0,
                 end: 2000,
-                text: 'Welcome to Video Wizard',
+                text: 'Welcome to Clip Studio',
               },
               {
                 id: 2,

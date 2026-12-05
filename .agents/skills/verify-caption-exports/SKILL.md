@@ -1,6 +1,6 @@
 ---
 name: verify-caption-exports
-description: Verify a Video Wizard change to SRT, WebVTT, or caption timing across the legacy Subtitle Generator and Studio Designer.
+description: Verify a Clip Studio change to SRT, WebVTT, or caption timing across the legacy Subtitle Generator and Studio Designer.
 ---
 
 # Verify caption exports

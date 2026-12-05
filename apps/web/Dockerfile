@@ -9,7 +9,7 @@ WORKDIR /app
 COPY pnpm-workspace.yaml package.json pnpm-lock.yaml ./
 COPY packages/ ./packages/
 COPY apps/web/package.json ./apps/web/
-RUN --mount=type=cache,id=video-wizard-web-pnpm10,target=/pnpm/store \
+RUN --mount=type=cache,id=clip-studio-web-pnpm10,target=/pnpm/store \
     pnpm install --store-dir=/pnpm/store --frozen-lockfile --filter web...
 COPY apps/web/ ./apps/web/
 WORKDIR /app/apps/web

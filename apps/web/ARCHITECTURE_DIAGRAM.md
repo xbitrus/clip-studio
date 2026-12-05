@@ -1,4 +1,4 @@
-# Video Wizard - Complete Integration Architecture
+# Clip Studio - Complete Integration Architecture
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────────┐

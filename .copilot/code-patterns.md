@@ -1,6 +1,6 @@
 # Code Patterns and Examples
 
-This file contains common code patterns used in the Video Wizard project. Use these as references when implementing new features.
+This file contains common code patterns used in the Clip Studio project. Use these as references when implementing new features.
 
 ## API Route Pattern
 

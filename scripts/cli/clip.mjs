@@ -29,7 +29,7 @@ const usage = [
   '       pnpm clip watch --input DIRECTORY --output DIRECTORY [--config defaults.json] [--ranges ranges.json]',
 ].join('\n');
 const defaults = {
-  origin: 'http://app.video-wizard.localhost:3000',
+  origin: 'http://app.clip-studio.localhost:3000',
   engine: 'remotion',
   width: 1080,
   height: 1920,
@@ -402,13 +402,13 @@ async function main(signal) {
   ) {
     const { origin } = await readConfig(values.config);
     const cookie = await studioClient(origin, undefined, signal).login((url, code) => {
-      console.error('Open this URL in your browser to authorize Video Wizard CLI:');
+      console.error('Open this URL in your browser to authorize Clip Studio CLI:');
       console.error(url);
       console.error('Confirm this code: ' + code);
     });
     const account = await studioClient(origin, cookie, signal).account();
     await saveSession(origin, cookie);
-    console.log('Video Wizard CLI is signed in. Studio account ID: ' + account);
+    console.log('Clip Studio CLI is signed in. Studio account ID: ' + account);
     return;
   }
   if (
@@ -432,12 +432,12 @@ async function main(signal) {
   if (input === output) throw Error('Input and output paths must differ.');
   if (command === 'watch' && !(await stat(input)).isDirectory())
     throw Error('Watch requires an input directory.');
-  const stateDir = join(output, '.video-wizard');
+  const stateDir = join(output, '.clip-studio');
   await mkdir(stateDir, { mode: 0o700, recursive: true });
   const {
-    VIDEO_WIZARD_SESSION_COOKIE: explicitCookie,
-    VIDEO_WIZARD_EMAIL: email,
-    VIDEO_WIZARD_PASSWORD: password,
+    CLIP_STUDIO_SESSION_COOKIE: explicitCookie,
+    CLIP_STUDIO_EMAIL: email,
+    CLIP_STUDIO_PASSWORD: password,
   } = process.env;
   const cookie =
     explicitCookie || (email && password ? undefined : await readSession(settings.origin));

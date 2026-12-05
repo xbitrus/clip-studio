@@ -25,7 +25,7 @@ it.skipIf(import.meta.env.MODE !== 'compose')(
   async () => {
     const project = 'studio-install-' + randomUUID();
     const cwd = await mkdtemp(join(tmpdir(), project));
-    const image = process.env.STUDIO_TEST_WEB_IMAGE || 'video-wizard-web:local';
+    const image = process.env.STUDIO_TEST_WEB_IMAGE || 'clip-studio-web:local';
     const run = commands(cwd, project);
     const docker = (args, step) => run('docker', args, step);
     const compose = (args, step) => docker(['compose', '--env-file', '.env.docker', ...args], step);
@@ -39,9 +39,9 @@ it.skipIf(import.meta.env.MODE !== 'compose')(
       POSTGRES_PASSWORD: password,
       POSTGRES_DB: 'studio_install_test',
       DATABASE_URL: 'postgresql://fixture:' + password + '@postgres:5432/studio_install_test',
-      BETTER_AUTH_URL: 'http://app.video-wizard.localhost:3000',
-      STUDIO_EDITOR_ORIGIN: 'http://app.video-wizard.localhost:3000',
-      STUDIO_PREVIEW_ORIGIN: 'http://preview.video-wizard.localhost:3001',
+      BETTER_AUTH_URL: 'http://app.clip-studio.localhost:3000',
+      STUDIO_EDITOR_ORIGIN: 'http://app.clip-studio.localhost:3000',
+      STUDIO_PREVIEW_ORIGIN: 'http://preview.clip-studio.localhost:3001',
       BETTER_AUTH_SECRET: randomBytes(48).toString('hex'),
       STUDIO_RENDER_SECRET: randomBytes(48).toString('hex'),
       STUDIO_DATA_DIR: '/app/.studio-data',
@@ -87,7 +87,7 @@ it.skipIf(import.meta.env.MODE !== 'compose')(
           '-d',
           'studio_install_test',
           '-c',
-          "SELECT u.id, md5(a.password), (SELECT count(*) FROM studio_libraries WHERE owner_id = u.id) FROM users u JOIN auth_accounts a ON a.user_id=u.id WHERE u.email='demo@video-wizard.local'",
+          "SELECT u.id, md5(a.password), (SELECT count(*) FROM studio_libraries WHERE owner_id = u.id) FROM users u JOIN auth_accounts a ON a.user_id=u.id WHERE u.email='demo@clip-studio.local'",
         ],
         'seed identity'
       );
@@ -131,7 +131,7 @@ it.skipIf(import.meta.env.MODE !== 'compose')(
         let status = 0;
         for (let attempt = 0; attempt < 30; attempt++) {
           status = await new Promise(resolve => http.get({ hostname: '127.0.0.1', port: 3000, path: '/signin',
-            headers: { host: 'app.video-wizard.localhost:3000' } }, res => {
+            headers: { host: 'app.clip-studio.localhost:3000' } }, res => {
               res.resume(); resolve(res.statusCode);
           }).on('error', () => resolve(0)));
           if (status === 200) break;
@@ -226,7 +226,7 @@ it.skipIf(import.meta.env.MODE !== 'compose-python')(
     const project = 'studio-health-' + randomUUID();
     const cwd = await mkdtemp(join(tmpdir(), project));
     const run = commands(cwd, project);
-    const image = process.env.STUDIO_TEST_PYTHON_IMAGE || 'video-wizard-processing:local';
+    const image = process.env.STUDIO_TEST_PYTHON_IMAGE || 'clip-studio-processing:local';
     await copyFile(
       resolve('../processing-engine/docker-compose.yml'),
       join(cwd, 'docker-compose.yml')

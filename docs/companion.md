@@ -4,7 +4,7 @@ El panel **Asistente de la conversación** guarda una solicitud con la revisión
 
 ## Emparejar un vínculo existente
 
-En el diseñador, abre **Vincular una conversación** y descarga el permiso. Caduca en cinco minutos y se consume una vez. Guarda el archivo con permisos 0600. Ejecuta los comandos desde la raíz de Video Wizard. `$B` representa el ID público del vínculo existente, `$P` el proyecto y `$O` el origen canónico que se muestra en el navegador. Para el estudio local habitual el origen es `http://app.video-wizard.localhost:3000`.
+En el diseñador, abre **Vincular una conversación** y descarga el permiso. Caduca en cinco minutos y se consume una vez. Guarda el archivo con permisos 0600. Ejecuta los comandos desde la raíz de Clip Studio. `$B` representa el ID público del vínculo existente, `$P` el proyecto y `$O` el origen canónico que se muestra en el navegador. Para el estudio local habitual el origen es `http://app.clip-studio.localhost:3000`.
 
 ```sh
 node scripts/local-studio.mjs companion migrate --binding-id "$B" --legacy-dir "$OLD"
@@ -52,13 +52,13 @@ Claude comunica su propio diagnóstico de CLI, OAuth y MCP. La aceptación en vi
 
 ## Aceptación técnica aislada en macOS
 
-`node scripts/local-studio.mjs companion acceptance start` crea una copia de producción de Next en un directorio privado temporal, puertos de loopback independientes, una cuenta técnica, PostgreSQL con una base `_test`, un renderer local y un proyecto con una escena de ocho segundos. Requiere las imágenes locales `postgres:16-alpine` y `video-wizard-r2-review:local`, Chrome y ffmpeg. El comando imprime el directorio de evidencia. El proyecto, sus recursos y los recibos persisten después del retorno.
+`node scripts/local-studio.mjs companion acceptance start` crea una copia de producción de Next en un directorio privado temporal, puertos de loopback independientes, una cuenta técnica, PostgreSQL con una base `_test`, un renderer local y un proyecto con una escena de ocho segundos. Requiere las imágenes locales `postgres:16-alpine` y `clip-studio-r2-review:local`, Chrome y ffmpeg. El comando imprime el directorio de evidencia. El proyecto, sus recursos y los recibos persisten después del retorno.
 
 Usa `acceptance info "$S"` para conocer el origen y proyecto, `acceptance pair-intent "$S"` para escribir el permiso privado y `acceptance editor-request "$S" "$JSON"` para registrar una solicitud desde la selección del diseñador. El JSON contiene `kind,bindingId,message,selection.layerId`. La escena técnica contiene las capas `titular` y `voz`. `acceptance receipts "$S"`, `acceptance head "$S"` y `acceptance screen "$S" live` permiten verificar el resultado. `acceptance review "$S" "$PROPUESTA"` reproduce, aplica y lista la versión en la cuenta técnica. `acceptance reuse "$S" "$PROPUESTA"` inserta esa versión en otro proyecto técnico mediante el selector de biblioteca. El recorrido controlado usa una copia del proyecto y un transporte de prueba. Los archivos de la toma y la evidencia permanecen privados en `$S`.
 
 ## Local MCP server
 
-The [Video Wizard MCP integration](https://github.com/elfrontend-org/video-wizard/issues/42)
+The [Clip Studio MCP integration](https://github.com/elfrontend-org/video-wizard/issues/42)
 lets Codex and Claude Code read Studio context and stage creative proposals
 for one active companion request.
 Pair and dispatch as described above, then use the dispatched request UUID in
@@ -68,11 +68,11 @@ checkout as the companion so it can locate the saved grant.
 ```json
 {
   "mcpServers": {
-    "video-wizard": {
+    "clip-studio": {
       "command": "pnpm",
       "args": [
         "--dir",
-        "/absolute/path/to/video-wizard",
+        "/absolute/path/to/clip-studio",
         "--filter",
         "@workspace/companion",
         "exec",
@@ -109,10 +109,10 @@ new request before reconnecting.
 Use the checkout path and dispatched request UUID in either client.
 
 ```sh
-codex mcp add video-wizard -- pnpm --dir "$VIDEO_WIZARD_CHECKOUT" \
+codex mcp add clip-studio -- pnpm --dir "$CLIP_STUDIO_CHECKOUT" \
   --filter @workspace/companion exec node --import tsx src/mcp.ts --request-id "$R"
 
-claude mcp add --transport stdio video-wizard -- pnpm --dir "$VIDEO_WIZARD_CHECKOUT" \
+claude mcp add --transport stdio clip-studio -- pnpm --dir "$CLIP_STUDIO_CHECKOUT" \
   --filter @workspace/companion exec node --import tsx src/mcp.ts --request-id "$R"
 ```
 

@@ -1,4 +1,4 @@
-# Video Wizard · editor y recorridos Implementation Plan
+# Clip Studio · editor y recorridos Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
@@ -8,7 +8,7 @@
 
 **Tech Stack:** Next/React/TypeScript, `packages/ui`, contratos y servicios F, Testing Library/Vitest y Playwright para recorridos visibles.
 
-**Spec:** [Diseño aprobado](../specs/2026-11-18-video-wizard-integral-design.md). Leer [contratos/orden](2026-11-18-video-wizard-integral.md) y [base](2026-11-18-video-wizard-01-base.md).
+**Spec:** [Diseño aprobado](../specs/2026-11-18-clip-studio-integral-design.md). Leer [contratos/orden](2026-11-18-clip-studio-integral.md) y [base](2026-11-18-clip-studio-01-base.md).
 
 ## Global Constraints
 

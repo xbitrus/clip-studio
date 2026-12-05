@@ -1,14 +1,14 @@
-# Video Wizard integral Implementation Plan
+# Clip Studio integral Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Integrar en Video Wizard un estudio local de shorts, diseño, bibliotecas y generación con Codex/Claude, eligiendo un motor por proyecto.
+**Goal:** Integrar en Clip Studio un estudio local de shorts, diseño, bibliotecas y generación con Codex/Claude, eligiendo un motor por proyecto.
 
 **Architecture:** Un documento versionado y una API de escritura compartida unen editor, bibliotecas y asistentes. PostgreSQL conserva revisiones y trabajos; un companion en el Mac accede a las sesiones locales, y adaptadores separados realizan preview y exportación con Remotion o HyperFrames.
 
 **Tech Stack:** Next.js 16.1.1, React 19, TypeScript estricto, Zod, Drizzle/PostgreSQL, pnpm 10.15.0/Turborepo, Python/FastAPI/Whisper/FFmpeg, Remotion y HyperFrames. Vitest, Testing Library y Playwright se incorporan donde las tareas necesitan verificar comportamiento.
 
-**Spec:** [Diseño aprobado](../specs/2026-11-18-video-wizard-integral-design.md).
+**Spec:** [Diseño aprobado](../specs/2026-11-18-clip-studio-integral-design.md).
 
 ## Global Constraints
 
@@ -21,7 +21,7 @@
 - «milisegundos enteros explícitos en el documento; conversión a frames de Remotion o segundos de HyperFrames únicamente en adaptadores».
 - «reemplazar voz no cambia automáticamente las duraciones de escenas ni desplaza ediciones manuales».
 - «Cada render recibe una revisión inmutable» y «el render permanece determinista».
-- «la interfaz nueva se redacta en español»; código/comentarios en inglés según `AGENTS.md` de Video Wizard.
+- «la interfaz nueva se redacta en español»; código/comentarios en inglés según `AGENTS.md` de Clip Studio.
 
 ## Review Focus
 
@@ -33,9 +33,9 @@
 
 ## Lugar de ejecución y preparación
 
-Los planes se redactan en Motion Studio para revisión. **Todos los paths de implementación de F/D/R son relativos a un checkout de `el-frontend/video-wizard`, no a este repositorio.** No añadir una segunda aplicación Next dentro de Motion Studio. Copiar el diseño y estos cuatro documentos a los mismos paths de Video Wizard al iniciar la ejecución.
+Los planes se redactan en Motion Studio para revisión. **Todos los paths de implementación de F/D/R son relativos a un checkout de `el-frontend/clip-studio`, no a este repositorio.** No añadir una segunda aplicación Next dentro de Motion Studio. Copiar el diseño y estos cuatro documentos a los mismos paths de Clip Studio al iniciar la ejecución.
 
-La referencia inspeccionada es `main` en `cab50b873ca60f18e3a72106855822d31d0c3558`, comprobada otra vez al preparar el plan. Todavía no se ha instalado ni ejecutado Video Wizard. Antes de F1: localizar un checkout existente; si no existe, clonarlo en una ubicación autorizada. Leer su `AGENTS.md`, comprobar rama/estado y cambios posteriores. Usar una rama de trabajo que respete sus instrucciones y no sobrescribir cambios del usuario. La creación de worktree se decide en ejecución según permisos y estado real; no usar una raíz fuera del sandbox sin aprobación requerida por el entorno.
+La referencia inspeccionada es `main` en `cab50b873ca60f18e3a72106855822d31d0c3558`, comprobada otra vez al preparar el plan. Todavía no se ha instalado ni ejecutado Clip Studio. Antes de F1: localizar un checkout existente; si no existe, clonarlo en una ubicación autorizada. Leer su `AGENTS.md`, comprobar rama/estado y cambios posteriores. Usar una rama de trabajo que respete sus instrucciones y no sobrescribir cambios del usuario. La creación de worktree se decide en ejecución según permisos y estado real; no usar una raíz fuera del sandbox sin aprobación requerida por el entorno.
 
 Durante F1 instalar las dependencias existentes con `pnpm install --frozen-lockfile`; las nuevas dependencias se añaden en su tarea, respetando permisos de red. Crear `docs/verification/studio-baseline.md` con commit de partida, versiones, comandos y fallos preexistentes. Registrar disponibilidad de PostgreSQL, FFmpeg/ffprobe, Chrome, Codex y Claude sin secretos. Las pruebas DB usan `STUDIO_TEST_DATABASE_URL` aislada: si falta, fallan con instrucción de configuración; no pasan mediante skip silencioso. Los nuevos comandos aún no existen.
 
@@ -43,9 +43,9 @@ Durante F1 instalar las dependencias existentes con `pnpm install --frozen-lockf
 
 | Plan | Tareas | Entrega comprobable | Depende de |
 |---|---|---|---|
-| [01 · Base compartida](2026-11-18-video-wizard-01-base.md) | F1–F6 | Crear/guardar/reabrir proyectos, persistir bibliotecas/recursos y comprobar transportes locales | Checkout y servicios locales |
-| [02 · Editor y recorridos](2026-11-18-video-wizard-02-editor.md) | D1–D6 | Diseñar, guardar y continuar shorts o plantillas con bibliotecas independientes | Contratos/API F2–F5 |
-| [03 · Motores y generación](2026-11-18-video-wizard-03-generacion.md) | R1–R6 | Generar componentes y exportar con cada motor, con evidencias reales | F6 y editor D1–D6 |
+| [01 · Base compartida](2026-11-18-clip-studio-01-base.md) | F1–F6 | Crear/guardar/reabrir proyectos, persistir bibliotecas/recursos y comprobar transportes locales | Checkout y servicios locales |
+| [02 · Editor y recorridos](2026-11-18-clip-studio-02-editor.md) | D1–D6 | Diseñar, guardar y continuar shorts o plantillas con bibliotecas independientes | Contratos/API F2–F5 |
+| [03 · Motores y generación](2026-11-18-clip-studio-03-generacion.md) | R1–R6 | Generar componentes y exportar con cada motor, con evidencias reales | F6 y editor D1–D6 |
 
 La separación permite revisar y probar cada bloque sin reducir el alcance aprobado. F6 es temprana porque una limitación de Claude debe conocerse antes de prometer su integración. R1 puede adelantarse después de F5 para dar preview real a D1; la finalización de D1 exige ese preview. R2 añade el preview HyperFrames antes de cerrar D6. Las tareas de interfaz pueden desarrollar primero contra el contrato, pero no declararse listas con datos simulados.
 
@@ -68,7 +68,7 @@ Los campos adicionales que exija la validación se incorporan primero al esquema
 
 ## API común que los planes implementan
 
-Autenticación de Video Wizard para navegador; companion enlazado mediante token local restringido a propietario/proyecto, fuera del bundle y URLs. Las rutas solo validan HTTP y delegan a servicios.
+Autenticación de Clip Studio para navegador; companion enlazado mediante token local restringido a propietario/proyecto, fuera del bundle y URLs. Las rutas solo validan HTTP y delegan a servicios.
 
 | Método/ruta | Entrada | Resultado |
 |---|---|---|
@@ -99,7 +99,7 @@ D4 añade instanciación de plantilla al servicio de proyecto; R3 añade consult
 
 ## Cierre y pruebas
 
-Cada tarea termina con pruebas propias y un commit acotado en Video Wizard. No confundir un script que hace `echo 'No tests yet'` con una prueba. Efectos de pago y envío real a sesiones solo se ejecutan cuando la tarea los requiere; los tests automáticos usan dobles de transporte y nunca ElevenLabs real.
+Cada tarea termina con pruebas propias y un commit acotado en Clip Studio. No confundir un script que hace `echo 'No tests yet'` con una prueba. Efectos de pago y envío real a sesiones solo se ejecutan cuando la tarea los requiere; los tests automáticos usan dobles de transporte y nunca ElevenLabs real.
 
 R6 conserva evidencias en `docs/verification/studio-integral.md` y artefactos locales ignorados en `artifacts/studio-qa/`. La aceptación exige dos MP4, uno por motor, y recorridos reales de ambos asistentes. Una integración bloqueada se documenta como bloqueada; no se sustituye por una respuesta ficticia ni se declara el estudio completo.
 
@@ -122,4 +122,4 @@ R6 conserva evidencias en `docs/verification/studio-integral.md` y artefactos lo
 
 Revisión propia completada: cobertura de las secciones 1–13 y aceptación 1–10, dependencias entre bloques, nombres/unidades de contratos y casos del Review Focus. Comprobación documental ejecutada: enlaces locales válidos y 18 tareas, cada una con archivos, interfaces y cinco pasos verificables. Los comandos de producto son instrucciones para la ejecución futura; no se han ejecutado ni se afirman aprobados los tests del nuevo estudio.
 
-Diseño y plan aprobados; Carlos eligió ejecución con subagentes por tarea y revisiones el 18 de noviembre de 2026. Se trabaja en un checkout independiente de Video Wizard dentro de `integrations/video-wizard`, ignorado por el repositorio Motion Studio. El repositorio remoto no se modifica sin una instrucción de publicación.
+Diseño y plan aprobados; Carlos eligió ejecución con subagentes por tarea y revisiones el 18 de noviembre de 2026. Se trabaja en un checkout independiente de Clip Studio dentro de `integrations/clip-studio`, ignorado por el repositorio Motion Studio. El repositorio remoto no se modifica sin una instrucción de publicación.

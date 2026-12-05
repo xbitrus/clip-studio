@@ -5,7 +5,7 @@ import { seedBaseUser } from '../server/auth/seed-user';
 async function main() {
   try {
     const result = await seedBaseUser(db, {
-      email: process.env.SEED_USER_EMAIL ?? 'demo@video-wizard.local',
+      email: process.env.SEED_USER_EMAIL ?? 'demo@clip-studio.local',
       name: process.env.SEED_USER_NAME ?? 'Usuario de prueba',
       password: process.env.SEED_USER_PASSWORD,
       credentialFile: fileURLToPath(

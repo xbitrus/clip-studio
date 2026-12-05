@@ -1,8 +1,8 @@
-# Claude Code Instructions for Video Wizard
+# Claude Code Instructions for Clip Studio
 
 ## Project Overview
 
-Video Wizard is a monorepo application for AI-powered video content analysis, viral clip identification, and subtitle generation. The following three services describe the original media pipeline:
+Clip Studio is a monorepo application for AI-powered video content analysis, viral clip identification, and subtitle generation. The following three services describe the original media pipeline:
 
 1. **Web App** (Next.js 16 + TypeScript) - Frontend and API
 2. **Remotion Server** (Express + Remotion) - Video rendering with subtitles
@@ -32,7 +32,7 @@ Use the five phases in the [workflow guide](docs/verification/qodo-review-workfl
 
 ### Main Features
 
-1. **Video Wizard** (`/video-wizard`) - Full viral clip analysis pipeline
+1. **Clip Studio** (`/clip-studio`) - Full viral clip analysis pipeline
    - Upload video or YouTube URL → Transcribe → AI analysis → Extract viral clips
    - Scoring system (0-100) for viral potential
    - Subtitle editing, template selection, aspect ratio support
@@ -159,7 +159,7 @@ export function VideoUploader({ file, onFileSelect, onProcess }: VideoUploaderPr
 ## Project Structure
 
 ```
-video-wizard/
+clip-studio/
 ├── apps/
 │   ├── web/                      # Next.js application
 │   │   ├── app/                  # App Router pages
@@ -171,7 +171,7 @@ video-wizard/
 │   │   │   │   ├── render-with-subtitles/ # Regenerate with edited subtitles
 │   │   │   │   ├── render-final/          # Final render (disabled, 501)
 │   │   │   │   └── transcribe/            # Proxy to Python transcription
-│   │   │   ├── video-wizard/              # Full pipeline page
+│   │   │   ├── clip-studio/              # Full pipeline page
 │   │   │   ├── subtitle-generator/        # Standalone subtitle generation
 │   │   │   └── content-intelligence/      # Transcript analysis page
 │   │   ├── features/             # Feature modules
@@ -194,11 +194,11 @@ video-wizard/
 │   │   │       │   └── index.ts                   # Component exports
 │   │   │       ├── containers/   # Page containers
 │   │   │       │   ├── subtitle-generator-container.tsx # Subtitle flow
-│   │   │       │   └── video-container.tsx        # Video Wizard flow
+│   │   │       │   └── video-container.tsx        # Clip Studio flow
 │   │   │       ├── hooks/        # React hooks
 │   │   │       │   ├── use-brand-kit.ts           # Brand kit state (localStorage)
 │   │   │       │   ├── use-subtitle-generation.ts # Subtitle workflow
-│   │   │       │   └── use-video-processing.ts    # Video Wizard workflow
+│   │   │       │   └── use-video-processing.ts    # Clip Studio workflow
 │   │   │       ├── types/        # Feature types
 │   │   │       │   ├── brand-kit.ts               # BrandKit Zod schema
 │   │   │       │   ├── silence-filler.ts          # Detection types
@@ -436,7 +436,7 @@ See full list in the **Environment Variables** section below.
 
 ## Key Application Flows
 
-### Video Processing Pipeline (Video Wizard)
+### Video Processing Pipeline (Clip Studio)
 
 1. User uploads video → `processing-engine`
 2. Engine extracts audio → Whisper transcription
@@ -556,7 +556,7 @@ return NextResponse.json(
 
 ### Use feature hooks
 ```typescript
-// Video Wizard (full pipeline with AI analysis)
+// Clip Studio (full pipeline with AI analysis)
 const {
   file, youtubeUrl, inputMode, aspectRatio,
   currentStep, uploadedPath, transcription, analysis,
@@ -812,7 +812,7 @@ const cleaned = cleanFillerWordsFromText(subtitles, fillerWords);
 ### Time Scale Parameter
 
 - `timeScale = 1` when subtitles are in milliseconds (Subtitle Generator)
-- `timeScale = 1000` when subtitles are in seconds (Video Wizard)
+- `timeScale = 1000` when subtitles are in seconds (Clip Studio)
 
 ---
 
@@ -848,7 +848,7 @@ const cssClass = getAspectClass('1:1'); // 'aspect-square'
 
 ### Overview
 
-Both Video Wizard and Subtitle Generator support YouTube URL input as an alternative to file upload.
+Both Clip Studio and Subtitle Generator support YouTube URL input as an alternative to file upload.
 
 ### Supported URL Formats
 
@@ -943,8 +943,8 @@ open http://localhost:3000/subtitle-generator
 # - Configure brand kit (optional)
 # - Render and download
 
-# 3. Test Video Wizard
-open http://localhost:3000/video-wizard
+# 3. Test Clip Studio
+open http://localhost:3000/clip-studio
 # - Upload video → transcription → AI analysis
 # - View viral clips with scores
 # - Edit individual clips with template selection

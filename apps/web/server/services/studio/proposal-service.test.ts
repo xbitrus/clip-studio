@@ -245,7 +245,7 @@ it.each(['remotion', 'hyperframes'] as const)(
         componentRef: { id: pin.componentRef.id, version: 1 },
       });
       if ((import.meta as ImportMeta & { env: { MODE: string } }).env.MODE === 'r3-fixture') {
-        const evidence = join(tmpdir(), 'video-wizard-r3-fixtures-' + process.pid);
+        const evidence = join(tmpdir(), 'clip-studio-r3-fixtures-' + process.pid);
         await mkdir(evidence, { recursive: true });
         await writeFile(join(evidence, engine + '.json'), JSON.stringify(snapshot));
         console.info('R3 fixture', join(evidence, engine + '.json'));

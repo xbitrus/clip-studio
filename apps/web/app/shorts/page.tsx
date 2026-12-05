@@ -1,7 +1,7 @@
 import { workspacePage } from '@/server/auth/page-policy';
 import { ShortsWorkspace } from '@/features/studio-shorts/components/shorts-workspace';
 import { isLocalMode } from '@/server/auth/local-mode';
-export const metadata = { title: 'Clip studio · Video Wizard' };
+export const metadata = { title: 'Clip studio · Clip Studio' };
 export default workspacePage('/shorts', async (user, { searchParams }) => {
   const { source } = await searchParams;
   const sourceId = typeof source === 'string' ? source : undefined;

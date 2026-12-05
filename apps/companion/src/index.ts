@@ -152,7 +152,7 @@ async function main() {
   const claude = new ClaudeTransport({ store });
   if (extra.length === 0 && command === 'bind' && provider === 'claude') {
     const session = await claude.bindManagedSession(
-      'Abre esta conversación gestionada por el companion local de Video Wizard. Responde solo «Sesión vinculada». No uses herramientas ni modifiques proyectos.'
+      'Abre esta conversación gestionada por el companion local de Clip Studio. Responde solo «Sesión vinculada». No uses herramientas ni modifiques proyectos.'
     );
     if (!session.binding || session.status !== 'sent') {
       console.error(session.notice ?? 'Claude Code no confirmó la nueva sesión.');

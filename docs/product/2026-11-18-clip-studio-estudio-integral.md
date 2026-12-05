@@ -1,10 +1,10 @@
-# Video Wizard · estudio integral de video
+# Clip Studio · estudio integral de video
 
 Estado: brief de producto incorporado al diseño completo aprobado por Carlos el 18 de noviembre de 2026. El plan de implementación se revisa por separado antes de ejecutar.
 
 ## Dirección confirmada
 
-Video Wizard será la aplicación base de un editor integral. Se podrán combinar las herramientas para obtener un video final: extraer shorts desde videos, diseñar sobre esos shorts, añadir subtítulos y componentes, crear componentes con ayuda de IA, utilizar componentes predeterminados o construir un video desde una plantilla.
+Clip Studio será la aplicación base de un editor integral. Se podrán combinar las herramientas para obtener un video final: extraer shorts desde videos, diseñar sobre esos shorts, añadir subtítulos y componentes, crear componentes con ayuda de IA, utilizar componentes predeterminados o construir un video desde una plantilla.
 
 La aplicación se integrará con Codex o Claude para generación y edición usando Remotion o HyperFrames. Los estilos tendrán una sección propia. Las marcas se configurarán en otra sección y se podrán escoger. El motor de generación será una elección del usuario.
 
@@ -60,10 +60,10 @@ Carlos confirmó que se escoge un único motor cada vez. El diseño usa un motor
 
 Los videos ya renderizados son recursos multimedia y pueden importarse como cualquier clip. Esto no implica ejecutar su motor de origen dentro del proyecto de destino. La conversión automática de componentes entre motores queda fuera del alcance inicial propuesto.
 
-La descripción completa está en `../superpowers/specs/2026-11-18-video-wizard-integral-design.md` para revisión antes de construir.
+La descripción completa está en `../superpowers/specs/2026-11-18-clip-studio-integral-design.md` para revisión antes de construir.
 
 ## Base técnica que se conserva
 
-Del análisis previo: Next.js, paquetes de UI, identidad, PostgreSQL, cola y procesamiento de Video Wizard; el editor de escenas, estilos, revisión y companion de Motion Studio. La organización final y el orden de construcción se definirán después de validar la descripción completa del producto.
+Del análisis previo: Next.js, paquetes de UI, identidad, PostgreSQL, cola y procesamiento de Clip Studio; el editor de escenas, estilos, revisión y companion de Motion Studio. La organización final y el orden de construcción se definirán después de validar la descripción completa del producto.
 
-Referencia: `docs/analysis/2026-11-18-integracion-video-wizard.md`. Esa recomendación técnica es previa a esta ampliación de alcance: la elección explícita del motor por el usuario y las secciones independientes de estilos y marcas prevalecen sobre las recomendaciones anteriores.
+Referencia: `docs/analysis/2026-11-18-integracion-clip-studio.md`. Esa recomendación técnica es previa a esta ampliación de alcance: la elección explícita del motor por el usuario y las secciones independientes de estilos y marcas prevalecen sobre las recomendaciones anteriores.

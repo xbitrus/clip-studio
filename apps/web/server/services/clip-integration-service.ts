@@ -8,7 +8,7 @@ export interface ProcessingOperation {
   assetId?: string;
 }
 const auth = (op: ProcessingOperation, scope: string) =>
-  serviceHeaders({ ...op, audience: 'video-wizard-processing', scope });
+  serviceHeaders({ ...op, audience: 'clip-studio-processing', scope });
 export class ClipIntegrationService {
   constructor(
     private readonly baseUrl = process.env.PYTHON_ENGINE_INTERNAL_URL || 'http://localhost:8000'
