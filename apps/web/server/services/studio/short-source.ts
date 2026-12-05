@@ -10,6 +10,7 @@ import type { z } from 'zod';
 import type { AssetService } from './asset-service';
 import { measuredVideo } from './short-service';
 import { isLocalMode } from '@/server/auth/local-mode';
+import { hostedTestMediaEnabled } from '@/server/auth/hosted-test';
 import { importLocalYouTube } from './local-youtube';
 import { transcribeLocalSource } from './local-transcription';
 
@@ -22,7 +23,7 @@ export class ShortSourceService {
     >
   ) {}
   async download(owner: string, url: string, signal?: AbortSignal) {
-    if (isLocalMode()) {
+    if (isLocalMode() || hostedTestMediaEnabled()) {
       return AssetDescriptorSchema.strip().parse(
         await importLocalYouTube(this.assets, owner, url, signal)
       );

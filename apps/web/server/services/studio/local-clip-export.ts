@@ -8,6 +8,7 @@ import { AssetDescriptorSchema } from '@workspace/video-project';
 import { z } from 'zod';
 import { ValidationError } from '@/server/lib/utils';
 import { isLocalMode } from '@/server/auth/local-mode';
+import { hostedTestMediaEnabled } from '@/server/auth/hosted-test';
 import { makeOverlayTrack } from './local-overlay';
 import type { AssetService } from './asset-service';
 import { measuredVideo, validateShortRanges } from './short-service';
@@ -57,7 +58,8 @@ export async function exportLocalClip(
   input: unknown,
   signal?: AbortSignal
 ) {
-  if (!isLocalMode()) throw new ValidationError('Local clip export is unavailable.');
+  if (!isLocalMode() && !hostedTestMediaEnabled())
+    throw new ValidationError('Clip export is unavailable.');
   const parsed = inputSchema.safeParse(input);
   if (!parsed.success) throw new ValidationError('Choose a valid clip range and format.');
   const {
@@ -69,6 +71,8 @@ export async function exportLocalClip(
     overlays,
     focalPoint = { x: 0.5, y: 0.5 },
   } = parsed.data;
+  if (hostedTestMediaEnabled() && endMs - startMs > 120_000)
+    throw new ValidationError('Test exports are limited to two minutes.');
   const asset = await assets.get(owner, assetId);
   validateShortRanges([{ startMs, endMs }], measuredVideo(asset));
   const source = await assets.resolveFile(owner, assetId);
@@ -121,6 +125,7 @@ export async function exportLocalClip(
         'libx264',
         '-preset',
         'veryfast',
+        ...(hostedTestMediaEnabled() ? ['-threads', '1'] : []),
         '-crf',
         '22',
         '-pix_fmt',

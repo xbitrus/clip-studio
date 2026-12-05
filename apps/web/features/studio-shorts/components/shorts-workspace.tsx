@@ -30,11 +30,13 @@ export function ShortsWorkspace({
   sourceId,
   analysisAvailable,
   localMode = false,
+  hostedMode = false,
 }: {
   ownerId?: string;
   sourceId?: string;
   analysisAvailable?: boolean;
   localMode?: boolean;
+  hostedMode?: boolean;
 }) {
   const studio = useShorts(ownerId, sourceId),
     video = useRef<HTMLVideoElement>(null);
@@ -55,6 +57,7 @@ export function ShortsWorkspace({
   const updateLayout = useCallback((ratio: AspectRatio, fit: 'cover' | 'contain') => {
     setLayout({ ratio, fit });
   }, []);
+  const mediaMode = localMode || hostedMode;
   const asset = studio.asset;
   const clipPreview = useClipPreview(video, asset?.id);
   return (
@@ -144,7 +147,7 @@ export function ShortsWorkspace({
               <p>Bring in a video from the web.</p>
               <label>
                 <span className="sr-only">
-                  {localMode ? 'YouTube, X, or Twitch link' : 'YouTube link'}
+                  {mediaMode ? 'YouTube, X, or Twitch link' : 'YouTube link'}
                 </span>
                 <input
                   type="text"
@@ -153,7 +156,7 @@ export function ShortsWorkspace({
                   value={url}
                   onChange={(e) => setUrl(e.target.value)}
                   placeholder={
-                    localMode
+                    mediaMode
                       ? 'Paste a YouTube, X, or Twitch link'
                       : 'https://www.youtube.com/watch?v=…'
                   }
@@ -162,7 +165,7 @@ export function ShortsWorkspace({
               <button className="edit-button" disabled={!!studio.busy} type="submit">
                 Import link <ArrowRight size={16} aria-hidden="true" />
               </button>
-              <small>{localMode ? 'YouTube, X, or Twitch' : 'YouTube'}</small>
+              <small>{mediaMode ? 'YouTube, X, or Twitch' : 'YouTube'}</small>
             </form>
           </div>
           <div className="clipper-welcome-footer">
@@ -197,7 +200,7 @@ export function ShortsWorkspace({
                   ratio={layout.ratio}
                   focalPoint={focalPoint}
                   onFocalPointChange={setFocalPoint}
-                  enabled={localMode && layout.fit === 'cover'}
+                  enabled={mediaMode && layout.fit === 'cover'}
                 >
                   <video
                     key={asset.id}
@@ -209,7 +212,7 @@ export function ShortsWorkspace({
                     src={'/api/studio/assets/' + asset.id}
                   />
                 </CropFrame>
-                {localMode && layout.fit === 'contain' && (
+                {mediaMode && layout.fit === 'contain' && (
                   <p className="clipper-crop-instruction">
                     Showing the full video. Select Fill canvas to adjust the crop frame.
                   </p>
@@ -224,6 +227,12 @@ export function ShortsWorkspace({
               </p>
               <div className="shorts-transcript">
                 <h2>Transcript</h2>
+                {hostedMode && (
+                  <p>
+                    Automatic transcription is not available in this test; add captions manually
+                    below.
+                  </p>
+                )}
                 {asset.hasAudio ? (
                   <>
                     {localMode && <p>Transcribing sends audio to OpenAI. API charges may apply.</p>}
@@ -239,7 +248,7 @@ export function ShortsWorkspace({
                     <button
                       className="edit-button"
                       type="button"
-                      disabled={!!studio.busy || (localMode && !aiAvailable)}
+                      disabled={!!studio.busy || hostedMode || (localMode && !aiAvailable)}
                       onClick={() => {
                         if (
                           studio.cues.length &&
@@ -271,7 +280,7 @@ export function ShortsWorkspace({
                           >
                             {clock(c.startMs)}
                           </button>
-                          {localMode ? (
+                          {mediaMode ? (
                             <>
                               <label>
                                 Caption at {clock(c.startMs)}
@@ -300,7 +309,7 @@ export function ShortsWorkspace({
                     <p>No captions yet.</p>
                   ))}
               </div>
-              {localMode && (
+              {mediaMode && (
                 <fieldset className="shorts-settings">
                   <legend>On-video text</legend>
                   <label>
@@ -367,7 +376,7 @@ export function ShortsWorkspace({
                   </p>
                 </fieldset>
               )}
-              {localMode && (
+              {mediaMode && (
                 <ManualCaption
                   duration={asset.durationMs!}
                   disabled={!!studio.busy}
@@ -389,7 +398,7 @@ export function ShortsWorkspace({
               onPreview={clipPreview.preview}
               onLayoutChange={updateLayout}
               onExport={
-                localMode
+                mediaMode
                   ? (startMs, endMs, ratio, fit) => {
                       try {
                         const overlays = clipOverlays(
@@ -410,12 +419,12 @@ export function ShortsWorkspace({
                     }
                   : undefined
               }
-              chatAvailable={aiAvailable}
+              chatAvailable={localMode && aiAvailable}
               busy={!!studio.busy}
               create={studio.create}
             />
           </div>
-          {localMode && studio.exports.length > 0 && (
+          {mediaMode && studio.exports.length > 0 && (
             <section className="shorts-results" aria-label="Exported clips">
               <h2>Exported clips</h2>
               <ul>
@@ -459,7 +468,7 @@ export function ShortsWorkspace({
               </ul>
             </section>
           )}
-          {localMode && ownerId && <SchedulePanel ownerId={ownerId} />}
+          {mediaMode && ownerId && <SchedulePanel ownerId={ownerId} />}
         </>
       )}
     </section>

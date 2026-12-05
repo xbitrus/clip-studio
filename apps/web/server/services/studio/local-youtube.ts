@@ -5,10 +5,12 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { extractVideoId } from '@/features/video/lib/youtube';
 import { ValidationError } from '@/server/lib/utils';
+import { hostedTestMediaEnabled } from '@/server/auth/hosted-test';
 import type { AssetService } from './asset-service';
 
 // Metadata and final size checks complement the OS-enforced per-file limit on Unix.
 const MAX_BYTES = 500 * 1024 * 1024;
+const maxBytes = () => hostedTestMediaEnabled() ? 100 * 1024 * 1024 : MAX_BYTES;
 const MAX_ERROR_BYTES = 16 * 1024;
 
 /** Return only fixed messages: downloader output may contain private URLs or tokens. */
@@ -75,7 +77,7 @@ function runDownloader(args: string[], signal?: AbortSignal): Promise<void> {
           '-c',
           'ulimit -f "$1" || exit 125; shift; exec "$@"',
           'clip-studio',
-          String(Math.floor(MAX_BYTES / 1024)),
+          String(Math.floor(maxBytes() / 1024)),
           downloader,
           ...args,
         ]
@@ -192,7 +194,8 @@ export async function importLocalYouTube(
         '--no-progress',
         '--no-warnings',
         '--max-filesize',
-        String(MAX_BYTES),
+        String(maxBytes()),
+        ...(hostedTestMediaEnabled() ? ['--js-runtimes', 'node'] : []),
         '--format',
         'bestvideo[height<=1080][ext=mp4]+bestaudio[ext=m4a]/best[height<=1080][ext=mp4]',
         '--merge-output-format',
@@ -208,7 +211,7 @@ export async function importLocalYouTube(
     );
     signal?.throwIfAborted();
     const info = await stat(path);
-    if (!info.isFile() || info.size === 0 || info.size > MAX_BYTES)
+    if (!info.isFile() || info.size === 0 || info.size > maxBytes())
       throw new Error('Invalid downloaded media');
     return await assets.ingest(owner, {
       filename: `${source.name}.mp4`,

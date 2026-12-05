@@ -11,6 +11,7 @@ import { z } from 'zod';
 import type { db } from '@/server/db';
 import { studioAssets } from '@/server/db/schema';
 import { ValidationError } from '@/server/lib/utils';
+import { hostedTestMediaEnabled } from '@/server/auth/hosted-test';
 
 import {
   assetLocator,
@@ -22,6 +23,7 @@ import {
   UnsafeAssetPathError,
 } from './asset-paths';
 import { isProbedMediaType, mediaProbe } from './media-probe';
+import { configuredDriveStorage } from './drive-storage';
 
 const uuid = z.uuid();
 const MAX_JSON_BYTES = 16 * 1024 * 1024;
@@ -185,6 +187,7 @@ export class AssetService {
     mediaType = mediaType.split(';', 1)[0]!.trim().toLowerCase();
     if (mediaType === 'audio/x-wav') mediaType = 'audio/wav';
     const isJson = mediaType === 'application/json';
+    const hostedLimit = hostedTestMediaEnabled() ? 100 * 1024 * 1024 : undefined;
     if (!isProbedMediaType(mediaType) && !FONT_SIGNATURES.has(mediaType) && !isJson) {
       throw new ValidationError('El tipo de archivo no es compatible.');
     }
@@ -202,6 +205,9 @@ export class AssetService {
           for await (const chunk of chunks) {
             const bytes = Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk);
             sizeBytes += bytes.length;
+            if (hostedLimit && sizeBytes > hostedLimit) {
+              throw new ValidationError('Test uploads are limited to 100 MiB.');
+            }
             if (isJson && sizeBytes > MAX_JSON_BYTES) {
               throw new ValidationError('The JSON file exceeds the 16 MiB limit.');
             }
@@ -214,6 +220,9 @@ export class AssetService {
       if (sizeBytes === 0) throw new ValidationError('The file is empty.');
       const hash = digest.digest('hex');
       const metadata = await readMetadata(path, mediaType, sizeBytes);
+      const drive = configuredDriveStorage();
+      if (drive && !(await drive.find(ownerId, hash)))
+        await drive.upload(ownerId, hash, path, mediaType);
       const destination = await assetPath(dataDir, ownerId, hash, true);
 
       const alreadyPresent = new Error('Asset destination already exists');
@@ -299,11 +308,37 @@ export class AssetService {
 
   private async openStoredFile(asset: StoredAsset, signal?: AbortSignal) {
     try {
-      const path = await assetPath(
-        resolveStudioDataDir(this.configuredDataDir),
-        asset.ownerId,
-        asset.hash
-      );
+      const dataDir = resolveStudioDataDir(this.configuredDataDir);
+      const drive = configuredDriveStorage();
+      const path = await assetPath(dataDir, asset.ownerId, asset.hash, !!drive);
+      if (drive) {
+        try {
+          const existing = await openAssetFile(path);
+          await existing.file.close();
+        } catch (error) {
+          if (!isFileError(error, 'ENOENT')) throw error;
+          const id = await drive.find(asset.ownerId, asset.hash);
+          if (!id) throw new AssetNotFoundError();
+          const directory = await mkdtemp(join(await incomingDirectory(dataDir), 'restore-'));
+          const temporary = join(directory, 'bytes');
+          try {
+            await drive.download(id, temporary, asset.sizeBytes);
+            const { file } = await openAssetFile(temporary);
+            try {
+              if ((await hashFile(file, signal)) !== asset.hash) throw new AssetCorruptError();
+            } finally {
+              await file.close();
+            }
+            try {
+              await link(temporary, path);
+            } catch (linkError) {
+              if (!isFileError(linkError, 'EEXIST')) throw linkError;
+            }
+          } finally {
+            await rm(directory, { recursive: true, force: true });
+          }
+        }
+      }
       const { file, stat } = await openAssetFile(path);
       try {
         if (stat.size !== BigInt(asset.sizeBytes)) throw new AssetCorruptError();

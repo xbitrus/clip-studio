@@ -17,6 +17,7 @@ import {
   users,
 } from '../db/schema';
 import { hashPassword, verifyPassword } from '../lib/password';
+import { hostedTestMediaEnabled } from './hosted-test';
 
 export const USER_AUDIENCE = 'clip-studio-api';
 export const USER_TOKEN_SECONDS = 15 * 60;
@@ -68,6 +69,7 @@ export function createAuth(database: typeof db, options: { baseURL: string; secr
     },
     emailAndPassword: {
       enabled: true,
+      disableSignUp: hostedTestMediaEnabled(),
       minPasswordLength: MIN_PASSWORD_LENGTH,
       maxPasswordLength: MAX_PASSWORD_LENGTH,
       password: { hash: hashPassword, verify: verifyPassword },
