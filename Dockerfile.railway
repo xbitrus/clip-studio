@@ -14,6 +14,8 @@ COPY packages/ ./packages/
 COPY apps/web/package.json ./apps/web/
 RUN pnpm install --frozen-lockfile --filter web...
 COPY apps/web/ ./apps/web/
+# Web test files reference this compiler during Next.js type checking.
+COPY apps/remotion-server/server/component-compiler.ts ./apps/remotion-server/server/component-compiler.ts
 COPY scripts/railway-start.sh ./scripts/railway-start.sh
 WORKDIR /app/apps/web
 # These are non-secret build-only placeholders. Runtime credentials come from Railway.
